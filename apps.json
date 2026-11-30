@@ -103,6 +103,54 @@
   },
   "apps": [
     {
+      "id": "atc",
+      "work": "012",
+      "listed": true,
+      "kind": "ios",
+      "visual": "image",
+      "image": "/images/atc.png",
+      "imageAlt": {
+        "zh-Hant": "巷口有動靜 App 圖示",
+        "en": "Around the Corner app icon"
+      },
+      "url": "https://atc.0x6.ai/",
+      "domain": "atc.0x6.ai",
+      "name": {
+        "zh-Hant": "巷口有動靜",
+        "en": "Around the Corner"
+      },
+      "tags": {
+        "zh-Hant": ["道路施工", "iPhone", "Apple Watch"],
+        "en": ["Roadworks", "iPhone", "Apple Watch"]
+      },
+      "summary": {
+        "zh-Hant": "查新北市附近的道路施工與挖掘許可",
+        "en": "Look up nearby roadworks and excavation permits in New Taipei City"
+      },
+      "description": {
+        "zh-Hant": "出門前，用 iPhone 的清單或地圖查看新北市附近的道路施工與核准時段。也能從 Apple Watch 錶面開啟附近施工，快速查看家或公司周邊的工程。",
+        "en": "Check nearby roadworks and permitted work hours in New Taipei City on your iPhone. Open nearby roadworks from your Apple Watch face to see what’s happening near home or work."
+      },
+      "extra": [
+        {
+          "url": "https://apps.apple.com/tw/app/id6838525115",
+          "label": {
+            "zh-Hant": "iPhone 下載（台灣）",
+            "en": "iPhone download (Taiwan)"
+          }
+        }
+      ],
+      "data": {
+        "zh-Hant": [
+          "免登入即可查詢。定位為選用，家與公司地點儲存在裝置並透過 Apple 配對功能同步。Apple 服務處理地圖與地址搜尋，iPhone 版使用 Google AdMob。完整說明見 AtC 官網的繁體中文隱私權政策。"
+        ],
+        "en": [
+          "No account is required. Location access is optional, and home and work locations are stored on the devices and synced through Apple pairing. Apple services handle maps and address search, and the iPhone app uses Google AdMob. See the AtC website for the full Traditional Chinese privacy policy."
+        ]
+      },
+      "services": ["app-store", "cloudflare"]
+    },
+    {
       "id": "tallybud",
       "work": "011",
       "listed": true,
