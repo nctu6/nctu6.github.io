@@ -177,27 +177,30 @@
         "zh-Hant": [
           "雙幣記帳",
           "像素植物",
-          "iPhone"
+          "iPhone",
+          "Apple Watch"
         ],
         "en": [
           "Dual-currency tracking",
           "Pixel plants",
-          "iPhone"
+          "iPhone",
+          "Apple Watch"
         ],
         "ja": [
           "外貨対応の家計簿",
           "ドット絵の植物",
-          "iPhone"
+          "iPhone",
+          "Apple Watch"
         ]
       },
       "summary": {
-        "zh-Hant": "離線雙幣記帳與像素小苗",
-        "en": "Offline expense tracking with a pixel-art seedling"
+        "zh-Hant": "離線雙幣記帳與像素小苗，支援 Apple Watch",
+        "en": "Offline expense tracking with a pixel-art seedling and Apple Watch support"
       },
       "description": {
-        "zh-Hant": "離線記下台幣、日圓等支出，等信用卡入帳再補實扣。天天記帳，培育像素小苗。",
-        "en": "Log expenses offline and add the final card charge later. Grow a pixel-art seedling as you track spending.",
-        "ja": "外貨での支出をオフラインで記録し、カードの確定額をあとから追加。家計簿をつけながらドット絵の苗を育てられます。"
+        "zh-Hant": "用 Apple Watch 查看支出、快速記帳或替小苗澆水。在 iPhone 可離線記下台幣、日圓等支出，等信用卡入帳再補實扣。",
+        "en": "Check spending, log a preset expense, or water your pixel-art seedling on Apple Watch. On iPhone, record expenses offline and add the final card charge later.",
+        "ja": "Apple Watchで支出を確認し、よく使う支出の記帳や苗の水やりができます。iPhoneでは外貨の支出をオフラインで記録し、カードの確定額をあとから追加できます。"
       },
       "extra": [
         {
@@ -837,22 +840,24 @@
           "地圖",
           "信用卡優惠",
           "iPhone",
+          "Apple Watch",
           "非官方"
         ],
         "en": [
           "Map",
           "Card offers",
           "iPhone",
+          "Apple Watch",
           "Unofficial"
         ]
       },
       "summary": {
-        "zh-Hant": "在地圖上查詢附近刷卡優惠",
-        "en": "Find nearby Amex Taiwan offers on a map"
+        "zh-Hant": "在地圖上查附近刷卡優惠，支援 Apple Watch",
+        "en": "Find nearby card offers on a map or on Apple Watch"
       },
       "description": {
-        "zh-Hant": "在地圖上找你附近的美國運通台灣卡友優惠。網頁版與 iPhone App 都能使用，允許定位後，會依你的位置列出附近可用的優惠。",
-        "en": "Find American Express Taiwan card offers near you on a map, on the web or in the iPhone app. Allow location access and it lists the offers available nearby."
+        "zh-Hant": "用 Apple Watch 查看附近適用的美國運通卡友優惠與詳情。在網頁版或 iPhone App 允許定位後，也能在地圖上查詢附近優惠。",
+        "en": "See nearby American Express offers for your cards and check the details on Apple Watch. On the web or in the iPhone app, allow location access to see nearby offers on the map."
       },
       "metrics": [
         {
