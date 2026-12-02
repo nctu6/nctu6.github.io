@@ -9,6 +9,7 @@ const publicSites = new Map([
   ["galaxy.0x6.ai", {}],
   ["game.0x6.ai", {"sitemap":"/sitemap.xml","disallow":["/popularity.json","/me/","/api/","/auth/"]}],
   ["history.0x6.ai", {}],
+  ["ma.0x6.ai", {}],
   ["poe.0x6.ai", {"disallow":["/admin","/api/","/auth/"]}],
   ["shuhai.0x6.ai", {}],
   ["taiwan-last-train.0x6.ai", {}],
