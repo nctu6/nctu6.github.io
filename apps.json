@@ -345,12 +345,14 @@
         "zh-Hant": [
           "X",
           "藝人",
-          "公開典藏"
+          "公開典藏",
+          "iPhone"
         ],
         "en": [
           "X",
           "Celebrities",
-          "Public archive"
+          "Public archive",
+          "iPhone"
         ]
       },
       "summary": {
@@ -381,6 +383,24 @@
         "zh-Hant": "打開 galaxy.0x6.ai",
         "en": "Open galaxy.0x6.ai"
       },
+      "extra": [
+        {
+          "url": "https://apps.apple.com/tw/app/id6842694575",
+          "label": {
+            "zh-Hant": "App Store 下載（台灣）",
+            "en": "App Store download (Taiwan)",
+            "ja": "App Storeでダウンロード（台湾）"
+          }
+        },
+        {
+          "url": "https://apps.apple.com/jp/app/id6842694575",
+          "label": {
+            "zh-Hant": "App Store 下載（日本）",
+            "en": "App Store download (Japan)",
+            "ja": "App Storeでダウンロード（日本）"
+          }
+        }
+      ],
       "data": {
         "zh-Hant": [
           "未登入時不設定 cookie，沒有廣告或第三方分析；只記每日總瀏覽數，不記錄誰看了哪個帳號。",
