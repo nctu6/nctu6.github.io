@@ -53,6 +53,16 @@
       "category": "auth",
       "privacy": "https://policies.google.com/privacy"
     },
+    "google-drive": {
+      "name": "Google Drive",
+      "category": "cloud-storage",
+      "privacy": "https://policies.google.com/privacy"
+    },
+    "google-admob": {
+      "name": "Google AdMob",
+      "category": "advertising",
+      "privacy": "https://policies.google.com/privacy"
+    },
     "portaly": {
       "name": "Portaly",
       "category": "payment",
@@ -95,6 +105,16 @@
       "en": "Sign-in",
       "ja": "ログイン"
     },
+    "cloud-storage": {
+      "zh-Hant": "雲端儲存",
+      "en": "Cloud storage",
+      "ja": "クラウドストレージ"
+    },
+    "advertising": {
+      "zh-Hant": "廣告",
+      "en": "Advertising",
+      "ja": "広告"
+    },
     "payment": {
       "zh-Hant": "金流",
       "en": "Payments",
@@ -102,6 +122,69 @@
     }
   },
   "apps": [
+    {
+      "id": "pagekeepsakes",
+      "work": "013",
+      "listed": true,
+      "kind": "ios",
+      "visual": "image",
+      "image": "/images/pagekeepsakes.png",
+      "imageAlt": {
+        "zh-Hant": "讀跡 App 圖示",
+        "en": "PageKeepsakes app icon",
+        "ja": "讀跡のアプリアイコン"
+      },
+      "url": "https://keep.0x6.ai/",
+      "localizedUrl": {
+        "en": "https://keep.0x6.ai/en/",
+        "ja": "https://keep.0x6.ai/ja/"
+      },
+      "domain": "keep.0x6.ai",
+      "name": {
+        "zh-Hant": "讀跡",
+        "en": "PageKeepsakes",
+        "ja": "讀跡"
+      },
+      "tags": {
+        "zh-Hant": ["閱讀筆記", "iPhone", "iPad", "Apple Watch"],
+        "en": ["Reading notes", "iPhone", "iPad", "Apple Watch"],
+        "ja": ["読書ノート", "iPhone", "iPad", "Apple Watch"]
+      },
+      "summary": {
+        "zh-Hant": "閱讀筆記、手寫便條與待辦，支援 Apple Watch",
+        "en": "Reading highlights, handwritten sticky notes, and tasks with Apple Watch support",
+        "ja": "読書ノート、手書き付箋、タスクをまとめて管理。Apple Watch 対応"
+      },
+      "description": {
+        "zh-Hant": "匯入 Kindle、Kobo 和讀墨劃線，在 iPhone 或 iPad 手寫或打字做便條、整理待辦。用配對的 Apple Watch 快速新增便條或完成待辦。",
+        "en": "Import highlights from Kindle, Kobo, and Readmoo. Type or handwrite sticky notes and manage tasks on iPhone or iPad. Add a quick note or check off a task on your paired Apple Watch.",
+        "ja": "Kindle、Kobo、Readmoo のハイライトを取り込み、iPhone や iPad で手書きや入力による付箋とタスクを管理できます。ペアリングした Apple Watch からも付箋の追加やタスクの完了ができます。"
+      },
+      "extra": [
+        {
+          "url": "https://apps.apple.com/tw/app/id6842395459",
+          "label": {
+            "zh-Hant": "App Store 下載（台灣）",
+            "en": "App Store download (Taiwan)",
+            "ja": "App Storeでダウンロード（台湾）"
+          }
+        },
+        {
+          "url": "https://apps.apple.com/jp/app/id6842395459",
+          "label": {
+            "zh-Hant": "App Store 下載（日本）",
+            "en": "App Store download (Japan)",
+            "ja": "App Storeでダウンロード（日本）"
+          }
+        }
+      ],
+      "data": {
+        "zh-Hant": ["筆記與待辦保存在裝置上，核心功能免登入。可選用 Google Drive 在 App 專用資料空間備份；每月回顧提供選看的 Google AdMob 獎勵廣告。完整說明見讀跡官網的隱私權政策。"],
+        "en": ["Notes and tasks are stored on the device, and core features work without signing in. Google Drive backups use the app's own data folder when enabled. Monthly Review offers optional Google AdMob rewarded ads. See the PageKeepsakes privacy policy for details."],
+        "ja": ["ノートとタスクは端末に保存され、基本機能はログイン不要です。任意の Google Drive バックアップはアプリ専用領域に保存されます。月ごとの振り返りには任意で視聴できる Google AdMob のリワード広告があります。詳細は讀跡のプライバシーポリシーをご覧ください。"]
+      },
+      "services": ["app-store", "google-signin", "google-drive", "google-admob", "cloudflare"]
+    },
     {
       "id": "atc",
       "work": "012",
