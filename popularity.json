@@ -1,35 +1,35 @@
 {
-  "updated": "2026-12-05T02:39:05.292Z",
+  "updated": "2026-12-06T01:52:42.563Z",
   "apps": {
     "game": {
-      "score": 308,
+      "score": 241,
       "metric": "pageviews_30d",
-      "updated": "2026-12-05T00:10:01Z"
+      "updated": "2026-12-06T00:10:01Z"
     },
     "x-galaxy": {
-      "score": 125,
+      "score": 115,
       "metric": "pageviews_30d",
-      "updated": "2026-12-04T16:05:00Z"
+      "updated": "2026-12-05T16:05:00Z"
     },
     "shuhai": {
-      "score": 238,
+      "score": 224,
       "metric": "pageviews_30d",
-      "updated": "2026-12-05T02:39:05Z"
+      "updated": "2026-12-06T01:52:41Z"
     },
     "history-map": {
-      "score": 223,
+      "score": 214,
       "metric": "pageviews_30d",
-      "updated": "2026-12-04T05:18:36Z"
+      "updated": "2026-12-05T05:18:36Z"
     },
     "connect6": {
-      "score": 58,
+      "score": 55,
       "metric": "pageviews_30d",
-      "updated": "2026-12-05T02:39:05Z"
+      "updated": "2026-12-06T01:52:42Z"
     },
     "agentusecases": {
-      "score": 15706,
+      "score": 15766,
       "metric": "pageviews_30d",
-      "updated": "2026-12-04T03:02:25Z"
+      "updated": "2026-12-05T03:02:25Z"
     },
     "taiwan-last-train": {
       "score": 120,
@@ -37,14 +37,14 @@
       "updated": "2026-12-05T02:39:05Z"
     },
     "amex-web": {
-      "score": 110,
+      "score": 116,
       "metric": "pageviews_30d",
-      "updated": "2026-12-05T02:39:05Z"
+      "updated": "2026-12-06T01:52:42Z"
     },
     "x-feed": {
-      "score": 364,
+      "score": 363,
       "metric": "pageviews_30d",
-      "updated": "2026-12-05T02:39:05Z"
+      "updated": "2026-12-06T01:52:42Z"
     }
   }
 }
