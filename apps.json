@@ -38,6 +38,11 @@
       "category": "platform",
       "privacy": "https://x.com/privacy"
     },
+    "youtube": {
+      "name": "YouTube",
+      "category": "platform",
+      "privacy": "https://policies.google.com/privacy"
+    },
     "app-store": {
       "name": "Apple App Store",
       "category": "distribution",
@@ -122,6 +127,53 @@
     }
   },
   "apps": [
+    {
+      "id": "danbing-ai",
+      "work": "014",
+      "listed": true,
+      "kind": "web",
+      "category": "youtube",
+      "popularityApi": null,
+      "visual": "image",
+      "image": "/images/danbing-ai.webp",
+      "imageAlt": {
+        "zh-Hant": "蛋餅看 AI 的像素風頻道橫幅",
+        "en": "Pixel-art banner for 蛋餅看 AI"
+      },
+      "url": "https://www.youtube.com/@0x6ai",
+      "domain": "youtube.com",
+      "name": {
+        "zh-Hant": "蛋餅看 AI",
+        "en": "蛋餅看 AI"
+      },
+      "tags": {
+        "zh-Hant": ["YouTube", "AI 新聞", "大型語言模型", "短影音"],
+        "en": ["YouTube", "AI news", "Large language models", "Shorts"]
+      },
+      "summary": {
+        "zh-Hant": "台灣華語的 AI 新聞與實作教學短片",
+        "en": "AI news and hands-on tutorials in Taiwanese Mandarin"
+      },
+      "description": {
+        "zh-Hant": "台灣華語 AI 新聞與實作教學，首支短片介紹 Mac mini 本機推論。",
+        "en": "AI news in Taiwanese Mandarin, starting with local LLMs on Mac mini."
+      },
+      "extra": [
+        {
+          "url": "https://www.youtube.com/shorts/wsYsjTwhZfw",
+          "label": {
+            "zh-Hant": "觀看首支短片",
+            "en": "Watch the first Short"
+          }
+        }
+      ],
+      "data": {
+        "zh-Hant": ["頻道與影片由 YouTube 提供。點開連結後，資料處理適用 YouTube 的隱私權政策。"],
+        "en": ["The channel and videos are hosted on YouTube. YouTube’s privacy policy applies when you open a link."],
+        "ja": ["チャンネルと動画は YouTube で提供しています。リンク先では YouTube のプライバシーポリシーが適用されます。"]
+      },
+      "services": ["youtube"]
+    },
     {
       "id": "pagekeepsakes",
       "work": "013",

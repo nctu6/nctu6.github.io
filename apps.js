@@ -86,7 +86,7 @@
   const PAGE_SIZE = 24;
   const VIEW_KEY = "0x6-works-view";
   const SORTS = ["popular", "newest", "oldest"];
-  const CATEGORIES = ["ai", "ios", "web", "line"];
+  const CATEGORIES = ["ai", "ios", "web", "line", "youtube"];
   const state = { q: "", category: "", tag: "", sort: "popular", limit: PAGE_SIZE, view: "grid", bound: false };
   const categoryOf = (app) => app.category || (app.kind === "store" ? "line" : app.kind);
   let scores = {}; /* from /popularity.json, collected daily by scripts/update-popularity.mjs */

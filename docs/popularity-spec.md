@@ -37,10 +37,11 @@ Every 0x6.ai work implements exactly this. No per-site variations.
   `popularity.json` in the site repo. The browser never calls the work domains.
 
 ## Adding a new work
-- Every new listed app in `apps.json` (`"listed": true`) must set
+- Every new listed app on its own domain in `apps.json` (`"listed": true`) must set
   `"popularityApi": "https://<domain>/popularity.json"`, where `<domain>` is that entry's `domain`.
 - The work must implement this spec exactly, with no variations: same URL path, headers, body keys, metric and counting rule.
 - Until it has data, the endpoint still publishes `"score": 0`.
 - Only a pinned app (`"pinned": true`, currently LINE stickers) may omit `popularityApi`.
-  `scripts/update-popularity.mjs` prints a GitHub Actions warning for any listed, non-pinned app without one,
-  or with a `popularityApi` that is not `https://<domain>/popularity.json`.
+- A work hosted entirely on a third-party platform, such as a YouTube channel, can set `"popularityApi": null`.
+  The portfolio lists these works without a popularity score. For other listed works,
+  `scripts/update-popularity.mjs` warns when the endpoint is missing or differs from `https://<domain>/popularity.json`.

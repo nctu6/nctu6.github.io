@@ -66,9 +66,9 @@ async function main() {
   const oldApps = previous && typeof previous.apps === "object" && previous.apps ? previous.apps : {};
   const sources = apps.filter((app) => app && app.id && typeof app.popularityApi === "string" && app.popularityApi);
 
-  /* Spec rule for every work (docs/popularity-spec.md, "Adding a new work"): flag missing or non-standard endpoints. */
+  /* Flag missing or non-standard endpoints for works that report page views. */
   for (const app of apps) {
-    if (!app || !app.listed || app.pinned) continue;
+    if (!app || !app.listed || app.pinned || app.popularityApi === null) continue;
     const expected = app.domain ? `https://${app.domain}/popularity.json` : "https://<domain>/popularity.json";
     if (!app.popularityApi) {
       console.log(`::warning title=Missing popularityApi::${app.id} is listed but has no popularityApi; add "popularityApi": "${expected}" to apps.json (see docs/popularity-spec.md).`);
