@@ -11,6 +11,10 @@ const publicSites = new Map([
   ["history.0x6.ai", {}],
   ["ma.0x6.ai", {}],
   ["poe.0x6.ai", {"disallow":["/admin","/api/","/auth/"]}],
+  ["sfr.0x6.ai", {
+    sitemap: "/sitemap.xml",
+    extraTraining: ["anthropic-ai", "CCBot", "Applebot-Extended", "Bytespider", "Meta-ExternalAgent", "Amazonbot", "cohere-ai"],
+  }],
   ["shuhai.0x6.ai", {}],
   ["taiwan-last-train.0x6.ai", {}],
   ["tallybud.0x6.ai", {}],
@@ -36,7 +40,7 @@ function robots(url) {
   const groups = [
     group(searchAgents, directives),
     group(["*"], directives),
-    group(trainingAgents, ["Disallow: /"]),
+    group([...trainingAgents, ...(site.extraTraining ?? [])], ["Disallow: /"]),
   ];
   if (site.sitemap) groups.push(`Sitemap: ${new URL(site.sitemap, url).href}`);
   return groups.join("\n\n") + "\n";
