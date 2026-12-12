@@ -128,6 +128,44 @@
   },
   "apps": [
     {
+      "id": "blog",
+      "work": "015",
+      "listed": true,
+      "kind": "web",
+      "popularityApi": "https://blog.0x6.ai/popularity.json",
+      "visual": "image",
+      "image": "/images/blog.webp",
+      "imageAlt": {
+        "zh-Hant": "AI 實作筆記首頁與本機 AI 教學",
+        "en": "Hands-on AI Notes home page featuring a local AI tutorial"
+      },
+      "url": "https://blog.0x6.ai/",
+      "domain": "blog.0x6.ai",
+      "name": {
+        "zh-Hant": "AI 實作筆記",
+        "en": "Hands-on AI Notes",
+        "ja": "AI 実践ノート"
+      },
+      "tags": {
+        "zh-Hant": ["部落格", "本機 AI", "實作教學"],
+        "en": ["Blog", "Local AI", "Tutorials"]
+      },
+      "summary": {
+        "zh-Hant": "本機 AI 工具的實測與操作教學",
+        "en": "Hands-on tests and tutorials for local AI tools"
+      },
+      "description": {
+        "zh-Hant": "記錄在自己的電腦上實測 AI 工具的過程，從硬體需求、軟體設定到第一次離線推論，附上可跟著做的步驟。",
+        "en": "Follow practical guides to running AI on your own computer, from checking hardware and setting up software to running your first offline inference."
+      },
+      "data": {
+        "zh-Hant": ["文章可直接閱讀，部分文章嵌入 YouTube 影片。載入影片播放器時，瀏覽器會連線至 YouTube。"],
+        "en": ["Articles are publicly readable. Some embed YouTube videos, and your browser connects to YouTube when it loads the player."],
+        "ja": ["記事は一般公開しています。一部の記事には YouTube 動画を埋め込んでおり、プレーヤーの読み込み時にブラウザーが YouTube に接続します。"]
+      },
+      "services": ["cloudflare", "youtube"]
+    },
+    {
       "id": "danbing-ai",
       "work": "014",
       "listed": true,
