@@ -1,10 +1,9 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { renderHomePortfolio } from "./render-home-portfolio.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
-const [language, catalog] = await Promise.all(["language.json", "apps.json"].map(read));
-const { en } = JSON.parse(language);
-const workNames = new Map(JSON.parse(catalog).apps.map((app) => [app.url, app.name?.en]));
+const { en } = JSON.parse(await read("language.json"));
 const check = process.argv.includes("--check");
 const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const escape = (value) => value.replace(/[&<>"]/g, (character) => entities[character]);
@@ -52,12 +51,7 @@ for (const [page, source, destination] of [
       '<a href="' + source + '" lang="zh-Hant" hreflang="zh-Hant" data-language-alternate>繁中</a>');
 
   if (page === "index") {
-    html = html.replace(/<!-- home-work-links:start -->[\s\S]*?<!-- home-work-links:end -->/, (section) =>
-      section.replace(/(<a href="([^"]+)"[^>]*>)[^<]+(<\/a>)/g, (_, open, url, close) => {
-        const name = workNames.get(url);
-        if (!name) throw new Error("Missing English work name: " + url);
-        return open + escape(name) + close;
-      }));
+    html = renderHomePortfolio(html, "en");
   } else {
     html = html.replace(/(<script type="application\/ld\+json">)\s*([\s\S]*?)\s*(<\/script>)/,
       (_, open, raw, close) => {
@@ -79,4 +73,11 @@ for (const [page, source, destination] of [
     await mkdir(new URL("./", outputFile), { recursive: true });
     await writeFile(outputFile, html);
   }
+}
+
+const chinese = await read("index.html");
+const rendered = renderHomePortfolio(chinese, "zh-Hant");
+if (rendered !== chinese) {
+  if (check) throw new Error("Regenerate the homepage with npm run render");
+  await writeFile(new URL("index.html", root), rendered);
 }

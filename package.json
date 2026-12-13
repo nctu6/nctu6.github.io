@@ -1,0 +1,11 @@
+{
+  "name": "0x6-portfolio",
+  "private": true,
+  "scripts": {
+    "render": "node scripts/render-english-pages.mjs",
+    "check": "node scripts/render-english-pages.mjs --check"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12"
+  }
+}

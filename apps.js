@@ -51,7 +51,13 @@
   let lineStickers = [];
 
   function stickerImages() {
-    return lineStickers.map((item) => el("img", { src: item.image, alt: "", loading: "lazy", decoding: "async" }));
+    return lineStickers.map(({ image }) => {
+      const small = image.replace("/LINEStorePC/main.png", "/iPhone/main.png");
+      return el("img", {
+        src: small, srcset: small !== image ? small + " 1x, " + image + " 2x" : null,
+        alt: "", width: 120, height: 120, loading: "lazy", decoding: "async"
+      });
+    });
   }
 
   function visual(app) {
@@ -76,8 +82,15 @@
         el("span", { class: "map-me" }));
     }
     if (app.visual === "image" && app.image) {
+      const responsive = app.id === "agentusecases";
       return el("div", { class: app.kind === "ios" ? "cover-visual is-app-icon" : "cover-visual" },
-        el("img", { src: app.image, alt: "", loading: "lazy", decoding: "async" }));
+        el("img", {
+          src: responsive ? "/images/agentusecases-480.webp" : app.image,
+          srcset: responsive ? "/images/agentusecases-480.webp 480w, /images/agentusecases-960.webp 960w, " + app.image + " 1200w" : null,
+          sizes: responsive ? "(max-width: 740px) calc(100vw - 48px), (max-width: 1440px) 28vw, 395px" : null,
+          width: responsive ? 1200 : null, height: responsive ? 1200 : null,
+          alt: "", loading: "lazy", decoding: "async"
+        }));
     }
     return el("div", { class: "generic-visual", "aria-hidden": "true" }, el("span", { text: app.domain || "0x6.ai" }));
   }
@@ -432,35 +445,47 @@
     onRender(fn) { hooks.push(fn); if (data) fn(data); }
   };
 
-  if (homeList) {
-    fetch("/stickers.json", { cache: "no-cache" })
-      .then((response) => response.ok ? response.json() : null)
-      .then((json) => {
-        if (!Array.isArray(json?.items)) return;
-        lineStickers = json.items.filter((item) => typeof item?.image === "string").slice(0, 3);
-        document.querySelectorAll(".line-visual").forEach((node) => node.replaceChildren(...stickerImages()));
-      })
-      .catch(() => {});
+  function loadSnapshot({ catalog, popularity, stickers }) {
+    data = catalog;
+    scores = popularity;
+    lineStickers = stickers;
   }
 
-  const popularity = homeList
-    ? fetch("/popularity.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-    : Promise.resolve(null);
+  // The static renderer uses the same cards, ordering, and controls as the live site.
+  if (window.AppsBuildSnapshot) {
+    loadSnapshot(window.AppsBuildSnapshot);
+    render();
+    resolveReady(data);
+    return;
+  }
+
+  const snapshot = homeList && document.getElementById("portfolio-snapshot");
+  if (snapshot) {
+    loadSnapshot(JSON.parse(snapshot.textContent));
+    // The default cards are already in the HTML. Apply only saved views and deep links.
+    bindToolbar(homeList);
+    const renderPreferences = () => {
+      if (state.q || state.category || state.tag || state.sort !== "popular" || state.view !== "grid") renderWorks(homeList);
+    };
+    if (window.I18n) I18n.onApply(renderPreferences);
+    else renderPreferences();
+    resolveReady(data);
+    loadStats();
+    return;
+  }
+
   fetch(document.body.dataset.appsSrc || "/apps.json")
     .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-    .then((json) => popularity.then((pop) => [json, pop]))
-    .then(([json, pop]) => {
+    .then((json) => {
       data = json;
-      scores = (pop && pop.apps && typeof pop.apps === "object") ? pop.apps : {};
       render();
       if (window.I18n) I18n.onApply(render);
       resolveReady(data);
-      if (homeList) loadStats();
     })
     .catch(() => {
       if (homeList) {
         homeList.removeAttribute("aria-busy");
-        homeList.hidden = !homeList.querySelector(".works-links");
+        homeList.hidden = !homeList.querySelector(".work-tile");
         document.getElementById("works-unavailable").hidden = false;
       }
       resolveReady(null);
