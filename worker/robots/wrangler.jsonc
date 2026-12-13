@@ -8,6 +8,22 @@
     {
       "pattern": "https://*.0x6.ai/robots.txt",
       "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://amex.0x6.ai/sitemap.xml",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://atc.0x6.ai/sitemap.xml",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://galaxy.0x6.ai/sitemap.xml",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://tallybud.0x6.ai/sitemap.xml",
+      "zone_name": "0x6.ai"
     }
   ],
   "observability": {

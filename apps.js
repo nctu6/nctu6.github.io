@@ -460,7 +460,7 @@
     .catch(() => {
       if (homeList) {
         homeList.removeAttribute("aria-busy");
-        homeList.hidden = true;
+        homeList.hidden = !homeList.querySelector(".works-links");
         document.getElementById("works-unavailable").hidden = false;
       }
       resolveReady(null);

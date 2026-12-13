@@ -227,6 +227,7 @@ img { display: block; max-width: 100%; }
 .chip-short { display: none; }
 
 .works-grid { min-width: 0; }
+.works-links { grid-column: 1 / -1; margin: 0; padding-inline-start: 1.5rem; line-height: 1.8; }
 .works-grid.is-list { overflow: clip; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .works-caption, .works-grid.is-list .work-tile {
   display: grid; grid-template-columns: minmax(0, 263px) minmax(0, 1fr) minmax(0, 212px) 16px;

@@ -1,12 +1,12 @@
 const publicSites = new Map([
   ["agentusecases.0x6.ai", {"sitemap":"/sitemap.xml"}],
-  ["amex.0x6.ai", {}],
-  ["atc.0x6.ai", {}],
+  ["amex.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/"] }],
+  ["atc.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/", "/guide", "/support"] }],
   ["blog.0x6.ai", {"sitemap":"/sitemap-index.xml"}],
   ["connect6.0x6.ai", {}],
   ["darkia.0x6.ai", {}],
   ["gacha.0x6.ai", {}],
-  ["galaxy.0x6.ai", {}],
+  ["galaxy.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/", "/about/"] }],
   ["game.0x6.ai", {"sitemap":"/sitemap.xml","disallow":["/popularity.json","/me/","/api/","/auth/"]}],
   ["history.0x6.ai", {}],
   ["ma.0x6.ai", {}],
@@ -17,7 +17,10 @@ const publicSites = new Map([
   }],
   ["shuhai.0x6.ai", {}],
   ["taiwan-last-train.0x6.ai", {}],
-  ["tallybud.0x6.ai", {}],
+  ["tallybud.0x6.ai", {
+    sitemap: "/sitemap.xml",
+    sitemapPages: ["/", "/guide", "/support", "/en/", "/en/guide", "/en/support", "/ja/", "/ja/guide", "/ja/support"],
+  }],
   ["x.0x6.ai", {}],
 ]);
 
@@ -27,6 +30,7 @@ const headers = {
   "content-type": "text/plain; charset=utf-8",
   "cache-control": "public, max-age=300",
 };
+const sitemapHeaders = { ...headers, "content-type": "application/xml; charset=utf-8" };
 
 function group(agents, directives) {
   return [...agents.map((agent) => `User-agent: ${agent}`), ...directives].join("\n");
@@ -46,12 +50,34 @@ function robots(url) {
   return groups.join("\n\n") + "\n";
 }
 
+function sitemap(origin, pages) {
+  const entries = pages.map((path) => {
+    const location = new URL(path, origin).href.replaceAll("&", "&amp;");
+    return `  <url><loc>${location}</loc></url>`;
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries,
+    "</urlset>",
+    "",
+  ].join("\n");
+}
+
 export default {
   fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname !== "/robots.txt" || !["GET", "HEAD"].includes(request.method)) {
+    if (!["GET", "HEAD"].includes(request.method)) {
       return fetch(request);
     }
-    return new Response(request.method === "HEAD" ? null : robots(url), { headers });
+    const head = request.method === "HEAD";
+    if (url.pathname === "/robots.txt") {
+      return new Response(head ? null : robots(url), { headers });
+    }
+    const site = publicSites.get(url.hostname);
+    if (site?.sitemapPages && url.pathname === site.sitemap) {
+      return new Response(head ? null : sitemap(url.origin, site.sitemapPages), { headers: sitemapHeaders });
+    }
+    return fetch(request);
   },
 };
