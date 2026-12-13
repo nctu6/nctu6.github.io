@@ -6,6 +6,9 @@
   <title>關於 | 0x6.ai</title>
   <meta name="description" data-i18n-attr="content:metaDesc" content="0x6.ai 是 AI 工程師的獨立工作室，作品包括「美運優惠：附近刷卡優惠地圖」（amex.0x6.ai）、X 動態新聞與 LINE 貼圖。">
   <link rel="canonical" href="https://0x6.ai/about.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://0x6.ai/about.html">
+  <link rel="alternate" hreflang="en" href="https://0x6.ai/en/about/">
+  <link rel="alternate" hreflang="x-default" href="https://0x6.ai/about.html">
   <meta property="og:site_name" content="0x6.ai">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://0x6.ai/about.html">
@@ -32,10 +35,7 @@
   "name": "關於 | 0x6.ai",
   "description": "0x6.ai 是 AI 工程師的獨立工作室，作品包括「美運優惠：附近刷卡優惠地圖」（amex.0x6.ai）、X 動態新聞與 LINE 貼圖。",
   "url": "https://0x6.ai/about.html",
-  "inLanguage": [
-    "zh-Hant",
-    "en"
-  ],
+  "inLanguage": "zh-Hant",
   "mainEntity": {
     "@type": "Organization",
     "@id": "https://0x6.ai/#org",
@@ -56,9 +56,9 @@
   }
 }
   </script>
-  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/site.css?v=localized-pages">
 </head>
-<body data-page="about" data-i18n-src="/language.json?v=meiyun-site-metadata">
+<body data-page="about" data-fixed-lang="zh-Hant" data-i18n-src="/language.json?v=meiyun-site-metadata">
   <a class="skip-link" href="#main" data-i18n="skipContent">跳至主要內容</a>
   <header class="site-header">
     <div class="header-inner shell">
@@ -70,8 +70,7 @@
         <a class="mobile-contact" href="mailto:support@0x6.ai"><span data-i18n="contactLabel">聯絡</span><img class="icon" src="/assets/portfolio/chevron-down.svg" width="16" height="16" alt=""></a>
       </nav>
       <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" lang="zh-Hant" data-lang="zh-Hant" aria-pressed="true">繁中</button>
+        <a href="/en/about/" lang="en" hreflang="en" data-language-alternate>EN</a>
       </div>
       <a class="button" href="mailto:support@0x6.ai" data-i18n="contactLabel">聯絡</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
@@ -158,7 +157,7 @@
     </div>
   </footer>
 
-  <script src="/i18n.js"></script>
+  <script src="/i18n.js?v=localized-pages"></script>
   <script src="/site.js"></script>
 </body>
 </html>

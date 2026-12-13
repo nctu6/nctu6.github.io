@@ -27,6 +27,8 @@
   }
 
   function detectLang() {
+    const fixedLang = document.body.dataset.fixedLang;
+    if (SUPPORTED.includes(fixedLang)) return fixedLang;
     const fromUrl = urlLang();
     if (SUPPORTED.includes(fromUrl)) return fromUrl;
     try {
