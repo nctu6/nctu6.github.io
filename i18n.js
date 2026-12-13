@@ -10,6 +10,16 @@
   const LINE_STORE_BASE = "https://store.line.me/stickershop/author/5344394/";
   const page = document.body.dataset.page || "index";
   const SUPPORTED = (document.body.dataset.langs || "zh-Hant en").split(/\s+/).filter((code) => ALL.includes(code));
+  const fixedLang = document.body.dataset.fixedLang;
+  const alternate = document.querySelector("[data-language-alternate]");
+  if (fixedLang === "zh-Hant" && alternate && urlLang() === "en") {
+    const legacy = new URL(location.href);
+    const destination = new URL(alternate.href);
+    legacy.searchParams.delete("lang");
+    destination.search = legacy.search;
+    destination.hash = legacy.hash;
+    location.replace(destination);
+  }
   let dict = null;
   let lang = detectLang();
   const listeners = [];
@@ -27,7 +37,6 @@
   }
 
   function detectLang() {
-    const fixedLang = document.body.dataset.fixedLang;
     if (SUPPORTED.includes(fixedLang)) return fixedLang;
     const fromUrl = urlLang();
     if (SUPPORTED.includes(fromUrl)) return fromUrl;
