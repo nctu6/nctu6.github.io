@@ -43,6 +43,7 @@ const scenes = [
 const paths = en => ({home:en?"/en/":"/", tour:en?"/en/experience/":"/experience/"});
 const esc = str => str.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;");
 const arrow = '<span aria-hidden="true">↗</span>';
+const newTab = 'target="_blank" rel="noopener"';
 const brand = '<img src="/assets/portfolio/mark.svg" width="32" height="32" alt="">0x6.ai';
 
 function stage(en, apps, tour) {
@@ -60,8 +61,8 @@ function stage(en, apps, tour) {
     const [,name,first,second,desc,cta]=copy(s);
     const url=(en && s.enUrl)||s.url||getApp(s.project);
     const extra=s.id==='books'?`<div class="day-exits">
-        <a href="${getApp("x-galaxy")}">${pick("白月光","GalaXy")} ${arrow}</a>
-        <a href="${getApp("game")}">${pick("白洞彼岸","Beyond the White Hole")} ${arrow}</a></div>`:"";
+        <a href="${getApp("x-galaxy")}" ${newTab}>${pick("白月光","GalaXy")} ${arrow}</a>
+        <a href="${getApp("game")}" ${newTab}>${pick("白洞彼岸","Beyond the White Hole")} ${arrow}</a></div>`:"";
     return `<article class="moment" data-key="${s.id}"${i?" inert":""}>
       <div class="scenery" aria-hidden="true">
         <picture>
@@ -75,7 +76,7 @@ function stage(en, apps, tour) {
         <h2><span>${first}</span> <span>${second}</span></h2>
         <p>${desc}</p>
         <div class="moment-actions">
-          <a class="button primary" data-project="${s.project}" href="${esc(url)}">${cta} ${arrow}</a>
+          <a class="button primary" data-project="${s.project}" href="${esc(url)}" ${newTab}>${cta} ${arrow}</a>
           ${tour?extra:`<a class="all-day" href="#works">${pick("全部作品","All works")} ↓</a>`}
         </div>
       </div>
@@ -95,7 +96,7 @@ function stage(en, apps, tour) {
       ${tour?"":`<a class="tour-link" href="${paths(en).tour}"><span class="play-symbol" aria-hidden="true">▶</span>${pick("體驗完整的一天","Explore the full day")} <small>01:08</small></a>`}
     </div>
     <p class="sr-only day-status" role="status"></p>
-    <noscript><nav class="no-script">${entries.map(s=>`<a href="${getApp(s.project)}">${copy(s)[1]}</a>`).join(" · ")}</nav></noscript>
+    <noscript><nav class="no-script">${entries.map(s=>`<a href="${getApp(s.project)}" ${newTab}>${copy(s)[1]}</a>`).join(" · ")}</nav></noscript>
   </section>`.replace(/^ +\n/gm, "");
 }
 

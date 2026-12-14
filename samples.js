@@ -18,7 +18,11 @@
     function pick(i) {
       const [,name,description,url] = items[i];
       const label = make(url ? "a" : "strong", "sample-name", name + (url ? " ↗" : ""));
-      if (url) label.href = url;
+      if (url) {
+        label.href = url;
+        label.target = "_blank";
+        label.rel = "noopener";
+      }
       output.replaceChildren(label, make("span","",description));
       Array.from(controls.children).forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
     }

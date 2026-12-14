@@ -78,6 +78,14 @@ for (const lang of ["zh-Hant","en"]) {
       assert.deepEqual([...document.querySelectorAll(".moment")].map(n=>n.dataset.key),expected);
       assert.equal(document.querySelectorAll(".moment:not([inert])").length,1);
       assert.equal(document.querySelectorAll(".moment a.primary[href^='https://']").length,expected.length);
+      for (const link of document.querySelectorAll(".day a")) {
+        if (link.href.startsWith("https://")) {
+          assert.equal(link.getAttribute("target"),"_blank");
+          assert.equal(link.getAttribute("rel"),"noopener");
+        } else {
+          assert.equal(link.hasAttribute("target"),false);
+        }
+      }
       assert.equal(document.querySelectorAll(".sky[fetchpriority=high]").length,1);
       for (const img of document.querySelectorAll(".scenery img,.scenery source")) {
         const asset = img.getAttribute("src") || img.getAttribute("srcset");
