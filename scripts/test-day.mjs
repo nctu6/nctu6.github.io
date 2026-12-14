@@ -1,0 +1,115 @@
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import test from "node:test";
+import { runInNewContext } from "node:vm";
+import { parseHTML } from "linkedom";
+
+const read = file => readFileSync(new URL("../"+file, import.meta.url), "utf8");
+const scripts = read("apps.js");
+const languages = JSON.parse(read("language.json"));
+const sitemap = read("sitemap.xml");
+const sceneNames = ["morning","streets","lunch","coffee","reading","train","books"];
+const ids = document => [...document.querySelectorAll(".work-tile")].map(n=>n.id);
+
+test("Reduced motion starts still and supports direct links, swipes and explicit playback",()=>{
+  const { document, window } = parseHTML(read("experience/index.html"));
+  const root = document.querySelector(".day");
+  const screen = root.querySelector(".screen");
+  const location = { hash:"#lunch" };
+  let scheduled, played = 0;
+  class Observer { observe() {} }
+  runInNewContext(read("day.js"),{
+    document, window, location,
+    history:{ replaceState:(_state,_title,hash)=>{location.hash=hash;} },
+    performance:{ now:()=>0 },
+    matchMedia:()=>({matches:true,addEventListener(){}}),
+    IntersectionObserver:Observer, ResizeObserver:Observer,
+    requestAnimationFrame:fn=>{scheduled=fn;return ++played;}
+  });
+  assert.equal(played,0);
+  assert.equal(root.dataset.current,"lunch");
+  function swipe(dx,dy) {
+    const start = new window.Event("touchstart");
+    start.touches = [{clientX:180,clientY:120}];
+    screen.dispatchEvent(start);
+    const end = new window.Event("touchend");
+    end.changedTouches = [{clientX:180+dx,clientY:120+dy}];
+    screen.dispatchEvent(end);
+  }
+  swipe(-15,80);
+  assert.equal(location.hash,"#lunch");
+  swipe(-100,5);
+  assert.equal(location.hash,"#coffee");
+  assert.equal(root.querySelector(".moment:not([inert])").dataset.key,"coffee");
+  assert.equal(played,0);
+  document.querySelector(".play").click();
+  assert.equal(played,1);
+  scheduled(68000);
+  assert.equal(location.hash,"#books");
+  assert.equal(document.querySelector(".play").getAttribute("aria-pressed"),"false");
+  assert.equal(document.querySelector(".clock").textContent,"01:08 / 01:08");
+});
+
+for (const lang of ["zh-Hant","en"]) {
+  const prefix = lang === "en" ? "en/" : "";
+  const home = read(prefix+"index.html");
+  const tour = read(prefix+"experience/index.html");
+  function filter(search, view="grid") {
+    const { document } = parseHTML(home);
+    const AppsBuildSnapshot = JSON.parse(document.getElementById("portfolio-snapshot").textContent);
+    const t = languages[lang];
+    const I18n = { lang, t:key=>t.index[key] ?? t.common[key] };
+    runInNewContext(scripts, {
+      document, window:{ I18n, AppsBuildSnapshot }, I18n, URLSearchParams,
+      location:{ search }, localStorage:{ getItem:()=>view }
+    });
+    return document;
+  }
+  test(lang+" · static links and scene artwork",()=>{
+    for (const [source,isTour] of [[home,false],[tour,true]]) {
+      const { document } = parseHTML(source);
+      const canonical = "https://0x6.ai/"+prefix+(isTour?"experience/":"");
+      assert.equal(document.querySelector("link[rel=canonical]").href, canonical);
+      assert.ok(sitemap.includes("<loc>"+canonical+"</loc>"));
+      assert.equal(document.querySelectorAll("h1").length,1);
+      assert.equal(document.documentElement.lang,lang);
+      const expected = isTour ? sceneNames : ["morning","lunch","train"];
+      assert.deepEqual([...document.querySelectorAll(".chapter")].map(n=>n.dataset.scene),expected);
+      assert.deepEqual([...document.querySelectorAll(".moment")].map(n=>n.dataset.key),expected);
+      assert.equal(document.querySelectorAll(".moment:not([inert])").length,1);
+      assert.equal(document.querySelectorAll(".moment a.primary[href^='https://']").length,expected.length);
+      assert.equal(document.querySelectorAll(".sky[fetchpriority=high]").length,1);
+      for (const img of document.querySelectorAll(".scenery img,.scenery source")) {
+        const asset = img.getAttribute("src") || img.getAttribute("srcset");
+        assert.ok(existsSync(new URL(".."+asset,import.meta.url)),asset);
+      }
+      if (isTour) {
+        assert.equal(document.querySelectorAll(".day-exits a").length,2);
+        assert.equal(document.querySelector(".sound").getAttribute("aria-pressed"),"false");
+        assert.equal(document.querySelector(".tour-language").href,lang==="en"?"/experience/":"/en/experience/");
+      } else {
+        assert.equal(document.querySelector(".tour-link").href,"/"+prefix+"experience/");
+        assert.ok(document.querySelector(".maker a"));
+        assert.equal(document.querySelectorAll(".popular-card a.popular-copy").length,3);
+        assert.equal(ids(document).length,JSON.parse(read("apps.json")).apps.filter(a=>a.listed).length);
+      }
+    }
+  });
+  test(lang+" · dual-platform works and regional App Store links",()=>{
+    const store = filter("?category=ios");
+    const web = ids(filter("?category=web"));
+    const links = [...store.querySelectorAll(".work-tile a.tile-extra")].map(n=>n.href);
+    const catalog = JSON.parse(read("apps.json")).apps.filter(a=>a.listed);
+    const expected = catalog.flatMap(a=>a.extra?.map(e=>e.url).filter(u=>u.startsWith("https://apps.apple.com/")) || []);
+    assert.deepEqual(links.sort(),expected.sort());
+    for (const id of ["amex-web","x-galaxy"]) {
+      assert.ok(web.includes(id) && ids(store).includes(id));
+      assert.match(store.querySelector("#"+id+" .tile-category").textContent,/iOS/);
+    }
+    for (const id of ["pagekeepsakes","tallybud","atc"]) assert.ok(ids(store).includes(id));
+    const list=filter("?category=ios&sort=newest","list");
+    assert.ok(list.querySelector("#works-list.is-list"));
+    assert.deepEqual(ids(list),catalog.filter(a=>ids(store).includes(a.id)).map(a=>a.id));
+    assert.deepEqual(ids(filter("?category=ios&q=tallybud")),["tallybud"]);
+  });
+}

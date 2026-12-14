@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { renderHomePortfolio } from "./render-home-portfolio.mjs";
+import { renderHomePortfolio, renderExperience } from "./render-home-portfolio.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
@@ -51,6 +51,7 @@ for (const [page, source, destination] of [
       '<a href="' + source + '" lang="zh-Hant" hreflang="zh-Hant" data-language-alternate>繁中</a>');
 
   if (page === "index") {
+    html = html.replace('href="/experience/"', 'href="/en/experience/"');
     html = renderHomePortfolio(html, "en");
   } else {
     html = html.replace(/(<script type="application\/ld\+json">)\s*([\s\S]*?)\s*(<\/script>)/,
@@ -80,4 +81,16 @@ const rendered = renderHomePortfolio(chinese, "zh-Hant");
 if (rendered !== chinese) {
   if (check) throw new Error("Regenerate the homepage with npm run render");
   await writeFile(new URL("index.html", root), rendered);
+}
+
+for (const english of [false, true]) {
+  const dir = new URL(english ? "en/experience/" : "experience/", root);
+  const file = new URL("index.html", dir);
+  const page = renderExperience(english);
+  if (check) {
+    if (await readFile(file, "utf8") !== page) throw Error("Regenerate the story with npm run render");
+  } else {
+    await mkdir(dir, {recursive:true});
+    await writeFile(file, page);
+  }
 }

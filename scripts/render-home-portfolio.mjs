@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import { parseHTML } from "linkedom";
+import { homeDay, experience } from "./day-pages.mjs";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 const [appsSource, catalog, popularity, stickers, languages] = await Promise.all([
@@ -21,9 +22,11 @@ const homepage = {
   stickers: stickers.items.filter((item) => typeof item.image === "string").slice(0, 3),
 };
 const snapshot = JSON.stringify(homepage).replaceAll("<", "\\u003c");
+export const renderExperience = en => experience(en, homepage.catalog.apps);
 const marker = /<!-- home-portfolio:start -->[\s\S]*?<!-- home-portfolio:end -->/;
 
 export function renderHomePortfolio(source, lang) {
+  source = homeDay(source, lang === "en", homepage.catalog.apps);
   if (!marker.test(source)) throw new Error("Missing homepage portfolio markers");
   const { document } = parseHTML(source);
   const translations = languages[lang];

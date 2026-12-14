@@ -102,6 +102,8 @@
   const CATEGORIES = ["ai", "ios", "web", "line", "youtube"];
   const state = { q: "", category: "", tag: "", sort: "popular", limit: PAGE_SIZE, view: "grid", bound: false };
   const categoryOf = (app) => app.category || (app.kind === "store" ? "line" : app.kind);
+  // A web tool can also ship an iOS app. Preserve its web category and regional links.
+  const hasIOS = (app) => app.kind === "ios" || app.extra?.some(e => e.url?.startsWith("https://apps.apple.com/"));
   let scores = {}; /* from /popularity.json, collected daily by scripts/update-popularity.mjs */
   let hay = new WeakMap();
 
@@ -215,18 +217,17 @@
     const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     return list.filter((a) => {
       const category = categoryOf(a);
-      const matchesCategory = !state.category || category === state.category || (state.category === "web" && category === "game");
+      const matchesCategory = !state.category || category === state.category ||
+        (state.category === "ios" && hasIOS(a)) || (state.category === "web" && category === "game");
       return matchesCategory && (!state.tag || tagKeys(a).includes(state.tag)) && terms.every((t) => haystack(a).includes(t));
     });
   }
 
   function popularCard(app) {
     const href = urlOf(app);
-    return el(href ? "a" : "article", {
-      class: "popular-card", href, target: href ? "_blank" : null, rel: href ? "noopener" : null, "data-app-id": app.id
-    },
+    return el("article", { class: "popular-card", "data-app-id": app.id },
       el("div", { class: "tile-thumb", "aria-hidden": "true" }, visual(app)),
-      el("div", { class: "popular-copy" },
+      el(href ? "a" : "div", { class: "popular-copy", href, target: href ? "_blank" : null, rel: href ? "noopener" : null },
         el("div", { class: "popular-meta" },
           el("span", { text: app.popularLabel || T("popularCategory-" + categoryOf(app), "PROJECT") }),
           href ? externalIcon() : null),
@@ -243,6 +244,8 @@
   function tile(app, popular) {
     const href = urlOf(app);
     const name = L(app.name);
+    const category = categoryOf(app);
+    const label = T("worksCategory-" + category, app.kind) + (category !== "ios" && hasIOS(app) ? " · iOS" : "");
     const keys = tagKeys(app);
     const title = href
       ? el("a", { class: "tile-link", href, target: "_blank", rel: "noopener", "aria-label": ui("aria") + " " + name }, L(app.shortName) || name)
@@ -254,7 +257,7 @@
         popular ? el("span", { class: "chip", text: T("worksPopularBadge", "Popular") }) : null),
       el("div", { class: "tile-info" },
         el("h3", { class: "tile-title" }, title),
-        el("p", { class: "tile-category", text: T("worksCategory-" + categoryOf(app), app.kind) })),
+        el("p", { class: "tile-category", text: label })),
       el("p", { class: "tile-summary", text: summaryText(app) }),
       el("span", { class: "tile-domain", text: app.domain || "" }),
       href ? externalIcon() : null,
