@@ -141,6 +141,15 @@
       },
       "url": "https://blog.0x6.ai/",
       "domain": "blog.0x6.ai",
+      "extra": [
+        {
+          "url": "https://blog.0x6.ai/blog/unsloth-inkling-2-mini-local-ai/",
+          "label": {
+            "zh-Hant": "Unsloth Desktop 教學：在 Mac 跑 Inkling 2 Mini",
+            "en": "Run Inkling 2 Mini on Mac with Unsloth Desktop (中文)"
+          }
+        }
+      ],
       "name": {
         "zh-Hant": "AI 實作筆記",
         "en": "Hands-on AI Notes",
@@ -854,6 +863,15 @@
       },
       "url": "https://agentusecases.0x6.ai/",
       "domain": "agentusecases.0x6.ai",
+      "extra": [
+        {
+          "url": "https://agentusecases.0x6.ai/use-cases/deep-research-and-remote-session-control-with-github-copilot-cli",
+          "label": {
+            "zh-Hant": "用手機遠端操作 GitHub Copilot CLI（英文）",
+            "en": "Control GitHub Copilot CLI from your phone"
+          }
+        }
+      ],
       "name": {
         "zh-Hant": "AI 辦公桌",
         "en": "Field Desk: Real AI Agent Use Cases"
