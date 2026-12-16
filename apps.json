@@ -68,6 +68,11 @@
       "category": "advertising",
       "privacy": "https://policies.google.com/privacy"
     },
+    "polar": {
+      "name": "Polar",
+      "category": "payment",
+      "privacy": "https://polar.sh/legal/privacy-policy"
+    },
     "portaly": {
       "name": "Portaly",
       "category": "payment",
@@ -127,6 +132,67 @@
     }
   },
   "apps": [
+    {
+      "id": "newyear-gifts",
+      "work": "016",
+      "listed": true,
+      "kind": "web",
+      "visual": "image",
+      "image": "/images/newyear-gifts.webp",
+      "imageAlt": {
+        "zh-Hant": "煙火下的新年禮盒和祝福信封",
+        "en": "A New Year gift and envelope beneath fireworks"
+      },
+      "url": "https://newyear.gifts/",
+      "localizedUrl": {
+        "zh-Hant": "https://newyear.gifts/",
+        "en": "https://newyear.gifts/?lang=en",
+        "ja": "https://newyear.gifts/?lang=ja"
+      },
+      "domain": "newyear.gifts",
+      "name": {
+        "zh-Hant": "新年祝福袋",
+        "en": "New Year Wishes",
+        "ja": "新年メッセージ袋"
+      },
+      "tags": {
+        "zh-Hant": [
+          "新年祝福",
+          "倒數開封",
+          "AI 影片"
+        ],
+        "en": [
+          "New Year",
+          "Countdown",
+          "AI video"
+        ]
+      },
+      "summary": {
+        "zh-Hant": "傳一個連結，讓朋友在元旦或除夕拆開祝福。",
+        "en": "Send a wish that opens on New Year’s Day or Lunar New Year’s Eve."
+      },
+      "description": {
+        "zh-Hant": "寫下祝福、選好開封日，再把連結傳給朋友。朋友能免費倒數開封，你還能加購專屬插畫卡或用自己的照片製作 AI 開盒影片。",
+        "en": "Write a wish, choose the opening day and send a countdown link. Your friend opens it for free. Add an optional illustrated card or an AI unboxing video made from your photo."
+      },
+      "data": {
+        "zh-Hant": [
+          "網站處理祝福內容、開封時間和防濫用資料。照片試畫會將裁切後的照片交給繪圖服務。選購影片時依同意範圍處理插畫與卡片內容，付款由 Polar 處理。詳見 newyear.gifts/privacy。"
+        ],
+        "en": [
+          "The site processes wishes, opening times and abuse prevention data. Photo previews send a cropped photo to illustration services. Optional videos use the artwork and card details you approve. Polar handles payments. See newyear.gifts/privacy?lang=en."
+        ],
+        "ja": [
+          "メッセージ、開封日時、不正利用防止のための情報を処理します。試作時は切り抜いた写真を作画サービスに送信します。動画制作には同意したイラストやカードの内容を利用します。決済はPolarが行います。詳細は newyear.gifts/privacy?lang=ja をご覧ください。"
+        ]
+      },
+      "services": [
+        "cloudflare",
+        "cloudflare-turnstile",
+        "google-signin",
+        "polar"
+      ]
+    },
     {
       "id": "blog",
       "work": "015",
