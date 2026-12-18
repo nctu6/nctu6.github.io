@@ -118,6 +118,23 @@ for (const lang of ["zh-Hant","en"]) {
       }
     }
   });
+  test(lang+" · Taiwan stories and AI videos open their own YouTube channels",()=>{
+    const category = filter("?category=youtube&sort=newest");
+    assert.equal(ids(category)[0],"danbing-taiwan");
+    for (const doc of [parseHTML(home).document, category, filter("?category=youtube","list")]) {
+      const work = doc.querySelector("#danbing-taiwan");
+      assert.equal(work.querySelector(".tile-link").textContent,"蛋餅看 Taiwan");
+      assert.equal(work.querySelector(".tile-link").href,"https://www.youtube.com/@0x6taiwan");
+      assert.equal(work.querySelector(".tile-extra").href,"https://www.youtube.com/watch?v=Hh7osNQqM4k");
+      assert.equal(work.querySelector(".tile-thumb img").getAttribute("src"),"/images/danbing-taiwan.webp");
+      for (const link of work.querySelectorAll("a")) {
+        assert.equal(link.target,"_blank");
+        assert.equal(link.getAttribute("rel"),"noopener");
+      }
+      assert.equal(doc.querySelector("#danbing-ai .tile-link").href,"https://www.youtube.com/@0x6ai");
+    }
+    assert.ok(existsSync(new URL("../images/danbing-taiwan.webp",import.meta.url)));
+  });
   test(lang+" · verified sticker examples and Connect6 career links",()=>{
     const examples = [["38814933","謝謝你"],["38720501","謝啦"],["37969860","辛苦了"]];
     for (const doc of [parseHTML(home).document, filter(""), filter("", "list")]) {

@@ -133,6 +133,53 @@
   },
   "apps": [
     {
+      "id": "danbing-taiwan",
+      "work": "018",
+      "listed": true,
+      "kind": "web",
+      "category": "youtube",
+      "popularityApi": null,
+      "visual": "image",
+      "image": "/images/danbing-taiwan.webp",
+      "imageAlt": {
+        "zh-Hant": "蛋餅看 Taiwan 頻道橫幅，45 秒，說一個台灣故事",
+        "en": "蛋餅看 Taiwan channel banner with a pixel-art egg roll and Taiwan"
+      },
+      "url": "https://www.youtube.com/@0x6taiwan",
+      "domain": "youtube.com",
+      "name": {
+        "zh-Hant": "蛋餅看 Taiwan",
+        "en": "蛋餅看 Taiwan"
+      },
+      "tags": {
+        "zh-Hant": ["YouTube", "台灣故事", "地方歷史", "英文短片"],
+        "en": ["YouTube", "Taiwan", "Local history", "Short films"]
+      },
+      "summary": {
+        "zh-Hant": "45 秒，說一個台灣故事",
+        "en": "Stories from Taiwan, 45 seconds at a time"
+      },
+      "description": {
+        "zh-Hant": "用英文短片說台灣的地方故事。第一集跟著一艘紙船，從台南河樂廣場回到昔日的運河碼頭。",
+        "en": "Explore Taiwan’s local history in 45-second films in English. Follow a paper boat from Tainan Spring back to the old canal wharf."
+      },
+      "extra": [
+        {
+          "url": "https://www.youtube.com/watch?v=Hh7osNQqM4k",
+          "label": {
+            "zh-Hant": "看第一集〈台南河樂廣場，曾經停滿了船〉",
+            "en": "Watch A Paper Boat in Tainan"
+          }
+        }
+      ],
+      "data": {
+        "zh-Hant": ["頻道與影片由 YouTube 提供。點開連結後，資料處理適用 YouTube 的隱私權政策。"],
+        "en": ["The channel and videos are hosted on YouTube. YouTube’s privacy policy applies when you open a link."],
+        "ja": ["チャンネルと動画は YouTube で提供しています。リンク先では YouTube のプライバシーポリシーが適用されます。"]
+      },
+      "services": ["youtube"]
+    },
+    {
       "id": "stayfocusdroom",
       "work": "017",
       "listed": true,
