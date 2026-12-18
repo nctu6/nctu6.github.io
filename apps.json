@@ -133,6 +133,75 @@
   },
   "apps": [
     {
+      "id": "stayfocusdroom",
+      "work": "017",
+      "listed": true,
+      "kind": "ios",
+      "visual": "image",
+      "image": "/images/stayfocusdroom.png",
+      "imageAlt": {
+        "zh-Hant": "留白 App 圖示",
+        "en": "Stay Focusd Room app icon",
+        "ja": "余白のアプリアイコン"
+      },
+      "url": "https://sfr.0x6.ai/",
+      "localizedUrl": {
+        "en": "https://sfr.0x6.ai/en/",
+        "ja": "https://sfr.0x6.ai/ja/"
+      },
+      "domain": "sfr.0x6.ai",
+      "name": {
+        "zh-Hant": "留白",
+        "en": "Stay Focusd Room",
+        "ja": "余白"
+      },
+      "tags": {
+        "zh-Hant": ["專注", "家長管理", "iPhone", "iPad"],
+        "en": ["Focus", "Parental controls", "iPhone", "iPad"],
+        "ja": ["集中", "保護者による管理", "iPhone", "iPad"]
+      },
+      "summary": {
+        "zh-Hant": "專注、App 與網站封鎖、家長管理",
+        "en": "Focus sessions, app and website blocking, and parental controls",
+        "ja": "集中時間、アプリ・ウェブサイトの制限、保護者による管理"
+      },
+      "description": {
+        "zh-Hant": "在 iPhone 或 iPad 暫停容易分心的 App 和網站，設定排程與每日用量。孩子借用裝置時，只開放家長選好的項目，並查看使用情況。",
+        "en": "Pause distracting apps and websites on iPhone and iPad, set schedules and daily limits, or choose which apps and websites children can use and review their usage.",
+        "ja": "iPhoneやiPadで気が散るアプリやウェブサイトを一時停止し、スケジュールや毎日の利用上限を設定できます。お子さまに許可する項目を選び、利用状況も確認できます。"
+      },
+      "extra": [
+        {
+          "url": "https://apps.apple.com/tw/app/id6843953418",
+          "label": {
+            "zh-Hant": "App Store 下載（台灣）",
+            "en": "App Store download (Taiwan)",
+            "ja": "App Storeでダウンロード（台湾）"
+          }
+        },
+        {
+          "url": "https://apps.apple.com/jp/app/id6843953418",
+          "label": {
+            "zh-Hant": "App Store 下載（日本）",
+            "en": "App Store download (Japan)",
+            "ja": "App Storeでダウンロード（日本）"
+          }
+        }
+      ],
+      "data": {
+        "zh-Hant": [
+          "Apple 的螢幕使用時間報表機制處理詳細用量。家長 PIN 驗證資料留在裝置鑰匙圈；配對後的規則與裝置狀態以端對端加密同步，服務保存隨機配對識別碼和最後連線時間。Apple 處理訂閱付款；成人免費版規則清單使用 Google AdMob 非個人化廣告，經追蹤授權後可使用廣告識別碼衡量廣告成效。詳見 sfr.0x6.ai/privacy/。"
+        ],
+        "en": [
+          "Detailed usage reports are processed by Apple's Screen Time reporting framework. Parent PIN verification data stays in the device keychain. Paired rules and device status are synced with end-to-end encryption; the service retains a random pairing ID and last connection time. Apple handles subscription payments. Google AdMob provides non-personalized ads in the adult free rules list and may use the advertising identifier for measurement with tracking permission. See sfr.0x6.ai/en/privacy/."
+        ],
+        "ja": [
+          "詳細な利用状況はAppleのスクリーンタイムのレポート機能で処理します。保護者PINの認証情報は端末のキーチェーンに保存されます。ペアリング後のルールと端末状態はエンドツーエンド暗号化で同期し、サービスはランダムなペアリングIDと最終接続時刻を保存します。購読の決済はAppleが処理します。成人向け無料版のルール一覧ではGoogle AdMobの非パーソナライズ広告を表示し、追跡許可がある場合は広告効果の測定に広告識別子を使用できます。詳細は sfr.0x6.ai/ja/privacy/ をご覧ください。"
+        ]
+      },
+      "services": ["app-store", "cloudflare", "google-admob"]
+    },
+    {
       "id": "newyear-gifts",
       "work": "016",
       "listed": true,
