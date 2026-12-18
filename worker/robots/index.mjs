@@ -49,6 +49,8 @@ function robots(url) {
     group(["*"], directives),
     group([...trainingAgents, ...(site.extraTraining ?? [])], ["Disallow: /"]),
   ];
+  // Microsoft treats training and answer grounding as separate preferences.
+  if (Object.hasOwn(keys, url.hostname)) groups.push(group(["__usage_ai-training"], ["Disallow: /"]));
   if (site.sitemap) groups.push(`Sitemap: ${new URL(site.sitemap, url).href}`);
   return groups.join("\n\n") + "\n";
 }

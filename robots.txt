@@ -13,4 +13,7 @@ User-agent: ClaudeBot
 User-agent: Google-Extended
 Disallow: /
 
+User-agent: __usage_ai-training
+Disallow: /
+
 Sitemap: https://0x6.ai/sitemap.xml

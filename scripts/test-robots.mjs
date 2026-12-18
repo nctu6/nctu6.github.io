@@ -53,3 +53,16 @@ test("only substantial public profiles are included across catalog pages", async
   await assert.rejects(profiles(catalog),/Mixed/);
   await assert.rejects(profiles(async()=>new Response("Challenge",{status:403})),/Unreadable/);
 });
+
+test("Microsoft training is disallowed separately from Bing search on each managed site", async()=>{
+  const pref = "User-agent: __usage_ai-training\nDisallow: /\n\n";
+  for(const host of Object.keys(keys)){
+    if(host==="newyear.gifts" || host==="keep.0x6.ai") continue;
+    const body=host==="0x6.ai"?readFileSync(new URL("../robots.txt",import.meta.url),"utf8"):
+      await (await get("https://"+host+"/robots.txt")).text();
+    assert.equal(body.split(pref).length,2,host);
+    assert.match(body,/User-agent: Bingbot\nAllow: \/\n/);
+    assert.match(body,/User-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\n(?:User-agent: [^\n]+\n)*Disallow: \/\n/);
+  }
+  assert.doesNotMatch(await (await get("https://ma.0x6.ai/robots.txt")).text(),/__usage_ai-training/);
+});
