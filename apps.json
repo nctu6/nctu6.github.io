@@ -595,6 +595,15 @@
     },
     {
       "id": "game",
+      "extra": [
+        {
+          "url": "https://game.0x6.ai/games/moon-magnet/",
+          "label": {
+            "zh-Hant": "玩月引，60 秒把銀砂送入同色槽",
+            "en": "Play Moon Magnet, a 60-second sand puzzle"
+          }
+        }
+      ],
       "work": "010",
       "listed": true,
       "popularityApi": "https://game.0x6.ai/popularity.json",
@@ -1448,6 +1457,29 @@
     },
     {
       "id": "line-stickers",
+      "extra": [
+        {
+          "url": "https://store.line.me/stickershop/product/38814933/zh-Hant",
+          "label": {
+            "zh-Hant": "同事幫忙改圖，回「謝謝你」",
+            "en": "For help with a design · 謝謝你"
+          }
+        },
+        {
+          "url": "https://store.line.me/stickershop/product/38720501/zh-Hant",
+          "label": {
+            "zh-Hant": "熟同事幫忙解圍，回「謝啦」",
+            "en": "For a teammate who stepped in · 謝啦"
+          }
+        },
+        {
+          "url": "https://store.line.me/stickershop/product/37969860/zh-Hant",
+          "label": {
+            "zh-Hant": "一起趕完報告，說「辛苦了」",
+            "en": "After a deadline together · 辛苦了"
+          }
+        }
+      ],
       "work": "001",
       "listed": true,
       "pinned": true,

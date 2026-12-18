@@ -285,6 +285,7 @@ a.tile-link:focus-visible { outline: none; }
 }
 .tile-foot { display: flex; gap: 8px; flex-wrap: wrap; }
 .tile-foot :is(a, button) { position: relative; z-index: 1; }
+#line-stickers .tile-extra { flex-basis: 100%; }
 .tile-extra { font-size: 13px; line-height: 22px; }
 .works-empty { padding: 24px; text-align: center; border: 1px solid var(--line); border-radius: 12px; color: var(--body); }
 .works-empty .button { margin-top: 12px; }
@@ -312,6 +313,11 @@ a.tile-link:focus-visible { outline: none; }
 .experience { gap: 16px; padding: 23px 27px; }
 .experience h2 { font-size: 21px; line-height: 30px; letter-spacing: -.15px; }
 .experience-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; font-size: 14px; font-weight: 500; line-height: 22px; }
+.experience-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
+.experience-row:has(.experience-links) { flex-wrap: wrap; }
+@media (max-width: 575px) {
+  .experience-links { flex-basis: 100%; justify-content: flex-start; }
+}
 .experience-row + .experience-row { border-top: 1px solid var(--line); padding-top: 12px; }
 .experience-status { color: var(--mint); font-size: 12px; line-height: 18px; }
 .about-section { display: grid; gap: 16px; }

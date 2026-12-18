@@ -106,7 +106,7 @@ for (const lang of ["zh-Hant","en"]) {
   test(lang+" · localized guides are present before and after filtering",()=>{
     const catalog = JSON.parse(read("apps.json")).apps;
     const docs = [parseHTML(home).document, filter(""), filter("", "list")];
-    for (const id of ["pagekeepsakes", "stayfocusdroom", "atc", "newyear-gifts"]) {
+    for (const id of ["pagekeepsakes", "stayfocusdroom", "atc", "newyear-gifts", "game"]) {
       const app = catalog.find(a=>a.id===id);
       const guide = app.extra.find(a=>!a.url.startsWith("https://apps.apple.com/"));
       for (const doc of docs) {
@@ -117,6 +117,24 @@ for (const lang of ["zh-Hant","en"]) {
         assert.equal(link.getAttribute("rel"),"noopener");
       }
     }
+  });
+  test(lang+" · verified sticker examples and Connect6 career links",()=>{
+    const examples = [["38814933","謝謝你"],["38720501","謝啦"],["37969860","辛苦了"]];
+    for (const doc of [parseHTML(home).document, filter(""), filter("", "list")]) {
+      const card = doc.querySelector("#line-stickers");
+      assert.match(card.querySelector(".tile-link").href,/stickershop\/author\/5344394\//);
+      for (const [id,phrase] of examples) {
+        const link = card.querySelector('a[href="https://store.line.me/stickershop/product/'+id+'/zh-Hant"]');
+        assert.ok(link.textContent.includes(phrase));
+        assert.equal(link.getAttribute("target"),"_blank");
+        assert.equal(link.getAttribute("rel"),"noopener");
+      }
+      assert.equal(doc.querySelector("#game .tile-extra").href,"https://game.0x6.ai/games/moon-magnet/");
+    }
+    const about = parseHTML(read(prefix ? "en/about/index.html" : "about.html")).document;
+    const role = about.querySelector('[data-i18n="roleConnect"]').parentElement;
+    assert.ok(role.querySelector('a[href^="https://thesis.lib.nycu.edu.tw/"]'));
+    assert.ok(role.querySelector('a[href="https://connect6.0x6.ai/#rules"]'));
   });
   test(lang+" · dual-platform works and regional App Store links",()=>{
     const store = filter("?category=ios");
