@@ -107,7 +107,13 @@
       "contactDesc": "合作、問題或建議，歡迎寫信給我。",
       "supportTitle": "支持工作室",
       "supportDesc": "如果這些作品對你有幫助，可以請我喝杯咖啡。",
-      "supportLink": "請我喝杯咖啡"
+      "supportLink": "請我喝杯咖啡",
+      "portTitle": "AI 辦公桌實作紀錄",
+      "portDesc": "比對 TypeScript 與 Rust 對同一組輸入的處理，查看原始碼與執行結果。",
+      "portLink": "查看九組測試",
+      "playTitle": "六子棋實作",
+      "playDesc": "從黑棋的第一子開始，跟著範例試下前三手。",
+      "playLink": "看規則與開局"
     },
     "terms": {
       "docTitle": "服務條款 | 0x6.ai",
@@ -419,7 +425,13 @@
       "contactDesc": "Email me for collaborations, questions, or feedback.",
       "supportTitle": "Support the studio",
       "supportDesc": "If these projects help you, you can buy me a coffee.",
-      "supportLink": "Buy me a coffee"
+      "supportLink": "Buy me a coffee",
+      "portTitle": "Field Desk exercise",
+      "portDesc": "Compare TypeScript and Rust on the same inputs. Read the source and recorded results.",
+      "portLink": "See all nine tests",
+      "playTitle": "Connect6 in practice",
+      "playDesc": "Start with a single black stone and play through the first three turns.",
+      "playLink": "See rules and opening moves"
     },
     "terms": {
       "docTitle": "Terms of Service | 0x6.ai",

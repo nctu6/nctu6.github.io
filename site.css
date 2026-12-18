@@ -279,6 +279,10 @@ a.tile-link:focus-visible { outline: none; }
 .tile-meta:empty { display: none; }
 .tile-meta .chip { min-height: 24px; color: var(--accent); background: var(--accent-soft); padding-inline: 8px; }
 .tile-desc, .tile-foot { grid-column: 1 / -1; order: 3; }
+/* Keep platform requirements visible alongside the guide and store links. */
+.works-grid:not(.is-list) .work-tile:has(.tile-extra:not([href^="https://apps.apple.com/"])) .tile-desc {
+  display: block; overflow: visible;
+}
 .tile-foot { display: flex; gap: 8px; flex-wrap: wrap; }
 .tile-foot :is(a, button) { position: relative; z-index: 1; }
 .tile-extra { font-size: 13px; line-height: 22px; }

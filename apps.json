@@ -161,16 +161,26 @@
         "ja": ["集中", "保護者による管理", "iPhone", "iPad"]
       },
       "summary": {
-        "zh-Hant": "專注、App 與網站封鎖、家長管理",
-        "en": "Focus sessions, app and website blocking, and parental controls",
+        "zh-Hant": "借用裝置與遠端管理",
+        "en": "Device sharing and remote controls",
         "ja": "集中時間、アプリ・ウェブサイトの制限、保護者による管理"
       },
       "description": {
-        "zh-Hant": "在 iPhone 或 iPad 暫停容易分心的 App 和網站，設定排程與每日用量。孩子借用裝置時，只開放家長選好的項目，並查看使用情況。",
-        "en": "Pause distracting apps and websites on iPhone and iPad, set schedules and daily limits, or choose which apps and websites children can use and review their usage.",
+        "zh-Hant": "在 iPhone 或 iPad 設定專注時段。孩子借用時可限制 App 與網站，遠端管理則要先配對孩子的裝置。",
+        "en": "Schedule focus time on iPhone or iPad. Choose allowed apps and sites on a shared device, or pair your child’s device to manage it remotely.",
         "ja": "iPhoneやiPadで気が散るアプリやウェブサイトを一時停止し、スケジュールや毎日の利用上限を設定できます。お子さまに許可する項目を選び、利用状況も確認できます。"
       },
       "extra": [
+        {
+          "url": "https://sfr.0x6.ai/guide/#family",
+          "label": {
+            "zh-Hant": "設定借用與配對",
+            "en": "Set up family controls"
+          },
+          "localizedUrl": {
+            "en": "https://sfr.0x6.ai/en/guide/#family"
+          }
+        },
         {
           "url": "https://apps.apple.com/tw/app/id6843953418",
           "label": {
@@ -237,13 +247,25 @@
         ]
       },
       "summary": {
-        "zh-Hant": "傳一個連結，讓朋友在元旦或除夕拆開祝福。",
-        "en": "Send a wish that opens on New Year’s Day or Lunar New Year’s Eve."
+        "zh-Hant": "免費傳賀卡，收件人免註冊，客製影片另購",
+        "en": "Free cards, no recipient sign-up. Personalized video costs extra."
       },
       "description": {
-        "zh-Hant": "寫下祝福、選好開封日，再把連結傳給朋友。朋友能免費倒數開封，你還能加購專屬插畫卡或用自己的照片製作 AI 開盒影片。",
-        "en": "Write a wish, choose the opening day and send a countdown link. Your friend opens it for free. Add an optional illustrated card or an AI unboxing video made from your photo."
+        "zh-Hant": "免費傳賀卡，依送禮人時區倒數。收件人免註冊、免費開封，客製 AI 影片另購。",
+        "en": "Send a free countdown card. It opens in the sender’s time zone. Recipients pay nothing and need no account. Custom AI videos cost extra."
       },
+      "extra": [
+        {
+          "url": "https://newyear.gifts/lunar-new-year-wishes#opening",
+          "label": {
+            "zh-Hant": "看除夕倒數與開封畫面",
+            "en": "Watch a free video sample"
+          },
+          "localizedUrl": {
+            "en": "https://newyear.gifts/?lang=en#photo-demo"
+          }
+        }
+      ],
       "data": {
         "zh-Hant": [
           "網站處理祝福內容、開封時間和防濫用資料。照片試畫會將裁切後的照片交給繪圖服務。選購影片時依同意範圍處理插畫與卡片內容，付款由 Polar 處理。詳見 newyear.gifts/privacy。"
@@ -385,16 +407,26 @@
         "ja": ["読書ノート", "iPhone", "iPad", "Apple Watch"]
       },
       "summary": {
-        "zh-Hant": "閱讀筆記、手寫便條與待辦，支援 Apple Watch",
-        "en": "Reading highlights, handwritten sticky notes, and tasks with Apple Watch support",
+        "zh-Hant": "閱讀劃線與待辦，Apple Watch 需配對 iPhone",
+        "en": "Reading highlights and tasks. Apple Watch requires a paired iPhone.",
         "ja": "読書ノート、手書き付箋、タスクをまとめて管理。Apple Watch 対応"
       },
       "description": {
-        "zh-Hant": "匯入 Kindle、Kobo 和讀墨劃線，在 iPhone 或 iPad 手寫或打字做便條、整理待辦。用配對的 Apple Watch 快速新增便條或完成待辦。",
-        "en": "Import highlights from Kindle, Kobo, and Readmoo. Type or handwrite sticky notes and manage tasks on iPhone or iPad. Add a quick note or check off a task on your paired Apple Watch.",
+        "zh-Hant": "在 iPhone 或 iPad 匯入 Kindle、Kobo 和讀墨劃線，手寫便條。Apple Watch 可離線勾選待辦，連回配對的 iPhone 後同步。",
+        "en": "Import Kindle, Kobo and Readmoo highlights on iPhone or iPad. Check off a task offline on Apple Watch. It syncs when your paired iPhone reconnects.",
         "ja": "Kindle、Kobo、Readmoo のハイライトを取り込み、iPhone や iPad で手書きや入力による付箋とタスクを管理できます。ペアリングした Apple Watch からも付箋の追加やタスクの完了ができます。"
       },
       "extra": [
+        {
+          "url": "https://keep.0x6.ai/guide#watch",
+          "label": {
+            "zh-Hant": "檢查手錶離線同步",
+            "en": "Check offline Watch sync"
+          },
+          "localizedUrl": {
+            "en": "https://keep.0x6.ai/en/guide#watch"
+          }
+        },
         {
           "url": "https://apps.apple.com/tw/app/id6842395459",
           "label": {
@@ -441,14 +473,21 @@
         "en": ["Roadworks", "iPhone", "Apple Watch"]
       },
       "summary": {
-        "zh-Hant": "查新北市附近的道路施工與挖掘許可",
-        "en": "Look up nearby roadworks and excavation permits in New Taipei City"
+        "zh-Hant": "網頁有 22 縣市入口，App 可查新北市施工",
+        "en": "22 web search areas. New Taipei roadworks on iPhone and Apple Watch."
       },
       "description": {
-        "zh-Hant": "出門前，用 iPhone 的清單或地圖查看新北市附近的道路施工與核准時段。也能從 Apple Watch 錶面開啟附近施工，快速查看家或公司周邊的工程。",
-        "en": "Check nearby roadworks and permitted work hours in New Taipei City on your iPhone. Open nearby roadworks from your Apple Watch face to see what’s happening near home or work."
+        "zh-Hant": "網頁提供 22 縣市查詢入口，案件依機關公告而定。iPhone 和 Apple Watch 可查新北市施工。",
+        "en": "Choose from 22 cities and counties on the web. Results depend on agency reports. The iPhone and Apple Watch app shows New Taipei roadworks."
       },
       "extra": [
+        {
+          "url": "https://atc.0x6.ai/#sources",
+          "label": {
+            "zh-Hant": "看資料來源與更新時間",
+            "en": "Check data coverage (中文)"
+          }
+        },
         {
           "url": "https://apps.apple.com/tw/app/id6838525115",
           "label": {

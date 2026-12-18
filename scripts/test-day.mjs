@@ -103,10 +103,25 @@ for (const lang of ["zh-Hant","en"]) {
       }
     }
   });
+  test(lang+" · localized guides are present before and after filtering",()=>{
+    const catalog = JSON.parse(read("apps.json")).apps;
+    const docs = [parseHTML(home).document, filter(""), filter("", "list")];
+    for (const id of ["pagekeepsakes", "stayfocusdroom", "atc", "newyear-gifts"]) {
+      const app = catalog.find(a=>a.id===id);
+      const guide = app.extra.find(a=>!a.url.startsWith("https://apps.apple.com/"));
+      for (const doc of docs) {
+        const link = doc.querySelector("#"+id+" a.tile-extra");
+        assert.equal(link.href,guide.localizedUrl?.[lang] || guide.url);
+        assert.ok(link.textContent.includes(guide.label[lang]));
+        assert.equal(link.getAttribute("target"),"_blank");
+        assert.equal(link.getAttribute("rel"),"noopener");
+      }
+    }
+  });
   test(lang+" · dual-platform works and regional App Store links",()=>{
     const store = filter("?category=ios");
     const web = ids(filter("?category=web"));
-    const links = [...store.querySelectorAll(".work-tile a.tile-extra")].map(n=>n.href);
+    const links = [...store.querySelectorAll('.work-tile a.tile-extra[href^="https://apps.apple.com/"]')].map(n=>n.href);
     const catalog = JSON.parse(read("apps.json")).apps.filter(a=>a.listed);
     const expected = catalog.flatMap(a=>a.extra?.map(e=>e.url).filter(u=>u.startsWith("https://apps.apple.com/")) || []);
     assert.deepEqual(links.sort(),expected.sort());

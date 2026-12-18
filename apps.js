@@ -266,7 +266,7 @@
         el("div", { class: "tile-tags" }, (L(app.tags) || []).map((label, i) => el("button", {
           class: "chip", type: "button", text: label, "data-tag": keys[i], "aria-pressed": String(state.tag === keys[i])
         }))),
-        (app.extra || []).map((e) => el("a", { class: "tile-extra", href: e.url, target: "_blank", rel: "noopener", text: L(e.label) + " ↗" }))));
+        (app.extra || []).map((e) => el("a", { class: "tile-extra", href: urlOf(e), target: "_blank", rel: "noopener", text: L(e.label) + " ↗" }))));
   }
 
   function renderChips(list) {
