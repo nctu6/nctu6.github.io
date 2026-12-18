@@ -1,27 +1,30 @@
+import keys from "./public-keys.json" with { type: "json" };
+import { galaxySitemap } from "./galaxy.mjs";
+
 const publicSites = new Map([
   ["agentusecases.0x6.ai", {"sitemap":"/sitemap.xml"}],
   ["amex.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/"] }],
   ["atc.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/", "/guide", "/support"] }],
   ["blog.0x6.ai", {"sitemap":"/sitemap-index.xml"}],
-  ["connect6.0x6.ai", {}],
+  ["connect6.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/"] }],
   ["darkia.0x6.ai", {}],
   ["gacha.0x6.ai", {}],
   ["galaxy.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/", "/about/"] }],
   ["game.0x6.ai", {"sitemap":"/sitemap.xml","disallow":["/popularity.json","/me/","/api/","/auth/"]}],
-  ["history.0x6.ai", {}],
+  ["history.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/", "/list/", "/sources/"] }],
   ["ma.0x6.ai", {}],
   ["poe.0x6.ai", {"disallow":["/admin","/api/","/auth/"]}],
   ["sfr.0x6.ai", {
     sitemap: "/sitemap.xml",
     extraTraining: ["anthropic-ai", "CCBot", "Applebot-Extended", "Bytespider", "Meta-ExternalAgent", "Amazonbot", "cohere-ai"],
   }],
-  ["shuhai.0x6.ai", {}],
-  ["taiwan-last-train.0x6.ai", {}],
+  ["shuhai.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/", "/about/"] }],
+  ["taiwan-last-train.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/", "/assets/taipei-last-train.html"] }],
   ["tallybud.0x6.ai", {
     sitemap: "/sitemap.xml",
     sitemapPages: ["/", "/guide", "/support", "/en/", "/en/guide", "/en/support", "/ja/", "/ja/guide", "/ja/support"],
   }],
-  ["x.0x6.ai", {}],
+  ["x.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/"] }],
 ]);
 
 const searchAgents = ["OAI-SearchBot","PerplexityBot","Claude-SearchBot","Googlebot","Bingbot"];
@@ -65,17 +68,25 @@ function sitemap(origin, pages) {
 }
 
 export default {
-  fetch(request) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!["GET", "HEAD"].includes(request.method)) {
       return fetch(request);
     }
     const head = request.method === "HEAD";
+    const key = keys[url.hostname];
+    if (key && url.pathname === "/indexnow.txt") {
+      return new Response(head ? null : key, { headers });
+    }
     if (url.pathname === "/robots.txt") {
       return new Response(head ? null : robots(url), { headers });
     }
     const site = publicSites.get(url.hostname);
     if (site?.sitemapPages && url.pathname === site.sitemap) {
+      if (url.hostname === "galaxy.0x6.ai") {
+        const generate = paths => sitemap(url.origin, [...site.sitemapPages, ...paths]);
+        return galaxySitemap(url, head, generate, sitemapHeaders, ctx);
+      }
       return new Response(head ? null : sitemap(url.origin, site.sitemapPages), { headers: sitemapHeaders });
     }
     return fetch(request);

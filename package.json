@@ -4,7 +4,7 @@
   "scripts": {
     "render": "node scripts/render-english-pages.mjs",
     "check": "node scripts/render-english-pages.mjs --check",
-    "test": "npm run check && node --test scripts/test-day.mjs"
+    "test": "npm run check && node --test scripts/test-*.mjs"
   },
   "devDependencies": {
     "linkedom": "0.18.12"

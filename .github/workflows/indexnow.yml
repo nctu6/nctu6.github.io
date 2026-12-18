@@ -1,0 +1,27 @@
+name: IndexNow after Pages deployment
+on: page_build
+permissions:
+  contents: read
+  pages: read
+concurrency:
+  group: indexnow-pages
+  cancel-in-progress: false
+jobs:
+  changed-pages:
+    if: github.event.build.status == 'built' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.build.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: node --test scripts/test-indexnow.mjs
+      - run: node scripts/indexnow-pages.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

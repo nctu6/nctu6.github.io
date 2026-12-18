@@ -24,6 +24,86 @@
     {
       "pattern": "https://tallybud.0x6.ai/sitemap.xml",
       "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://connect6.0x6.ai/sitemap.xml",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://shuhai.0x6.ai/sitemap.xml",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://history.0x6.ai/sitemap.xml",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://taiwan-last-train.0x6.ai/sitemap.xml",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://x.0x6.ai/sitemap.xml",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://sfr.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://blog.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://keep.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://atc.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://tallybud.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://game.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://galaxy.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://shuhai.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://history.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://connect6.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://agentusecases.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://taiwan-last-train.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://amex.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://x.0x6.ai/indexnow.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
+      "pattern": "https://newyear.gifts/indexnow.txt",
+      "zone_name": "newyear.gifts"
     }
   ],
   "observability": {
