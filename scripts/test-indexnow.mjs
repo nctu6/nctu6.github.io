@@ -62,3 +62,16 @@ test("deleted pages need a real before state and host proof; uncertain sends sta
   }),/timed out/);
   assert.deepEqual(await notify(delta,receipts,true,()=>assert.fail("replayed")),[]);
 });
+
+test("browser evidence rejects stale results, challenges, mismatches and invented removals",async()=>{
+  const {observed}=await import("./indexnow.mjs");
+  const row={url:v,finalURL:v,checkedAt:new Date(Date.now()-1000).toISOString(),status:200,
+    challenge:false,title:"Profile",canonical:v,description:"Info",robots:"",content:"Bio",links:[]};
+  assert.equal(observed(row),observed({...row,content:" Bio "}));
+  assert.notEqual(observed(row),observed({...row,content:"New bio"}));
+  assert.equal(observed({...row,status:410}),null);
+  for(const invalid of [{status:403},{status:302},{title:"Just a moment..."},{finalURL:u},
+    {challenge:true},{checkedAt:""},{canonical:u},{robots:"noindex"},{status:0}])
+    assert.throws(()=>observed({...row,...invalid}));
+  assert.throws(()=>observed(row,Date.now()));
+});

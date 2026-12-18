@@ -31,3 +31,11 @@ node scripts/indexnow.mjs send "$state"
 五個公開網站提供固定的 HTML 頁面。GalaXy 從公開目錄讀取已收錄且有名稱、至少八個字元的簡介和至少三篇貼文的人物，排除範例、停用與待同步帳號，正常快取十五分鐘。目錄失敗時回傳較短快取的已驗證清單。更新 `worker/robots/profiles.json` 前須核對正式頁 200、canonical 及索引狀態。不可把目錄同步時間當成頁面修改日期。
 
 執行 `npm test` 可離線測試。測試使用模擬回應，不通知搜尋引擎。
+
+## 正常瀏覽器驗證
+
+若網站對命令列發出 Cloudflare 挑戰，禁止冒充 Bingbot，也不要把 403 視為頁面刪除。可改用內建瀏覽器配合正式公開請求紀錄核對狀態，部署前後均採用相同的檢查方式。每次記錄一個 JSON 陣列，逐頁記下以下資料，保留在本機暫存目錄。
+
+- `url` 和 `finalURL` 為原網址和實際到達的完整 HTTPS 網址，兩者須相同。`status` 是對應公開請求的 HTTP 狀態碼，`checkedAt` 為含時區的 ISO 8601 時間，`challenge` 只有在確認沒有挑戰時才填 false。
+- 對 200 頁面記錄 `canonical`（無宣告時為 null）、`robots`（含 Bingbot 與 X-Robots-Tag 相關指令）、`title`、`description`、`content`（實際可讀的穩定正文）、`links`（正文內依順序排列的文字、目的網址配對陣列）。不放入使用者資料、個人化區塊或即時統計。缺少可查證的資料就略過該頁。
+- 先執行 `capture "$state" --verified "$release_dir/before.json" URL...`，正式發布完成後以 `plan "$state" --verified "$release_dir/after.json"` 預覽，確認後用相同的 after.json 執行 `send "$state" --verified "$release_dir/after.json"`。以上均接在 `node scripts/indexnow.mjs` 之後。只接受一小時內的現場證據，預覽與正式通知的差異必須一致。

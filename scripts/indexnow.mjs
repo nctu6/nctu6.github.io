@@ -106,18 +106,55 @@ export async function capture(urls,get=fetch) {
   return found;
 }
 
+// Optional evidence from the deployer's public browser check, not a crawler
+// identity override. Never mix an HTTP baseline with a rendered-page result.
+export function observed(row, since=0) {
+  const {url,finalURL,status,checkedAt,canonical,robots,title,description,content,links}=row;
+  pageURL(url);
+  const when=Date.parse(checkedAt);
+  if(finalURL!==url || !Number.isFinite(when) || when<=since || when>Date.now() ||
+     Date.now()-when>3600000 || row.challenge!==false) throw Error("Unconfirmed public response: "+url);
+  if([404,410].includes(status))return null;
+  if(status!==200 || (canonical!==null && canonical!==url) ||
+     [robots,title,description,content].some(s=>typeof s!=="string") ||
+     /\b(noindex|none)\b/i.test(robots) || !text(title) || !text(content) ||
+     /just a moment|access denied|attention required/i.test(title) ||
+     !Array.isArray(links) || !links.every(l=>Array.isArray(l)&&l.length===2&&l.every(s=>typeof s==="string")))
+    throw Error("Invalid public response: "+url);
+  return hash(JSON.stringify([text(title),text(description),text(content),links.map(l=>l.map(text))]));
+}
+
+function browserRecords(path,urls,since) {
+  const rows=JSON.parse(readFileSync(path,"utf8"));
+  const wanted=new Set(urls);
+  if(!Array.isArray(rows)||rows.length!==wanted.size) throw Error("Incomplete deployment evidence");
+  return Object.fromEntries(rows.map(row=>{
+    if(!wanted.delete(row.url)) throw Error("Unexpected or duplicate URL");
+    return [row.url,observed(row,since)];
+  }));
+}
+
 async function cli([action,file,...urls]) {
   if(!file||!["capture","plan","send"].includes(action)) throw Error("Use capture FILE URL... / plan FILE / send FILE");
+  const browser=urls[0]==="--verified";
+  const proof=browser ? urls.splice(0,2)[1] : null;
+  if(browser && !proof) throw Error("Missing browser evidence");
   if(action==="capture"){
     if(!urls.length) throw Error("Explicit deployment candidates required");
-    const before=await capture(urls);
-    writeFileSync(file,JSON.stringify({at:Date.now(),before})+"\n",{flag:"wx",mode:0o600});
+    const before=browser ? browserRecords(proof,urls,0) : await capture(urls);
+    writeFileSync(file,JSON.stringify({at:Date.now(),before,browser})+"\n",{flag:"wx",mode:0o600});
     return {captured:Object.keys(before).length};
   }
   if(urls.length) throw Error("Only URLs recorded before deployment are eligible");
-  const {at,before}=JSON.parse(readFileSync(file,"utf8"));
+  const {at,before,browser:kind=false}=JSON.parse(readFileSync(file,"utf8"));
+  if(browser!==kind) throw Error("Use the same verification method for both snapshots");
   if(!Number.isSafeInteger(at)||at>Date.now()||Date.now()-at>86400000) throw Error("Stale deployment baseline");
-  const delta=changes(before, await capture(Object.keys(before)));
+  const candidates=Object.keys(before);
+  const after=browser ? browserRecords(proof,candidates,at) : await capture(candidates);
+  const delta=changes(before,after);
+  const plan=hash(JSON.stringify(delta));
+  if(action==="plan")writeFileSync(file+".plan",plan,{mode:0o600});
+  else if(readFileSync(file+".plan","utf8")!==plan)throw Error("Published changes differ from preview");
   return {changed:delta.length,batches:await notify(delta,file+".receipts",action==="send")};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href)
