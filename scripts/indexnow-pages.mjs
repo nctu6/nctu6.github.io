@@ -6,6 +6,10 @@ import {pathToFileURL} from "node:url";
 import {capture, changes, fingerprint, notify} from "./indexnow.mjs";
 
 const git=(...args)=>execFileSync("git",args,{encoding:"utf8",maxBuffer:16*1024*1024});
+// Only the commit checked out for this Pages build can opt out.
+export function skipIndexNow(message) {
+  return message.trimEnd().split("\n").at(-1) === "IndexNow: skip";
+}
 export function publishedDelta(before,after) {
   if(![before,after].every(id=>/^[a-f0-9]{40}$/.test(id)))throw Error("Unknown build");
   const files=git("diff","--no-renames","--name-only","-z",before,after,"--","*.html").split("\0").filter(Boolean);
@@ -25,6 +29,9 @@ async function main(){
   const {build}=event;
   if(event.repository?.full_name!=="nctu6/nctu6.github.io"||build?.status!=="built"||
     process.env.GITHUB_RUN_ATTEMPT!=="1") return;
+  if (skipIndexNow(git("log", "-1", "--format=%B", "HEAD"))) {
+    return console.log("Skipped by release commit. IndexNow requests: 0");
+  }
   const res=await fetch("https://api.github.com/repos/nctu6/nctu6.github.io/pages/builds?per_page=100",{
     headers:{authorization:"Bearer "+process.env.GH_TOKEN},redirect:"error"
   });

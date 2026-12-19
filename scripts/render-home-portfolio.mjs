@@ -23,6 +23,34 @@ const homepage = {
 };
 const snapshot = JSON.stringify(homepage).replaceAll("<", "\\u003c");
 export const renderExperience = en => experience(en, homepage.catalog.apps);
+// Link to the same localized destinations as the portfolio cards.
+export function renderWorkPaths(source, en) {
+  const link = (id, label) => {
+    const app = homepage.catalog.apps.find(item => item.id === id);
+    const url = new URL((en && app.localizedUrl?.en) || app.url);
+    if (url.protocol !== "https:" || !url.hostname.endsWith(".0x6.ai")) throw Error("Bad work URL: " + id);
+    return `<a href="${url.href}" target="_blank" rel="noopener">${label}</a>`;
+  };
+  const rows = en ? [
+    ["A walk through town", `Find Taipei’s old city gates on the ${link("history-map","Chronicle Map of Taiwan")}. Before you go, check local roadwork notices through ${link("atc","Around the Corner")}. Keep the lunch receipt and scan it into ${link("tallybud","Tallybud")}.`],
+    ["A quiet hour", `Set a focus period in ${link("stayfocusdroom","Stay Focusd Room")} and pick a novel in ${link("shuhai","Shuhai City")}. For books you’ve highlighted on Kindle, Kobo or Readmoo, import your notes into ${link("pagekeepsakes","PageKeepsakes")}.`],
+    ["Following a story", `Check the original post and its publication time in ${link("x-feed","X News Feed")}. Look up performers’ official accounts in ${link("x-galaxy","GalaXy")}. For a closer look at running models locally, follow the tutorials in ${link("blog","Hands-on AI Notes")}.`],
+    ["A break between tasks", `Try the daily challenge in ${link("game","Beyond the White Hole")}, or play ${link("connect6","Connect6")} against the computer. Black opens with one stone. From then on each player places two per turn.`],
+  ] : [
+    ["沿著老城散步", `出門前，先在${link("history-map","紀年地圖")}找臺北府城的城門，再用${link("atc","巷口有動靜")}查沿途的施工公告。午餐後拍下收據，交給${link("tallybud","小帳苗")}記帳。`],
+    ["留一段時間讀書", `用${link("stayfocusdroom","留白")}設定專注時段，到${link("shuhai","書海城")}挑一本小說。平常在 Kindle、Kobo 或讀墨畫下的句子，也能匯入${link("pagekeepsakes","讀跡")}，寫下自己的想法。`],
+    ["從消息找到出處", `在${link("x-feed","X 動態新聞")}點發布時間，回到原帖核對消息。想找藝人或女團的官方帳號，可以查${link("x-galaxy","白月光")}。想試跑在新聞裡看到的模型，可以從${link("blog","AI 實作筆記")}的本機教學開始。`],
+    ["休息一下，玩一局", `到${link("game","白洞彼岸")}試試今天的挑戰，或打開${link("connect6","六子棋")}和電腦對弈。黑棋第一手只下一子，接下來雙方每手各下兩子。`],
+  ];
+  const entries = rows.map(([title, body]) => `        <div><dt>${title}</dt><dd>${body}</dd></div>`).join("\n");
+  const marker = /<!-- work-paths:start -->[\s\S]*?<!-- work-paths:end -->/;
+  if (!marker.test(source)) throw Error("Missing About work paths");
+  return source.replace(marker, `<!-- work-paths:start -->
+      <dl class="work-paths">
+${entries}
+      </dl>
+      <!-- work-paths:end -->`);
+}
 const marker = /<!-- home-portfolio:start -->[\s\S]*?<!-- home-portfolio:end -->/;
 
 export function renderHomePortfolio(source, lang) {

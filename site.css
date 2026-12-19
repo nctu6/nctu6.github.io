@@ -323,6 +323,15 @@ a.tile-link:focus-visible { outline: none; }
 .about-section { display: grid; gap: 16px; }
 .about-section:last-of-type { padding-block: 62px; }
 .about-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.work-paths { margin: 0 0 12px; }
+.work-paths > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding: 18px 0; border-top: 1px solid var(--line); }
+.work-paths dt { font-weight: 600; }
+.work-paths dd { margin: 0; color: var(--body); line-height: 1.85; max-width: 53rem; }
+.work-paths a { text-decoration: underline; text-decoration-color: var(--quiet); }
+.work-paths a:hover, .work-paths a:focus-visible { text-decoration-color: currentColor; }
+@media (max-width: 767px) {
+  .work-paths > div { grid-template-columns: 1fr; gap: 6px; }
+}
 
 .document-page { display: grid; gap: 34px; padding-block: 62px; }
 .document-title { display: grid; gap: 12px; }

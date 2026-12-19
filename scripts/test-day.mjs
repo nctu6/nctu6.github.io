@@ -149,6 +149,15 @@ for (const lang of ["zh-Hant","en"]) {
       assert.equal(doc.querySelector("#game .tile-extra").href,"https://game.0x6.ai/games/moon-magnet/");
     }
     const about = parseHTML(read(prefix ? "en/about/index.html" : "about.html")).document;
+    const paths = [...about.querySelectorAll("main .work-paths dd a")];
+    const hosts = ["history","atc","tallybud","sfr","shuhai","keep","x","galaxy","blog","game","connect6"];
+    const expected = hosts.map(host=>"https://"+host+".0x6.ai/"+(prefix && ["keep","sfr","tallybud"].includes(host)?"en/":""));
+    assert.deepEqual(paths.map(a=>a.href).sort(), expected.sort());
+    for (const link of paths) {
+      assert.ok(link.textContent.trim() && link.parentElement.textContent.length > link.textContent.length);
+      assert.equal(link.getAttribute("rel"), "noopener");
+      assert.equal(link.getAttribute("target"), "_blank");
+    }
     const role = about.querySelector('[data-i18n="roleConnect"]').parentElement;
     assert.ok(role.querySelector('a[href^="https://thesis.lib.nycu.edu.tw/"]'));
     assert.ok(role.querySelector('a[href="https://connect6.0x6.ai/#rules"]'));

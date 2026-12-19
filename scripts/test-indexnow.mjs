@@ -4,11 +4,18 @@ import {mkdtempSync, rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {changes, capture, fingerprint, live, notify, pageURL} from "./indexnow.mjs";
+import {skipIndexNow} from "./indexnow-pages.mjs";
 import keys from "../worker/robots/public-keys.json" with { type: "json" };
 
 const u="https://0x6.ai/", v="https://galaxy.0x6.ai/c/_iuofficial/", w="https://atc.0x6.ai/guide";
 const page=(body="Guide",meta="")=>'<html><head><title>T</title>'+meta+'</head><body><main>'+body+'</main></body></html>';
 const first=fingerprint(u,page()),second=fingerprint(u,page("Changed"));
+test("Pages can skip notifications for one release only",()=>{
+  assert.equal(skipIndexNow("Update About\n\nIndexNow: skip\n"),true);
+  assert.equal(skipIndexNow("Explain IndexNow: skip"),false);
+  assert.equal(skipIndexNow("IndexNow: skip\n\nNormal publication"),false);
+  assert.equal(skipIndexNow("Update popularity data\n"),false);
+});
 function dir(t){
   const root=mkdtempSync(join(tmpdir(),"indexnow-test-"));
   t.after(()=>rmSync(root,{recursive:true,force:true}));

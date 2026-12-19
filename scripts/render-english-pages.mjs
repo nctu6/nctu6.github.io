@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { renderHomePortfolio, renderExperience } from "./render-home-portfolio.mjs";
+import { renderHomePortfolio, renderExperience, renderWorkPaths } from "./render-home-portfolio.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
@@ -13,6 +13,13 @@ for (const [page, source, destination] of [
   ["about", "/about.html", "/en/about/"],
 ]) {
   const input = await read(page + ".html");
+  if (page === "about") {
+    const localized = renderWorkPaths(input, false);
+    if (localized !== input) {
+      if (check) throw Error("Regenerate About with npm run render");
+      await writeFile(new URL("about.html", root), localized);
+    }
+  }
   const outputFile = new URL("." + destination + "index.html", root);
   const canonical = "https://0x6.ai" + destination;
   const t = (key) => {
@@ -54,6 +61,7 @@ for (const [page, source, destination] of [
     html = html.replace('href="/experience/"', 'href="/en/experience/"');
     html = renderHomePortfolio(html, "en");
   } else {
+    html = renderWorkPaths(html, true);
     html = html.replace(/(<script type="application\/ld\+json">)\s*([\s\S]*?)\s*(<\/script>)/,
       (_, open, raw, close) => {
         const data = JSON.parse(raw);
