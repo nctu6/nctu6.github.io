@@ -167,6 +167,37 @@ for (const lang of ["zh-Hant","en"]) {
       assert.deepEqual(ids(filter(q)),[group.id]);
     }
   });
+  test(lang+" · the portfolio includes the project and a localized, illustrated build note before JavaScript",()=>{
+    const site = parseHTML(read(prefix+"sites/index.html")).document;
+    const aboutPath = prefix ? "/en/about/" : "/about.html";
+    const title = prefix ? "101 Indie Websites – An Indie Developer’s Portfolio | 0x6.ai" : "101 個獨立網站計畫｜開發者作品集・0x6.ai";
+    assert.equal(site.title,title);
+    assert.equal(site.querySelector('meta[property="og:title"]').content,title);
+    assert.equal(site.querySelectorAll("h1").length,1);
+    assert.equal(site.querySelector("h1").textContent,prefix ? "Building 101 Indie Websites" : "101 個獨立網站計畫");
+    assert.equal(site.querySelector(".plan a").href,aboutPath);
+    assert.match(site.querySelector(".plan").textContent,prefix ? /language versions share/ : /語言版本共用/);
+    const note = site.querySelector(site.querySelector("#newyear-gifts .notes-link").href);
+    assert.equal(note.id,"notes-newyear-gifts");
+    assert.match(note.textContent,prefix ? /Taipei.*Tokyo/s : /台北.*東京/s);
+    assert.match(note.textContent,/19:59:59.*20:00:00/);
+    const images = [...note.querySelectorAll("figure img")];
+    assert.deepEqual(images.map(img=>img.src),["/images/newyear-sealed.webp","/images/newyear-opened.webp"]);
+    for(const img of images){
+      assert.ok(existsSync(new URL(".."+img.src,import.meta.url)));
+      assert.equal(img.parentElement.href,img.src);
+      assert.equal(img.getAttribute("loading"),"lazy");
+      assert.match(img.alt,prefix ? /Traditional Chinese/ : /範例賀卡/);
+      assert.ok(img.closest("figure").querySelector("figcaption").textContent.trim());
+    }
+    const schema = JSON.parse(site.querySelector('script[type="application/ld+json"]').textContent);
+    assert.equal(schema.name,title);
+    assert.equal(schema.mainEntity.numberOfItems,site.querySelectorAll(".board a").length);
+    const about = parseHTML(read(prefix ? "en/about/index.html" : "about.html")).document;
+    const links = about.querySelectorAll('main a[href="/'+prefix+'sites/"]');
+    assert.equal(links.length,1);
+    assert.equal(links[0].textContent,prefix ? "101 Indie Websites" : "101 個獨立網站計畫");
+  });
   test(lang+" · Taiwan stories and AI videos open their own YouTube channels",()=>{
     const category = filter("?category=youtube&sort=newest");
     assert.equal(ids(category)[0],"danbing-taiwan");
@@ -201,6 +232,7 @@ for (const lang of ["zh-Hant","en"]) {
     const paths = [...about.querySelectorAll("main .work-paths dd a")];
     const hosts = ["history","atc","tallybud","sfr","shuhai","keep","x","galaxy","blog","game","connect6"];
     const expected = hosts.map(host=>"https://"+host+".0x6.ai/"+(prefix && ["keep","sfr","tallybud"].includes(host)?"en/":""));
+    expected.push("/"+prefix+"sites/");
     assert.deepEqual(paths.map(a=>a.href).sort(), expected.sort());
     for (const link of paths) {
       assert.ok(link.textContent.trim() && link.parentElement.textContent.length > link.textContent.length);

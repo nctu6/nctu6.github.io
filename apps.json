@@ -314,6 +314,36 @@
         "zh-Hant": "免費傳賀卡，依送禮人時區倒數。收件人免註冊、免費開封，客製 AI 影片另購。",
         "en": "Send a free countdown card. It opens in the sender’s time zone. Recipients pay nothing and need no account. Custom AI videos cost extra."
       },
+      "caseStudy": {
+        "title": {
+          "zh-Hant": "除夕晚上八點，算誰的時區？",
+          "en": "Whose 8 pm counts on Lunar New Year’s Eve?"
+        },
+        "story": {
+          "zh-Hant": "假設你在台北忙著煮年夜飯，想在大家上桌時，給遠在東京的家人一個驚喜。為了讓你不用邊顧爐火邊看時間，我把寄出和開封拆成兩步。寫好賀卡、選「除夕」，就能先把連結傳給家人。他們點開會看到倒數，到時用同一個連結就能讀卡。",
+          "en": "Imagine cooking dinner in Taipei. You want your family in Tokyo to read your greeting just as you sit down to eat. I separated sending the card from opening it so you can keep an eye on the stove. Choose Lunar New Year’s Eve and send the link early. Your family sees a countdown, then reads the card at the same link."
+        },
+        "decision": {
+          "zh-Hant": "我用送禮人寫卡時的時區決定開封時間。台北晚上八點，東京已經九點。若各自在當地八點開封，東京的家人就會早一小時看到驚喜。",
+          "en": "The sender’s time zone sets one opening time for everyone. At 8 pm in Taipei it’s already 9 pm in Tokyo. If each phone waited for 8 pm locally, the family in Tokyo would get the surprise an hour early."
+        },
+        "test": {
+          "zh-Hant": "我用同一張範例卡，在本機模擬 2027 年 2 月 5 日的開封時間。台北時間 19:59:59，伺服器只回傳封存狀態和時間。20:00:00 再查，回應中才出現那句「記得留肚子吃你們最愛的紅豆湯！」",
+          "en": "I tested the same sample card locally with a simulated clock set to February 5, 2027. At 19:59:59 in Taipei, the server returned only the sealed status and timing. At 20:00:00 the response included the message, “Save room for your favorite red bean soup!”"
+        },
+        "screens": [
+          {
+            "src": "/images/newyear-sealed.webp", "width": 716, "height": 868,
+            "caption": { "zh-Hant": "開封前 · 還有 10 分 10 秒", "en": "Sealed · 10 min 10 sec left" },
+            "alt": { "zh-Hant": "範例賀卡的粉紅信封，顯示 2 月 5 日晚上八點開封", "en": "Traditional Chinese countdown showing a sealed pink envelope set to open on February 5 at 8 pm" }
+          },
+          {
+            "src": "/images/newyear-opened.webp", "width": 716, "height": 760,
+            "caption": { "zh-Hant": "開封後 · 同一個連結", "en": "Open · Same link" },
+            "alt": { "zh-Hant": "開封後的範例賀卡，掌廚小隊提醒家人留肚子吃紅豆湯", "en": "Opened card in Traditional Chinese from the family cooks, promising dinner and red bean soup" }
+          }
+        ]
+      },
       "extra": [
         {
           "url": "https://newyear.gifts/lunar-new-year-wishes#opening",

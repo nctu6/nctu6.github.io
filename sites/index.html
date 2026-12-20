@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>獨立網站作品 | 0x6.ai</title>
-  <meta name="description" content="0x6.ai 的獨立網站作品集，目標是完成 101 個網站，目前已上線 1 個。從第一個作品「新年祝福袋」開始逛。">
+  <title>101 個獨立網站計畫｜開發者作品集・0x6.ai</title>
+  <meta name="description" content="0x6.ai 的獨立網站開發計畫，已上線 1 個，目標 101 個。從「新年祝福袋」的開發筆記與操作畫面，看台北和東京的家人如何在同一刻開封賀卡。">
   <link rel="canonical" href="https://0x6.ai/sites/">
   <link rel="alternate" hreflang="zh-Hant" href="https://0x6.ai/sites/">
   <link rel="alternate" hreflang="en" href="https://0x6.ai/en/sites/">
   <link rel="alternate" hreflang="x-default" href="https://0x6.ai/sites/">
-  <meta property="og:title" content="獨立網站作品 | 0x6.ai">
+  <meta property="og:title" content="101 個獨立網站計畫｜開發者作品集・0x6.ai">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://0x6.ai/sites/">
-  <meta property="og:description" content="0x6.ai 的獨立網站作品集，目標是完成 101 個網站，目前已上線 1 個。從第一個作品「新年祝福袋」開始逛。">
+  <meta property="og:description" content="0x6.ai 的獨立網站開發計畫，已上線 1 個，目標 101 個。從「新年祝福袋」的開發筆記與操作畫面，看台北和東京的家人如何在同一刻開封賀卡。">
   <meta property="og:image" content="https://0x6.ai/images/indie-sites.webp">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sites.css?v=1">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"獨立網站作品 | 0x6.ai","url":"https://0x6.ai/sites/","inLanguage":"zh-Hant","isPartOf":{"@id":"https://0x6.ai/#website"},"mainEntity":{"@type":"ItemList","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"name":"新年祝福袋","url":"https://newyear.gifts/"}]}}</script>
+  <link rel="stylesheet" href="/sites.css?v=2">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"101 個獨立網站計畫｜開發者作品集・0x6.ai","url":"https://0x6.ai/sites/","inLanguage":"zh-Hant","isPartOf":{"@id":"https://0x6.ai/#website"},"mainEntity":{"@type":"ItemList","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"name":"新年祝福袋","url":"https://newyear.gifts/"}]}}</script>
 </head>
 <body>
   <header>
@@ -30,7 +30,7 @@
     <div class="hero">
       <img src="/images/indie-sites.webp" alt="" fetchpriority="high">
       <div class="headline">
-        <h1><strong>101</strong> 個獨立網站</h1>
+        <h1><strong>101</strong> 個獨立網站計畫</h1>
         <p><b>1</b> 個已上線 <span>·</span> 100 個待完成</p>
         <progress value="1" max="101" aria-label="上線進度">1 / 101</progress>
       </div>
@@ -45,7 +45,8 @@
         <h2><a href="https://newyear.gifts/" target="_blank" rel="noopener">新年祝福袋</a></h2>
         <p class="domain">newyear.gifts</p>
         <p>免費傳賀卡，依送禮人時區倒數。收件人免註冊、免費開封，客製 AI 影片另購。</p>
-        <a class="guide" href="https://newyear.gifts/lunar-new-year-wishes#opening" target="_blank" rel="noopener">看除夕倒數與開封畫面 <span aria-hidden="true">↗</span></a>
+        <div class="release-links"><a class="guide" href="https://newyear.gifts/lunar-new-year-wishes#opening" target="_blank" rel="noopener">看除夕倒數與開封畫面 <span aria-hidden="true">↗</span></a>
+          <a class="guide notes-link" href="#notes-newyear-gifts">看開發筆記 <span aria-hidden="true">↓</span></a></div>
       </div>
       <a class="visit" href="https://newyear.gifts/" target="_blank" rel="noopener">開啟網站 <span aria-hidden="true">↗</span></a>
     </article>
@@ -54,6 +55,7 @@
           <h2 id="board-title">作品進度</h2>
           <span>1 / 101</span>
         </div>
+        <p class="plan">我是 <a href="/about.html">0x6.ai 的獨立開發者</a>。我想做 101 個解決日常問題的小網站，從節慶互動賀卡到生活工具，打開瀏覽器就能用。每個網站公開上線後才編號，所有語言版本共用一格。</p>
         <ol class="board">
       <li><a href="https://newyear.gifts/" target="_blank" rel="noopener" aria-label="01 · 新年祝福袋" title="新年祝福袋">
         <img src="/images/newyear-gifts.webp" width="80" height="80" alt="" loading="lazy"><span>01</span></a></li>
@@ -159,6 +161,26 @@
       <li aria-hidden="true"><span>101</span><i></i></li>
         </ol>
       </section>
+      <article class="study" id="notes-newyear-gifts" aria-labelledby="notes-newyear-gifts-title" tabindex="-1">
+        <div>
+          <p class="byline">開發筆記 01 · 新年祝福袋</p>
+          <h2 id="notes-newyear-gifts-title">除夕晚上八點，算誰的時區？</h2>
+          <p>假設你在台北忙著煮年夜飯，想在大家上桌時，給遠在東京的家人一個驚喜。為了讓你不用邊顧爐火邊看時間，我把寄出和開封拆成兩步。寫好賀卡、選「除夕」，就能先把連結傳給家人。他們點開會看到倒數，到時用同一個連結就能讀卡。</p>
+          <p>我用送禮人寫卡時的時區決定開封時間。台北晚上八點，東京已經九點。若各自在當地八點開封，東京的家人就會早一小時看到驚喜。</p>
+          <h3>開封前一秒，讀得到祝福嗎？</h3>
+          <p>我用同一張範例卡，在本機模擬 2027 年 2 月 5 日的開封時間。台北時間 19:59:59，伺服器只回傳封存狀態和時間。20:00:00 再查，回應中才出現那句「記得留肚子吃你們最愛的紅豆湯！」</p>
+        </div>
+        <div class="screens">
+          <figure>
+            <a href="/images/newyear-sealed.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/images/newyear-sealed.webp" width="716" height="868" alt="範例賀卡的粉紅信封，顯示 2 月 5 日晚上八點開封"></a>
+            <figcaption>開封前 · 還有 10 分 10 秒</figcaption>
+          </figure>
+          <figure>
+            <a href="/images/newyear-opened.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/images/newyear-opened.webp" width="716" height="760" alt="開封後的範例賀卡，掌廚小隊提醒家人留肚子吃紅豆湯"></a>
+            <figcaption>開封後 · 同一個連結</figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
   </main>
   <footer>

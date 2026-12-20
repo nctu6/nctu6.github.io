@@ -73,7 +73,8 @@ progress::-moz-progress-bar { background: #0caa72; border-radius: 6px; }
 h2 { font-size: clamp(21px,2.2vw,28px); line-height: 1.3; letter-spacing: -.025em; }
 .copy p { margin-top: 10px; color: #354964; text-wrap: balance; }
 .copy .domain { margin-top: 4px; color: var(--muted); font: 14px/1.4 ui-monospace,monospace; }
-.guide { display: inline-block; margin-top: 10px; color: #0761bf; font-weight: 600; font-size: 14px; }
+.release-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; }
+.guide { display: inline-block; color: #0761bf; font-weight: 600; font-size: 14px; }
 .guide:hover,.copy h2 a:hover { text-decoration: underline; }
 .visit {
   justify-content: center; gap: 14px; color: white; background: #106bd5; min-height: 48px;
@@ -87,6 +88,23 @@ h2 { font-size: clamp(21px,2.2vw,28px); line-height: 1.3; letter-spacing: -.025e
   font: 700 16px/1.4 Geist,system-ui; color: var(--green); background: #e2f9f0;
   padding: 5px 15px; border-radius: 30px;
 }
+.plan,.study p { color: #354964; line-height: 1.75; }
+.plan { margin: -8px 0 22px; }
+.plan a { color: #0761bf; text-decoration: underline; }
+.study {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); align-items: center;
+  padding-top: var(--pad); margin-top: var(--pad); border-top: 1px solid var(--line);
+  scroll-margin: 24px;
+}
+.study .byline { color: var(--green); font-size: 14px; font-weight: 650; margin-bottom: 8px; }
+.study h2 { text-wrap: balance; }
+.study p + p,.study h2 + p { margin-top: 12px; }
+.study h3 { font-size: 17px; margin: 18px 0 4px; }
+.screens { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.screens figure { margin: 0; }
+.screens a { display: block; cursor: zoom-in; }
+.screens img { width: 100%; height: auto; border-radius: 14px; }
+.screens figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
 .board {
   display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: clamp(6px,1.16vw,16px);
   padding: 0; list-style: none;
@@ -108,6 +126,10 @@ h2 { font-size: clamp(21px,2.2vw,28px); line-height: 1.3; letter-spacing: -.025e
 .board i::before { display: block; content: ""; border: solid transparent; border-width: 5px 0 5px 13px; border-left-color: #e74b52; }
 footer { padding-block: 20px 40px; color: var(--muted); }
 footer a:first-child { margin-right: auto; }
+@media (max-width: 940px) {
+  .study { grid-template-columns: 1fr; }
+  .screens { max-width: 560px; margin-inline: auto; }
+}
 @media (max-width: 760px) {
   :root { --width: calc(100% - 32px); --pad: 20px; }
   nav,footer { gap: 16px; font-size: 13px; }
@@ -121,6 +143,7 @@ footer a:first-child { margin-right: auto; }
   }
   .headline { padding-left: 6px; }
   h1 { font-size: clamp(20px,5.5vw,33px); }
+  html:lang(en) h1 { max-width: 11em; text-wrap: balance; }
   .headline p { font-size: clamp(13px,3.2vw,17px); margin-top: 10px; }
   .headline span { margin-inline: .1em; }
   progress { height: 6px; margin-top: 12px; width: 44%; }
@@ -131,6 +154,8 @@ footer a:first-child { margin-right: auto; }
   .board-heading { margin-bottom: 16px; }
   .board-heading h2 { font-size: 18px; }
   .board-heading span { font-size: 14px; }
+  .plan,.study p { font-size: 15px; }
+  .screens { gap: 10px; }
 }
 @media (max-width: 540px) {
   .release { grid-template-columns: 64px 1fr; }
@@ -140,16 +165,24 @@ footer a:first-child { margin-right: auto; }
   .copy h2,.copy .domain { grid-column: 2; grid-row: 1; }
   .copy h2 { align-self: end; margin-bottom: 29px; font-size: 20px; }
   .copy .domain { align-self: end; margin-bottom: 7px; font-size: 13px; }
-  .copy p:not(.domain),.guide { grid-column: 1/-1; margin: 0; font-size: 15px; }
+  .copy p:not(.domain),.release-links { grid-column: 1/-1; margin: 0; font-size: 15px; }
+  .release-links { gap: 4px 16px; }
+  .guide { padding-block: 4px; }
   .board li { font-size: 16px; }
   .board li > span,.board a span { font-size: 10px; }
 }
+@media (max-width: 450px) {
+  html:lang(zh-Hant) h1 strong { display: block; font-size: 1.8em; }
+  .hero img { object-position: 89% 50%; }
+}
 @media (max-width: 365px) {
   :root { --pad: 15px; }
+  nav { gap: 10px; }
+  .brand { font-size: 18px; }
+  .locale { padding-left: 10px; }
   .hero { min-height: 185px; }
-  .hero img { object-position: 91% 50%; }
+  .hero img { object-position: 86% 50%; }
   .headline { padding-left: 0; }
-  h1 strong { display: block; font-size: 1.8em; }
   .headline p { font-size: 12px; }
   .board li > span { font-size: 9px; }
 }

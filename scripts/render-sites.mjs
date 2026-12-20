@@ -20,13 +20,18 @@ export function renderSites(en) {
   const lang = en ? "en" : "zh-Hant";
   const local = value => escape(value[lang] || value["zh-Hant"]);
   const link = entry => escape(entry.localizedUrl?.[lang] || entry.url);
-  const title = (en ? "Indie Websites" : "獨立網站作品") + " | 0x6.ai";
+  const title = en
+    ? `${goal} Indie Websites – An Indie Developer’s Portfolio | 0x6.ai`
+    : `${goal} 個獨立網站計畫｜開發者作品集・0x6.ai`;
   const count = sites.length;
   const description = en
-    ? `Explore independent websites by 0x6.ai. ${count} of ${goal} launched so far, starting with ${local(sites[0].name)}.`
-    : `0x6.ai 的獨立網站作品集，目標是完成 ${goal} 個網站，目前已上線 ${count} 個。從第一個作品「${local(sites[0].name)}」開始逛。`;
+    ? `Follow an indie developer building ${goal} websites. ${count} live so far. See how ${local(sites[0].name)} opens a card at the same moment in Taipei and Tokyo.`
+    : `0x6.ai 的獨立網站開發計畫，已上線 ${count} 個，目標 ${goal} 個。從「${local(sites[0].name)}」的開發筆記與操作畫面，看台北和東京的家人如何在同一刻開封賀卡。`;
   const root = en ? "/en/" : "/";
   const canonical = "https://0x6.ai" + link(group);
+  const intro = en
+    ? `I’m the <a href="/en/about/">indie developer behind 0x6.ai</a>. My goal is to build ${goal} websites, from interactive holiday cards to tools for everyday tasks. Each site gets a number when it goes live. All its language versions share one spot.`
+    : `我是 <a href="/about.html">0x6.ai 的獨立開發者</a>。我想做 ${goal} 個解決日常問題的小網站，從節慶互動賀卡到生活工具，打開瀏覽器就能用。每個網站公開上線後才編號，所有語言版本共用一格。`;
 
   const cards = sites.map((site, i) => {
     const extras = (site.extra || []).map(item =>
@@ -40,10 +45,34 @@ export function renderSites(en) {
         <h2><a href="${link(site)}" ${external}>${local(site.name)}</a></h2>
         <p class="domain">${escape(site.domain)}</p>
         <p>${local(site.description)}</p>
-        ${extras}
+        <div class="release-links">${extras}${site.caseStudy ? `
+          <a class="guide notes-link" href="#notes-${escape(site.id)}">${en ? "Read the build notes" : "看開發筆記"} <span aria-hidden="true">↓</span></a>` : ""}</div>
       </div>
       <a class="visit" href="${link(site)}" ${external}>${en ? "Visit site" : "開啟網站"} <span aria-hidden="true">↗</span></a>
     </article>`;
+  }).reverse().join("\n");
+
+  const notes = sites.map((site, i) => {
+    const study = site.caseStudy;
+    if (!study) return "";
+    const id = "notes-" + escape(site.id);
+    const screens = study.screens.map(screen => `          <figure>
+            <a href="${escape(screen.src)}" ${external}><img loading="lazy" decoding="async" src="${escape(screen.src)}" width="${screen.width}" height="${screen.height}" alt="${local(screen.alt)}"></a>
+            <figcaption>${local(screen.caption)}</figcaption>
+          </figure>`).join("\n");
+    return `      <article class="study" id="${id}" aria-labelledby="${id}-title" tabindex="-1">
+        <div>
+          <p class="byline">${en ? "Build notes" : "開發筆記"} ${number(i)} · ${local(site.name)}</p>
+          <h2 id="${id}-title">${local(study.title)}</h2>
+          <p>${local(study.story)}</p>
+          <p>${local(study.decision)}</p>
+          <h3>${en ? "One second before opening" : "開封前一秒，讀得到祝福嗎？"}</h3>
+          <p>${local(study.test)}</p>
+        </div>
+        <div class="screens">
+${screens}
+        </div>
+      </article>`;
   }).reverse().join("\n");
 
   const cells = Array.from({length:goal}, (_,i) => {
@@ -77,7 +106,7 @@ export function renderSites(en) {
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="https://0x6.ai${group.image}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sites.css?v=1">
+  <link rel="stylesheet" href="/sites.css?v=2">
   <script type="application/ld+json">${JSON.stringify(ld).replaceAll("<","\\u003c")}</script>
 </head>
 <body>
@@ -92,7 +121,7 @@ export function renderSites(en) {
     <div class="hero">
       <img src="${group.image}" alt="" fetchpriority="high">
       <div class="headline">
-        <h1><strong>${goal}</strong> ${en ? "Indie Sites" : "個獨立網站"}</h1>
+        <h1>${en ? "Building " : ""}<strong>${goal}</strong> ${en ? "Indie Websites" : "個獨立網站計畫"}</h1>
         <p><b>${count}</b> ${en ? "launched" : "個已上線"} <span>·</span> ${goal - count} ${en ? "to go" : "個待完成"}</p>
         <progress value="${count}" max="${goal}" aria-label="${en ? "Launch progress" : "上線進度"}">${count} / ${goal}</progress>
       </div>
@@ -104,10 +133,12 @@ ${cards}
           <h2 id="board-title">${en ? "Website collection" : "作品進度"}</h2>
           <span>${count} / ${goal}</span>
         </div>
+        <p class="plan">${intro}</p>
         <ol class="board">
 ${cells}
         </ol>
       </section>
+${notes}
     </div>
   </main>
   <footer>

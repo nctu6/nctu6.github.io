@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Indie Websites | 0x6.ai</title>
-  <meta name="description" content="Explore independent websites by 0x6.ai. 1 of 101 launched so far, starting with New Year Wishes.">
+  <title>101 Indie Websites – An Indie Developer’s Portfolio | 0x6.ai</title>
+  <meta name="description" content="Follow an indie developer building 101 websites. 1 live so far. See how New Year Wishes opens a card at the same moment in Taipei and Tokyo.">
   <link rel="canonical" href="https://0x6.ai/en/sites/">
   <link rel="alternate" hreflang="zh-Hant" href="https://0x6.ai/sites/">
   <link rel="alternate" hreflang="en" href="https://0x6.ai/en/sites/">
   <link rel="alternate" hreflang="x-default" href="https://0x6.ai/sites/">
-  <meta property="og:title" content="Indie Websites | 0x6.ai">
+  <meta property="og:title" content="101 Indie Websites – An Indie Developer’s Portfolio | 0x6.ai">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://0x6.ai/en/sites/">
-  <meta property="og:description" content="Explore independent websites by 0x6.ai. 1 of 101 launched so far, starting with New Year Wishes.">
+  <meta property="og:description" content="Follow an indie developer building 101 websites. 1 live so far. See how New Year Wishes opens a card at the same moment in Taipei and Tokyo.">
   <meta property="og:image" content="https://0x6.ai/images/indie-sites.webp">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sites.css?v=1">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Indie Websites | 0x6.ai","url":"https://0x6.ai/en/sites/","inLanguage":"en","isPartOf":{"@id":"https://0x6.ai/#website"},"mainEntity":{"@type":"ItemList","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"name":"New Year Wishes","url":"https://newyear.gifts/?lang=en"}]}}</script>
+  <link rel="stylesheet" href="/sites.css?v=2">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"101 Indie Websites – An Indie Developer’s Portfolio | 0x6.ai","url":"https://0x6.ai/en/sites/","inLanguage":"en","isPartOf":{"@id":"https://0x6.ai/#website"},"mainEntity":{"@type":"ItemList","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"name":"New Year Wishes","url":"https://newyear.gifts/?lang=en"}]}}</script>
 </head>
 <body>
   <header>
@@ -30,7 +30,7 @@
     <div class="hero">
       <img src="/images/indie-sites.webp" alt="" fetchpriority="high">
       <div class="headline">
-        <h1><strong>101</strong> Indie Sites</h1>
+        <h1>Building <strong>101</strong> Indie Websites</h1>
         <p><b>1</b> launched <span>·</span> 100 to go</p>
         <progress value="1" max="101" aria-label="Launch progress">1 / 101</progress>
       </div>
@@ -45,7 +45,8 @@
         <h2><a href="https://newyear.gifts/?lang=en" target="_blank" rel="noopener">New Year Wishes</a></h2>
         <p class="domain">newyear.gifts</p>
         <p>Send a free countdown card. It opens in the sender’s time zone. Recipients pay nothing and need no account. Custom AI videos cost extra.</p>
-        <a class="guide" href="https://newyear.gifts/?lang=en#photo-demo" target="_blank" rel="noopener">Watch a free video sample <span aria-hidden="true">↗</span></a>
+        <div class="release-links"><a class="guide" href="https://newyear.gifts/?lang=en#photo-demo" target="_blank" rel="noopener">Watch a free video sample <span aria-hidden="true">↗</span></a>
+          <a class="guide notes-link" href="#notes-newyear-gifts">Read the build notes <span aria-hidden="true">↓</span></a></div>
       </div>
       <a class="visit" href="https://newyear.gifts/?lang=en" target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
     </article>
@@ -54,6 +55,7 @@
           <h2 id="board-title">Website collection</h2>
           <span>1 / 101</span>
         </div>
+        <p class="plan">I’m the <a href="/en/about/">indie developer behind 0x6.ai</a>. My goal is to build 101 websites, from interactive holiday cards to tools for everyday tasks. Each site gets a number when it goes live. All its language versions share one spot.</p>
         <ol class="board">
       <li><a href="https://newyear.gifts/?lang=en" target="_blank" rel="noopener" aria-label="01 · New Year Wishes" title="New Year Wishes">
         <img src="/images/newyear-gifts.webp" width="80" height="80" alt="" loading="lazy"><span>01</span></a></li>
@@ -159,6 +161,26 @@
       <li aria-hidden="true"><span>101</span><i></i></li>
         </ol>
       </section>
+      <article class="study" id="notes-newyear-gifts" aria-labelledby="notes-newyear-gifts-title" tabindex="-1">
+        <div>
+          <p class="byline">Build notes 01 · New Year Wishes</p>
+          <h2 id="notes-newyear-gifts-title">Whose 8 pm counts on Lunar New Year’s Eve?</h2>
+          <p>Imagine cooking dinner in Taipei. You want your family in Tokyo to read your greeting just as you sit down to eat. I separated sending the card from opening it so you can keep an eye on the stove. Choose Lunar New Year’s Eve and send the link early. Your family sees a countdown, then reads the card at the same link.</p>
+          <p>The sender’s time zone sets one opening time for everyone. At 8 pm in Taipei it’s already 9 pm in Tokyo. If each phone waited for 8 pm locally, the family in Tokyo would get the surprise an hour early.</p>
+          <h3>One second before opening</h3>
+          <p>I tested the same sample card locally with a simulated clock set to February 5, 2027. At 19:59:59 in Taipei, the server returned only the sealed status and timing. At 20:00:00 the response included the message, “Save room for your favorite red bean soup!”</p>
+        </div>
+        <div class="screens">
+          <figure>
+            <a href="/images/newyear-sealed.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/images/newyear-sealed.webp" width="716" height="868" alt="Traditional Chinese countdown showing a sealed pink envelope set to open on February 5 at 8 pm"></a>
+            <figcaption>Sealed · 10 min 10 sec left</figcaption>
+          </figure>
+          <figure>
+            <a href="/images/newyear-opened.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/images/newyear-opened.webp" width="716" height="760" alt="Opened card in Traditional Chinese from the family cooks, promising dinner and red bean soup"></a>
+            <figcaption>Open · Same link</figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
   </main>
   <footer>
