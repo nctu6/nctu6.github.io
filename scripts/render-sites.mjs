@@ -49,6 +49,9 @@ export function renderSites(en) {
     : `0x6.ai 的獨立網站開發計畫，已上線 ${count} 個，目標 ${goal} 個。從「${local(sites[0].name)}」的開發筆記與操作畫面，看台北和東京的家人如何在同一刻開封賀卡。`;
   const root = en ? "/en/" : "/";
   const canonical = "https://0x6.ai" + link(group);
+  const heroAlt = en
+    ? "A hiker with an orange backpack looks toward a red flag on a snowy summit"
+    : "背著橘色背包的登山者望向雪峰上的紅旗";
   const intro = en
     ? `I’m the <a href="/en/about/">indie developer behind 0x6.ai</a>. My goal is to build ${goal} websites, from interactive holiday cards to tools for everyday tasks. Each site gets a number when it goes live. All its language versions share one spot.`
     : `我是 <a href="/about.html">0x6.ai 的獨立開發者</a>。我想做 ${goal} 個解決日常問題的小網站，從節慶互動賀卡到生活工具，打開瀏覽器就能用。每個網站公開上線後才編號，所有語言版本共用一格。`;
@@ -123,7 +126,7 @@ ${entries}
   const cells = Array.from({length:goal}, (_,i) => {
     const site = sites[i];
     if (site) return `      <li><a href="${link(site)}" ${external} aria-label="${number(i)} · ${local(site.name)}" title="${local(site.name)}">
-        <img src="${escape(site.image)}" width="80" height="80" alt="" loading="lazy"><span>${number(i)}</span></a></li>`;
+        <img src="${escape(site.image)}" width="80" height="80" alt="${local(site.name)}" loading="lazy"><span>${number(i)}</span></a></li>`;
     return `      <li aria-hidden="true"><span>${number(i)}</span>${i + 1 === goal ? '<i></i>' : '+'}</li>`;
   }).join("\n");
 
@@ -164,7 +167,7 @@ ${entries}
   </header>
   <main>
     <div class="hero">
-      <img src="${group.image}" alt="" fetchpriority="high">
+      <img src="${group.image}" alt="${escape(heroAlt)}" fetchpriority="high">
       <div class="headline">
         <h1>${en ? "Building " : ""}<strong>${goal}</strong> ${en ? "Indie Websites" : "個獨立網站計畫"}</h1>
         <p><b>${count}</b> ${en ? "launched" : "個已上線"} <span>·</span> ${goal - count} ${en ? "to go" : "個待完成"}</p>

@@ -143,6 +143,8 @@ for (const lang of ["zh-Hant","en"]) {
     assert.equal(site.querySelector('link[hreflang="'+lang+'"]').href,target);
     assert.ok(sitemap.includes("<loc>"+target+"</loc>"));
     assert.equal(site.querySelector(".locale").href,prefix?"/sites/":"/en/sites/");
+    assert.match(site.querySelector(".hero img").alt,prefix ? /hiker.*red flag/i : /登山者.*紅旗/);
+    assert.equal(site.querySelector(".brand img").getAttribute("alt"),"");
     assert.equal(group.goal,101);
     assert.equal(group.members[0],"newyear-gifts");
     assert.equal(site.querySelectorAll(".board li").length,group.goal);
@@ -158,6 +160,8 @@ for (const lang of ["zh-Hant","en"]) {
       const release=site.getElementById(id);
       const href=app.localizedUrl?.[lang] || app.url;
       assert.equal(links[index].href,href);
+      assert.ok(app.name[lang].trim());
+      assert.equal(links[index].querySelector("img").alt,app.name[lang]);
       assert.equal(release.querySelector(".visit").href,href);
       assert.equal(release.querySelector(".cover img").src,app.image);
       for (const extra of app.extra || []) {
