@@ -314,6 +314,50 @@
         "zh-Hant": "免費傳賀卡，依送禮人時區倒數。收件人免註冊、免費開封，客製 AI 影片另購。",
         "en": "Send a free countdown card. It opens in the sender’s time zone. Recipients pay nothing and need no account. Custom AI videos cost extra."
       },
+      "siteUpdates": [
+        {
+          "date": "2026-12-12",
+          "kind": "launch",
+          "title": { "zh-Hant": "新年祝福袋上線", "en": "New Year Wishes launched" },
+          "detail": {
+            "zh-Hant": "寫好賀卡，選元旦或除夕開封，就能免費把連結傳給朋友。時間到了，朋友用同一個連結讀卡。",
+            "en": "You can send a free card ahead of time. Choose New Year’s Day or Lunar New Year’s Eve, then share a link that doubles as the countdown and the card."
+          }
+        },
+        {
+          "date": "2026-12-15",
+          "title": { "zh-Hant": "用自己的祝福試播", "en": "Preview a greeting with your own words" },
+          "detail": {
+            "zh-Hant": "在同一個分頁重新整理，還能接著寫未送出的草稿。按「用我的祝福試播」，就能看到文字放進影片片尾的樣子。",
+            "en": "Refresh the same tab and pick up your draft where you left off. Select “Preview my wish” to see your message at the end of a sample video."
+          }
+        },
+        {
+          "date": "2026-12-17",
+          "title": { "zh-Hant": "新增三種語言、共 72 句祝福語", "en": "72 greetings in three languages" },
+          "detail": {
+            "zh-Hant": "繁中、英文和日文各有 12 句元旦祝福與 12 句春節賀詞。挑一句帶進草稿時，開封日也會跟著選好。",
+            "en": "Traditional Chinese, English and Japanese each have 12 greetings for New Year’s Day and 12 for Lunar New Year. Choose one to start a draft with the matching holiday selected."
+          }
+        },
+        {
+          "date": "2026-12-19",
+          "title": { "zh-Hant": "影片下載中斷後可在原頁重試", "en": "Retry a video download without refreshing" },
+          "detail": {
+            "zh-Hant": "購買的影片載入中斷時，按「重新載入影片」就能重試。系統會保留原先選的版本，不必重新整理整個頁面。",
+            "en": "If a purchased video stops loading, you can retry on the same page. The download keeps the version you chose."
+          }
+        },
+        {
+          "date": "2026-12-20",
+          "kind": "notes",
+          "title": { "zh-Hant": "成為 101 計畫的第一個作品", "en": "First site in the 101 Indie Websites project" },
+          "detail": {
+            "zh-Hant": "首篇開發筆記用台北和東京的除夕夜示範跨時區開封，附上倒數與開封畫面，並記錄開封前一秒的測試結果。",
+            "en": "The first build note shows how one card opens at the same moment in Taipei and Tokyo, with screenshots and a test of what the recipient could read one second before opening."
+          }
+        }
+      ],
       "caseStudy": {
         "title": {
           "zh-Hant": "除夕晚上八點，算誰的時區？",

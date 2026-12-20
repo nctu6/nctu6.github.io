@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { parseHTML } from "linkedom";
+import { orderedUpdates } from "./render-sites.mjs";
 
 const read = file => readFileSync(new URL("../"+file, import.meta.url), "utf8");
 const scripts = read("apps.js");
@@ -10,6 +11,19 @@ const languages = JSON.parse(read("language.json"));
 const sitemap = read("sitemap.xml");
 const sceneNames = ["morning","streets","lunch","coffee","reading","train","books"];
 const ids = document => [...document.querySelectorAll(".work-tile")].map(n=>n.id);
+
+test("website history requires a real launch date, valid links and complete translations",()=>{
+  const make = (date,kind) => ({date,kind,title:{en:"News","zh-Hant":"消息"},detail:{en:"Text","zh-Hant":"內文"}});
+  const launch = make("2026-12-12","launch");
+  const update = make("2026-12-18");
+  const site = {id:"example",siteUpdates:[launch,update]};
+  assert.deepEqual(orderedUpdates(site),[update,launch]);
+  assert.deepEqual(site.siteUpdates,[launch,update]);
+  for (const siteUpdates of [
+    [],[update],[launch,launch],[launch,make("2026-12-11")],[launch,make("2027-02-29")],
+    [launch,make("2026-12-13","notes")],[launch,{...update,detail:{"zh-Hant":"內文"}}]
+  ]) assert.throws(()=>orderedUpdates({...site,siteUpdates}),/example/);
+});
 
 test("Reduced motion starts still and supports direct links, swipes and explicit playback",()=>{
   const { document, window } = parseHTML(read("experience/index.html"));
@@ -197,6 +211,32 @@ for (const lang of ["zh-Hant","en"]) {
     const links = about.querySelectorAll('main a[href="/'+prefix+'sites/"]');
     assert.equal(links.length,1);
     assert.equal(links[0].textContent,prefix ? "101 Indie Websites" : "101 個獨立網站計畫");
+  });
+  test(lang+" · site updates are dated, localized and independent of the launch count",()=>{
+    const {apps,websiteCollection:group} = JSON.parse(read("apps.json"));
+    const doc = parseHTML(read(prefix+"sites/index.html")).document;
+    assert.equal(doc.querySelector(".updates-link").href,"#updates");
+    const log = doc.querySelector("#updates");
+    assert.equal(log.querySelector("h2").textContent,prefix ? "Site updates" : "作品更新紀錄");
+    assert.equal(log.querySelectorAll(".update-group").length,group.members.length);
+    for(const [i,id] of group.members.entries()){
+      const app = apps.find(a=>a.id===id);
+      const heading = log.querySelector("#updates-"+id);
+      assert.equal(heading.querySelector("a").href,"#"+id);
+      assert.ok(heading.textContent.startsWith(String(i+1).padStart(2,"0")+" · "+app.name[lang]));
+      const rows = [...heading.parentElement.querySelectorAll("li")];
+      const expected = [...app.siteUpdates].sort((a,b)=>b.date.localeCompare(a.date));
+      assert.deepEqual(rows.map(row=>row.querySelector("time").getAttribute("datetime")),expected.map(e=>e.date));
+      for (const [n,entry] of expected.entries()) {
+        assert.ok(rows[n].querySelector("h4").textContent.includes(entry.title[lang]));
+        assert.equal(rows[n].querySelector("p").textContent,entry.detail[lang]);
+      }
+    }
+    for (const a of log.querySelectorAll("a")) assert.ok(doc.querySelector(a.href),a.href);
+    const first = log.querySelector("#updates-newyear-gifts").parentElement;
+    assert.ok(first.querySelector('a[href="#notes-newyear-gifts"]'));
+    assert.equal(first.querySelector('time[datetime="2026-12-12"]').textContent,prefix?"December 12, 2026":"2026年12月12日");
+    assert.equal(doc.querySelector(".board-heading span").textContent,group.members.length+" / "+group.goal);
   });
   test(lang+" · Taiwan stories and AI videos open their own YouTube channels",()=>{
     const category = filter("?category=youtube&sort=newest");

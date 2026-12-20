@@ -16,6 +16,26 @@ const escape = text => text.replaceAll("&","&amp;").replaceAll("<","&lt;").repla
 const number = i => String(i + 1).padStart(2, "0");
 const external = 'target="_blank" rel="noopener"';
 
+// Dates are Taiwan calendar dates, independent of build time and board position.
+export function orderedUpdates(site) {
+  const updates = [...(site.siteUpdates || [])];
+  const launches = updates.filter(entry => entry.kind === "launch");
+  if (launches.length !== 1) throw Error("Expected one launch for " + site.id);
+  for (const {date, title, detail, kind = "update"} of updates) {
+    const day = new Date(date + "T00:00:00Z");
+    if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0,10) !== date || date < launches[0].date) {
+      throw Error("Invalid update date for " + site.id + ": " + date);
+    }
+    if (!["launch","update","notes"].includes(kind) || (kind === "notes" && !site.caseStudy)) {
+      throw Error("Invalid update kind for " + site.id + ": " + kind);
+    }
+    for (const lang of ["zh-Hant","en"]) {
+      if (!title?.[lang]?.trim() || !detail?.[lang]?.trim()) throw Error("Missing " + lang + " update for " + site.id);
+    }
+  }
+  return updates.sort((a,b) => b.date.localeCompare(a.date));
+}
+
 export function renderSites(en) {
   const lang = en ? "en" : "zh-Hant";
   const local = value => escape(value[lang] || value["zh-Hant"]);
@@ -75,6 +95,31 @@ ${screens}
       </article>`;
   }).reverse().join("\n");
 
+  const formatDate = new Intl.DateTimeFormat(en ? "en-US" : "zh-TW", {
+    dateStyle: "long", timeZone: "UTC"
+  });
+  const history = sites.map((site, i) => {
+    const id = escape(site.id);
+    const entries = orderedUpdates(site).map(entry => {
+      const heading = entry.kind === "notes"
+        ? `<a href="#notes-${id}">${local(entry.title)} <span aria-hidden="true">↑</span></a>`
+        : local(entry.title);
+      return `            <li>
+              <time datetime="${entry.date}">${formatDate.format(new Date(entry.date))}</time>
+              <div>
+                <h4>${heading}</h4>
+                <p>${local(entry.detail)}</p>
+              </div>
+            </li>`;
+    }).join("\n");
+    return `        <section class="update-group" aria-labelledby="updates-${id}">
+          <h3 id="updates-${id}"><a href="#${id}">${number(i)} · ${local(site.name)} <span aria-hidden="true">↑</span></a></h3>
+          <ol>
+${entries}
+          </ol>
+        </section>`;
+  }).reverse().join("\n");
+
   const cells = Array.from({length:goal}, (_,i) => {
     const site = sites[i];
     if (site) return `      <li><a href="${link(site)}" ${external} aria-label="${number(i)} · ${local(site.name)}" title="${local(site.name)}">
@@ -106,7 +151,7 @@ ${screens}
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="https://0x6.ai${group.image}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sites.css?v=2">
+  <link rel="stylesheet" href="/sites.css?v=3">
   <script type="application/ld+json">${JSON.stringify(ld).replaceAll("<","\\u003c")}</script>
 </head>
 <body>
@@ -133,12 +178,16 @@ ${cards}
           <h2 id="board-title">${en ? "Website collection" : "作品進度"}</h2>
           <span>${count} / ${goal}</span>
         </div>
-        <p class="plan">${intro}</p>
+        <p class="plan">${intro} <a class="updates-link" href="#updates">${en ? "Site updates" : "作品更新紀錄"} <span aria-hidden="true">↓</span></a></p>
         <ol class="board">
 ${cells}
         </ol>
       </section>
 ${notes}
+      <section class="updates" id="updates" aria-labelledby="updates-title" tabindex="-1">
+        <h2 id="updates-title">${en ? "Site updates" : "作品更新紀錄"}</h2>
+${history}
+      </section>
     </div>
   </main>
   <footer>
