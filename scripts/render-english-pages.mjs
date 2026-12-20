@@ -53,6 +53,7 @@ for (const [page, source, destination] of [
     .replaceAll('href="/#works"', 'href="/en/#works"')
     .replaceAll('href="/about.html"', 'href="/en/about/"')
     .replace(/href="(\/(?:terms\.html|privacy\.html|donate\/))"/g, 'href="$1?lang=en"')
+    .replaceAll('href="/privacy.html#ad-privacy"', 'href="/privacy.html?lang=en#ad-privacy"')
     .replaceAll('5344394/zh-Hant" data-line-store', '5344394/en" data-line-store')
     .replace(/<a [^>]+data-language-alternate>EN<\/a>/,
       '<a href="' + source + '" lang="zh-Hant" hreflang="zh-Hant" data-language-alternate>繁中</a>');
