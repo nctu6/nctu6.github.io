@@ -113,6 +113,7 @@ h2 { font-size: clamp(21px,2.2vw,28px); line-height: 1.3; letter-spacing: -.025e
 .update-group + .update-group { border-top: 1px solid var(--line); padding-top: 24px; }
 .updates h3,.updates h4 { margin: 0; font-size: 17px; line-height: 1.45; }
 .updates h3 { color: var(--green); }
+.updates a { display: block; width: fit-content; }
 .updates h4 a { color: #0761bf; }
 .updates a:hover { text-decoration: underline; }
 .updates ol { list-style: none; padding: 0; }

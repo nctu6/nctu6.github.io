@@ -151,7 +151,7 @@ ${entries}
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="https://0x6.ai${group.image}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sites.css?v=3">
+  <link rel="stylesheet" href="/sites.css?v=4">
   <script type="application/ld+json">${JSON.stringify(ld).replaceAll("<","\\u003c")}</script>
 </head>
 <body>
