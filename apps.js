@@ -61,6 +61,19 @@
   }
 
   function visual(app) {
+    if (app.visual === "collection") {
+      const count = app.sites.length;
+      const preview = Array.from({ length: Math.min(8, app.goal) }, (_, i) => {
+        const site = app.sites[i];
+        return el("span", {}, site ? el("img", { src: site.image, alt: "", loading: "lazy" }) : "+");
+      });
+      return el("div", { class: "sites-preview", "aria-hidden": "true" },
+        el("img", { src: app.image, alt: "", loading: "lazy", decoding: "async" }),
+        el("div", { class: "sites-count" },
+          el("strong", { text: count }), " / " + app.goal,
+          el("small", { text: lang() === "en" ? "Sites live" : "已上線網站" })),
+        el("div", { class: "sites-strip" }, preview));
+    }
     if (app.visual === "x") {
       const post = (short) => el("div", { class: "x-post" }, el("span", { class: "x-avatar" }), el("span", { class: "x-line name" }), el("span", { class: short ? "x-line short" : "x-line" }));
       return el("div", { class: "x-visual", "aria-hidden": "true" },
@@ -162,7 +175,23 @@
   const T = (k, fb) => (window.I18n && I18n.t(k)) ?? fb ?? k;
   const fmt = (s, vars) => String(s).replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ""));
   const slug = (s) => String(s).toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
-  const listedApps = () => data.apps.filter((a) => a.listed);
+  // Keep individual sites in the policy and analytics catalog. Only group the works browser.
+  function listedApps() {
+    const listed = data.apps.filter(a => a.listed);
+    const group = data.websiteCollection;
+    if (!group) return listed;
+    const sites = group.members.map(id => listed.find(a => a.id === id)).filter(Boolean);
+    if (!sites.length) return listed;
+    const first = listed.find(a => sites.includes(a));
+    const progress = sites.length + " / " + group.goal;
+    const recent = sites.at(-1).name;
+    const description = {
+      "zh-Hant": progress + " 已上線 · 最新作品「" + recent["zh-Hant"] + "」",
+      en: progress + " live · " + recent.en
+    };
+    return listed.filter(a => a === first || !sites.includes(a)).map(a =>
+      a === first ? { ...group, sites, description } : a);
+  }
 
   function tagKeys(app) {
     const t = app.tags;
@@ -180,6 +209,7 @@
       else parts.push(String(v));
     };
     [app.name, app.heading, app.summary, allDescTexts(app), app.tags, app.domain, app.work].forEach(add);
+    app.sites?.forEach(site => add(haystack(site)));
     (app.extra || []).forEach((e) => add(e.label));
     const s = parts.join("\n").toLowerCase();
     hay.set(app, s);
@@ -219,7 +249,8 @@
       const category = categoryOf(a);
       const matchesCategory = !state.category || category === state.category ||
         (state.category === "ios" && hasIOS(a)) || (state.category === "web" && category === "game");
-      return matchesCategory && (!state.tag || tagKeys(a).includes(state.tag)) && terms.every((t) => haystack(a).includes(t));
+      const matchesTag = !state.tag || tagKeys(a).includes(state.tag) || a.sites?.some(site => tagKeys(site).includes(state.tag));
+      return matchesCategory && matchesTag && terms.every((t) => haystack(a).includes(t));
     });
   }
 
@@ -245,7 +276,8 @@
     const href = urlOf(app);
     const name = L(app.name);
     const category = categoryOf(app);
-    const label = T("worksCategory-" + category, app.kind) + (category !== "ios" && hasIOS(app) ? " · iOS" : "");
+    const label = T("worksCategory-" + category, app.kind) + (category !== "ios" && hasIOS(app) ? " · iOS" : "")
+      + (app.sites && state.view === "list" ? " · " + app.sites.length + " / " + app.goal : "");
     const keys = tagKeys(app);
     const title = href
       ? el("a", { class: "tile-link", href, target: "_blank", rel: "noopener", "aria-label": ui("aria") + " " + name }, L(app.shortName) || name)
@@ -278,7 +310,7 @@
         el("span", { class: "chip-full", text: label }), short ? el("span", { class: "chip-short", text: short }) : null);
     });
     if (state.tag) {
-      const match = list.find((app) => tagKeys(app).includes(state.tag));
+      const match = list.flatMap(app => [app, ...(app.sites || [])]).find(app => tagKeys(app).includes(state.tag));
       const label = match ? L(match.tags)?.[tagKeys(match).indexOf(state.tag)] || state.tag : state.tag;
       controls.push(el("button", {
         type: "button", class: "chip", "data-tag": state.tag, "aria-pressed": "true",

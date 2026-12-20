@@ -14,6 +14,7 @@ const fields = [
 ];
 const homepage = {
   catalog: {
+    websiteCollection: catalog.websiteCollection,
     apps: catalog.apps.filter((app) => app.listed).map((app) =>
       Object.fromEntries(fields.filter((field) => app[field] !== undefined).map((field) => [field, app[field]]))
     ),

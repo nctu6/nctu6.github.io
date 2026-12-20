@@ -131,6 +131,19 @@
       "ja": "決済"
     }
   },
+  "websiteCollection": {
+    "id": "indie-sites",
+    "goal": 101,
+    "members": ["newyear-gifts"],
+    "kind": "web",
+    "visual": "collection",
+    "image": "/images/indie-sites.webp",
+    "url": "/sites/",
+    "localizedUrl": { "en": "/en/sites/" },
+    "domain": "0x6.ai/sites/",
+    "name": { "zh-Hant": "獨立網站作品", "en": "Indie Websites" },
+    "tags": { "zh-Hant": ["獨立網站"], "en": ["Indie websites"] }
+  },
   "apps": [
     {
       "id": "danbing-taiwan",

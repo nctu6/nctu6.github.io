@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { renderHomePortfolio, renderExperience, renderWorkPaths } from "./render-home-portfolio.mjs";
+import { renderSites } from "./render-sites.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
@@ -92,14 +93,16 @@ if (rendered !== chinese) {
   await writeFile(new URL("index.html", root), rendered);
 }
 
-for (const english of [false, true]) {
-  const dir = new URL(english ? "en/experience/" : "experience/", root);
-  const file = new URL("index.html", dir);
-  const page = renderExperience(english);
-  if (check) {
-    if (await readFile(file, "utf8") !== page) throw Error("Regenerate the story with npm run render");
-  } else {
-    await mkdir(dir, {recursive:true});
-    await writeFile(file, page);
+for (const [path, render] of [["experience", renderExperience], ["sites", renderSites]]) {
+  for (const english of [false, true]) {
+    const dir = new URL((english ? "en/" : "") + path + "/", root);
+    const file = new URL("index.html", dir);
+    const page = render(english);
+    if (check) {
+      if (await readFile(file, "utf8") !== page) throw Error("Regenerate " + path + " with npm run render");
+    } else {
+      await mkdir(dir, {recursive:true});
+      await writeFile(file, page);
+    }
   }
 }

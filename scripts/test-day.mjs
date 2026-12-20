@@ -99,14 +99,15 @@ for (const lang of ["zh-Hant","en"]) {
         assert.equal(document.querySelector(".tour-link").href,"/"+prefix+"experience/");
         assert.ok(document.querySelector(".maker a"));
         assert.equal(document.querySelectorAll(".popular-card a.popular-copy").length,3);
-        assert.equal(ids(document).length,JSON.parse(read("apps.json")).apps.filter(a=>a.listed).length);
+        const {apps,websiteCollection} = JSON.parse(read("apps.json"));
+        assert.equal(ids(document).length,apps.filter(a=>a.listed).length - websiteCollection.members.length + 1);
       }
     }
   });
   test(lang+" · localized guides are present before and after filtering",()=>{
     const catalog = JSON.parse(read("apps.json")).apps;
     const docs = [parseHTML(home).document, filter(""), filter("", "list")];
-    for (const id of ["pagekeepsakes", "stayfocusdroom", "atc", "newyear-gifts", "game"]) {
+    for (const id of ["pagekeepsakes", "stayfocusdroom", "atc", "game"]) {
       const app = catalog.find(a=>a.id===id);
       const guide = app.extra.find(a=>!a.url.startsWith("https://apps.apple.com/"));
       for (const doc of docs) {
@@ -116,6 +117,54 @@ for (const lang of ["zh-Hant","en"]) {
         assert.equal(link.getAttribute("target"),"_blank");
         assert.equal(link.getAttribute("rel"),"noopener");
       }
+    }
+  });
+  test(lang+" · indie sites share one home tile with localized website and guide links on the board",()=>{
+    const {apps,websiteCollection:group} = JSON.parse(read("apps.json"));
+    const path = "/"+prefix+"sites/";
+    const site = parseHTML(read(prefix+"sites/index.html")).document;
+    const target = "https://0x6.ai"+path;
+    assert.equal(site.documentElement.lang,lang);
+    assert.equal(site.querySelector("link[rel=canonical]").href,target);
+    assert.equal(site.querySelector('link[hreflang="'+lang+'"]').href,target);
+    assert.ok(sitemap.includes("<loc>"+target+"</loc>"));
+    assert.equal(site.querySelector(".locale").href,prefix?"/sites/":"/en/sites/");
+    assert.equal(group.goal,101);
+    assert.equal(group.members[0],"newyear-gifts");
+    assert.equal(site.querySelectorAll(".board li").length,group.goal);
+    assert.equal(site.querySelectorAll(".board [aria-hidden=true]").length,group.goal-group.members.length);
+    assert.equal(site.querySelector("progress").getAttribute("value"),String(group.members.length));
+    assert.equal(site.querySelector("progress").getAttribute("max"),String(group.goal));
+    const progress = group.members.length + " / " + group.goal;
+    assert.equal(site.querySelector(".board-heading span").textContent,progress);
+    const links = [...site.querySelectorAll(".board a")];
+    assert.equal(links.length,group.members.length);
+    for (const [index,id] of group.members.entries()) {
+      const app=apps.find(a=>a.id===id);
+      const release=site.getElementById(id);
+      const href=app.localizedUrl?.[lang] || app.url;
+      assert.equal(links[index].href,href);
+      assert.equal(release.querySelector(".visit").href,href);
+      assert.equal(release.querySelector(".cover img").src,app.image);
+      for (const extra of app.extra || []) {
+        assert.ok([...release.querySelectorAll(".guide")].some(a=>a.href===(extra.localizedUrl?.[lang] || extra.url) && a.textContent.includes(extra.label[lang])));
+      }
+    }
+    for (const link of site.querySelectorAll('a[href^="https://"]')) {
+      assert.equal(link.target,"_blank");
+      assert.equal(link.rel,"noopener");
+    }
+    for (const doc of [parseHTML(home).document,filter(""),filter("?category=web","list"),filter("?sort=newest")]) {
+      assert.equal(doc.querySelector("#newyear-gifts"),null);
+      const tile=doc.getElementById(group.id);
+      assert.equal(tile.querySelector(".tile-link").href,path);
+      assert.equal(tile.querySelector(".tile-link").target,"_blank");
+      assert.equal(tile.querySelector(".sites-preview img").src,group.image);
+      assert.ok(tile.querySelector(".tile-summary").textContent.includes(progress));
+      if (doc.querySelector(".works-grid.is-list")) assert.ok(tile.querySelector(".tile-category").textContent.includes(progress));
+    }
+    for (const q of ["?q=newyear.gifts","?q=新年祝福袋","?tag=new-year","?q=New+Year+Wishes"]) {
+      assert.deepEqual(ids(filter(q)),[group.id]);
     }
   });
   test(lang+" · Taiwan stories and AI videos open their own YouTube channels",()=>{
