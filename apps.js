@@ -184,10 +184,10 @@
     if (!sites.length) return listed;
     const first = listed.find(a => sites.includes(a));
     const progress = sites.length + " / " + group.goal;
-    const recent = sites.at(-1).name;
+    const recent = sites.slice(-3).reverse();
     const description = {
-      "zh-Hant": progress + " 已上線 · 最新作品「" + recent["zh-Hant"] + "」",
-      en: progress + " live · " + recent.en
+      "zh-Hant": progress + " 已上線 · " + recent.map(site => site.name["zh-Hant"]).join("、"),
+      en: progress + " live · " + recent.map(site => site.name.en).join(", ")
     };
     return listed.filter(a => a === first || !sites.includes(a)).map(a =>
       a === first ? { ...group, sites, description } : a);

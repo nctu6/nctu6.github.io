@@ -44,9 +44,10 @@ export function renderSites(en) {
     ? `${goal} Indie Websites – An Indie Developer’s Portfolio | 0x6.ai`
     : `${goal} 個獨立網站計畫｜開發者作品集・0x6.ai`;
   const count = sites.length;
+  const recent = new Intl.ListFormat(lang).format(sites.slice(-3).reverse().map(site => local(site.name)));
   const description = en
-    ? `Follow an indie developer building ${goal} websites. ${count} live so far. See how ${local(sites[0].name)} opens a card at the same moment in Taipei and Tokyo.`
-    : `0x6.ai 的獨立網站開發計畫，已上線 ${count} 個，目標 ${goal} 個。從「${local(sites[0].name)}」的開發筆記與操作畫面，看台北和東京的家人如何在同一刻開封賀卡。`;
+    ? `Follow the 0x6.ai project to build ${goal} indie websites. ${count} are live so far. Explore ${recent}, with launch dates, updates and build notes.`
+    : `0x6.ai 的獨立網站開發計畫，已上線 ${count} 個，目標 ${goal} 個。探索${recent}，查看上線日期、作品更新紀錄和開發筆記。`;
   const root = en ? "/en/" : "/";
   const canonical = "https://0x6.ai" + link(group);
   const heroAlt = en

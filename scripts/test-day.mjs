@@ -146,7 +146,10 @@ for (const lang of ["zh-Hant","en"]) {
     assert.match(site.querySelector(".hero img").alt,prefix ? /hiker.*red flag/i : /登山者.*紅旗/);
     assert.equal(site.querySelector(".brand img").getAttribute("alt"),"");
     assert.equal(group.goal,101);
-    assert.equal(group.members[0],"newyear-gifts");
+    assert.deepEqual(group.members.slice(0,3),["newyear-gifts","pixshort","camai"]);
+    const schema = JSON.parse(site.querySelector('script[type="application/ld+json"]').textContent);
+    assert.deepEqual(schema.mainEntity.itemListElement.map(item=>item.url),
+      group.members.map(id=>{ const app=apps.find(a=>a.id===id); return app.localizedUrl?.[lang] || app.url; }));
     assert.equal(site.querySelectorAll(".board li").length,group.goal);
     assert.equal(site.querySelectorAll(".board [aria-hidden=true]").length,group.goal-group.members.length);
     assert.equal(site.querySelector("progress").getAttribute("value"),String(group.members.length));
@@ -163,7 +166,11 @@ for (const lang of ["zh-Hant","en"]) {
       assert.ok(app.name[lang].trim());
       assert.equal(links[index].querySelector("img").alt,app.name[lang]);
       assert.equal(release.querySelector(".visit").href,href);
-      assert.equal(release.querySelector(".cover img").src,app.image);
+      const cover=release.querySelector(".cover img");
+      assert.equal(cover.src,app.image);
+      assert.ok(existsSync(new URL(".."+cover.src,import.meta.url)),cover.src);
+      assert.equal(cover.alt,app.imageAlt[lang]);
+      assert.equal(release.querySelector(".cover span").textContent,String(index+1).padStart(2,"0"));
       for (const extra of app.extra || []) {
         assert.ok([...release.querySelectorAll(".guide")].some(a=>a.href===(extra.localizedUrl?.[lang] || extra.url) && a.textContent.includes(extra.label[lang])));
       }
@@ -173,15 +180,22 @@ for (const lang of ["zh-Hant","en"]) {
       assert.equal(link.rel,"noopener");
     }
     for (const doc of [parseHTML(home).document,filter(""),filter("?category=web","list"),filter("?sort=newest")]) {
-      assert.equal(doc.querySelector("#newyear-gifts"),null);
+      for (const id of group.members) assert.equal(doc.getElementById(id),null);
+      assert.equal(doc.querySelectorAll("#"+group.id).length,1);
       const tile=doc.getElementById(group.id);
       assert.equal(tile.querySelector(".tile-link").href,path);
       assert.equal(tile.querySelector(".tile-link").target,"_blank");
       assert.equal(tile.querySelector(".sites-preview img").src,group.image);
+      assert.deepEqual([...tile.querySelectorAll(".sites-strip img")].map(img=>img.src),
+        group.members.slice(0,8).map(id=>apps.find(a=>a.id===id).image));
       assert.ok(tile.querySelector(".tile-summary").textContent.includes(progress));
+      for (const id of group.members.slice(-3)) {
+        assert.ok(tile.querySelector(".tile-desc").textContent.includes(apps.find(a=>a.id===id).name[lang]));
+      }
       if (doc.querySelector(".works-grid.is-list")) assert.ok(tile.querySelector(".tile-category").textContent.includes(progress));
     }
-    for (const q of ["?q=newyear.gifts","?q=新年祝福袋","?tag=new-year","?q=New+Year+Wishes"]) {
+    for (const q of ["?q=newyear.gifts","?q=新年祝福袋","?tag=new-year","?q=New+Year+Wishes",
+      "?q=PixShort","?q=pixshort.mov","?tag=pixel-art","?q=CAMai","?q=camai.cc","?tag=webcams"]) {
       assert.deepEqual(ids(filter(q)),[group.id]);
     }
   });

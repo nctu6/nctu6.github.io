@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 635" width="760" height="635">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#24205b"/><stop offset=".4" stop-color="#804dcc"/>
+      <stop offset=".68" stop-color="#ff839b"/><stop offset=".85" stop-color="#ffca88"/>
+    </linearGradient>
+    <pattern id="windows" width="40" height="50" patternUnits="userSpaceOnUse">
+      <path fill="#ffaa72" d="M0 0h10v12H0zM20 25h10v12H20z"/>
+      <path fill="#b390ff" d="M20 0h10v12H20z"/>
+    </pattern>
+    <path id="star" d="M-5-20H5V-5H20V5H5V20H-5V5H-20V-5H-5Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h760v635H0z"/>
+  <g shape-rendering="crispEdges">
+    <path fill="#ffcce8" opacity=".4" d="M0 260h55v-15h70v15h30v12h46v10H0zM590 315h38v-18h50v-10h82v46H553v-8h37zM27 321h109v9H27zM625 354h92v7h-92z"/>
+    <g fill="#ffdb84">
+      <use href="#star" x="155" y="191"/><use href="#star" x="632" y="208"/>
+      <use href="#star" x="299" y="99"/><use href="#star" x="596" y="390"/>
+    </g>
+    <path fill="#fff3ee" d="M63 188h10v10H63zM195 73h10v10h-10zM414 118h9v9h-9zM691 81h10v10h-10zM678 242h9v9h-9zM151 373h11v11h-11zM91 413h8v8h-8zM602 107h8v8h-8zM340 54h8v8h-8z"/>
+    <path fill="#8e4f96" d="M0 435h67v61h51v-46h62v46h43v25h80v36h141v-31h60v-44h62v-25h52v28h52v-70h90v220H0z"/>
+    <path fill="#422b72" d="M0 402h40v-40h10v40h27v95h82v34h60v26h102v24h78v-12h156v-39h58v-86h65v51h82v140H0z"/>
+    <path fill="url(#windows)" d="M0 418h62v65H0zM624 463h42v55h-42zM200 557h92v64h-92z"/>
+    <path fill="#20193f" d="M0 486h80v-29h12v29h22v55h57v33h68v18h90v21h83v-17h62v-23h52v-20h94v-22h61v-71h25v-58h9v58h45v175H0z"/>
+    <path fill="url(#windows)" d="M10 510h92v125H10zM518 573h92v62h-92zM690 481h70v154h-70z"/>
+    <!-- PixShort's clapperboard mark -->
+    <g transform="translate(180 106) scale(10)">
+      <path fill="#291c49" opacity=".5" transform="translate(0 2)" d="M2 10h7V8h9V6h9V4h9v3h2v10h-4v2h3v17h-3v3H5v-3H2z"/>
+      <path fill="#1e1d1c" stroke="#fff7e5" stroke-width="2" paint-order="stroke" d="M2 10h7V8h9V6h9V4h9v3h2v10h-4v2h3v17h-3v3H5v-3H2z"/>
+      <path fill="#ff702f" d="M5 13h6v-2h9V9h9V7h5v6h-7v2h-9v2H9v2H5zm0 9h29v13H5z"/>
+      <path fill="#fff7e5" d="M7 13h5l4 4h-6zm11-2V9h5l4 5h-6zM29 7h4l2 4v2h-2z"/>
+      <path fill="#1e1d1c" d="M11 24h4v6h-4zm14 0h4v6h-4zm-8 5h2v1h3v-1h2v3h-7z"/>
+    </g>
+  </g>
+</svg>

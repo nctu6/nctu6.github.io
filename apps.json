@@ -43,6 +43,18 @@
       "category": "platform",
       "privacy": "https://policies.google.com/privacy"
     },
+    "windy": {
+      "name": "Windy",
+      "category": "platform",
+      "privacy": "https://account.windy.com/agreements/windy-privacy-policy",
+      "terms": "https://api.windy.com/webcams/terms"
+    },
+    "gemini-tts": {
+      "name": "Google Gemini TTS",
+      "category": "platform",
+      "privacy": "https://policies.google.com/privacy",
+      "terms": "https://ai.google.dev/gemini-api/terms"
+    },
     "app-store": {
       "name": "Apple App Store",
       "category": "distribution",
@@ -134,7 +146,7 @@
   "websiteCollection": {
     "id": "indie-sites",
     "goal": 101,
-    "members": ["newyear-gifts"],
+    "members": ["newyear-gifts", "pixshort", "camai"],
     "kind": "web",
     "visual": "collection",
     "image": "/images/indie-sites.webp",
@@ -145,6 +157,118 @@
     "tags": { "zh-Hant": ["獨立網站"], "en": ["Indie websites"] }
   },
   "apps": [
+    {
+      "id": "camai",
+      "work": "020",
+      "listed": true,
+      "kind": "web",
+      "visual": "image",
+      "image": "/images/camai.svg",
+      "imageAlt": {
+        "zh-Hant": "取景框裡的雪山、橘色朝陽與湖面倒影",
+        "en": "A camera frames snowcapped peaks and an orange sunrise reflected in a lake"
+      },
+      "url": "https://camai.cc/",
+      "localizedUrl": { "zh-Hant": "https://camai.cc/", "en": "https://camai.cc/en/", "ja": "https://camai.cc/ja/" },
+      "domain": "camai.cc",
+      "name": { "zh-Hant": "CAMai", "en": "CAMai", "ja": "CAMai" },
+      "tags": {
+        "zh-Hant": ["即時攝影機", "日本山景", "AI 判讀"],
+        "en": ["Webcams", "Japan mountains", "AI observations"]
+      },
+      "summary": {
+        "zh-Hant": "看全球即時影像，查日本山頂能見度",
+        "en": "Explore webcams worldwide and check visibility on Japan’s peaks."
+      },
+      "description": {
+        "zh-Hant": "想看澀谷街頭，還是北海道的雪山？按地名找全球即時攝影機，或對照日本山景照片和 AI 判讀，看看山頂有沒有被雲遮住。",
+        "en": "Watch Shibuya Crossing or check the snow in Hokkaido. Search webcams worldwide by place, then compare mountain photos from Japan with AI notes on visibility."
+      },
+      "extra": [
+        {
+          "url": "https://camai.cc/mountains/hokkaido",
+          "localizedUrl": { "en": "https://camai.cc/en/mountains/hokkaido" },
+          "label": { "zh-Hant": "看北海道山景", "en": "Explore Hokkaido’s peaks" }
+        }
+      ],
+      "siteUpdates": [
+        {
+          "date": "2026-12-20",
+          "kind": "launch",
+          "title": { "zh-Hant": "CAMai 上線", "en": "CAMai launched" },
+          "detail": {
+            "zh-Hant": "從全球目錄挑選一支攝影機，查看當地時間與實況。日本山景頁另附 AI 對能見度和積雪的判讀。",
+            "en": "Choose a webcam from the world directory to see the view and local time. Mountain cameras in Japan also include AI notes on visibility and snow."
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "title": { "zh-Hant": "新增日本、台灣和北海道山景專頁", "en": "New guides to Japan, Taiwan and Hokkaido’s peaks" },
+          "detail": {
+            "zh-Hant": "日本和台灣可以分區找鏡頭。在北海道山景頁，能從兩個角度看大雪山，對照山稜和雲層。",
+            "en": "Browse Japan and Taiwan separately. In Hokkaido, compare two views of Daisetsuzan to see where clouds cover the ridgeline."
+          }
+        }
+      ],
+      "data": {
+        "zh-Hant": ["搜尋在裝置上完成，可選擇將語言與收藏存在瀏覽器。啟用 YouTube 或 Windy 播放器時，平台可能取得連線與觀看資訊。AI 判讀使用公開山景照片與測站資訊。詳見 camai.cc/privacy。"],
+        "en": ["Search runs on your device. Your browser can remember your language and favorites. Enabled YouTube or Windy players may receive connection and viewing data. AI analysis uses public mountain images and station details. See camai.cc/en/privacy."],
+        "ja": ["検索は端末内で行い、言語とお気に入りは任意でブラウザに保存できます。YouTube や Windy のプレーヤーを有効にすると、接続・視聴情報が各社に送信される場合があります。AI 判定には公開の山岳画像と観測地点の情報を使います。詳細は camai.cc/ja/privacy をご覧ください。"]
+      },
+      "services": ["cloudflare", "youtube", "windy"]
+    },
+    {
+      "id": "pixshort",
+      "work": "019",
+      "listed": true,
+      "kind": "web",
+      "visual": "image",
+      "image": "/images/pixshort.svg",
+      "imageAlt": {
+        "zh-Hant": "像素城市的暮色中，橘色電影場記板露出笑臉",
+        "en": "PixShort’s smiling orange clapperboard above a pixel-art city at dusk"
+      },
+      "url": "https://pixshort.mov/",
+      "localizedUrl": { "zh-Hant": "https://pixshort.mov/", "en": "https://pixshort.mov/?lang=en", "ja": "https://pixshort.mov/?lang=ja" },
+      "domain": "pixshort.mov",
+      "name": { "zh-Hant": "PixShort", "en": "PixShort", "ja": "PixShort" },
+      "tags": {
+        "zh-Hant": ["文章轉短影音", "像素風", "YouTube Shorts"],
+        "en": ["Article to video", "Pixel art", "YouTube Shorts"]
+      },
+      "summary": {
+        "zh-Hant": "把文章或公開網址做成有旁白和字幕的像素短片",
+        "en": "Turn an article or public URL into a narrated pixel-art short."
+      },
+      "description": {
+        "zh-Hant": "貼上文章或公開網址，選繁中、英文或日文旁白。先試聽聲音、預覽分鏡，再下載附字幕的直式像素風短片。",
+        "en": "Paste an article or a public URL. Preview the storyboard and listen to voices in Mandarin, English or Japanese, then download a vertical pixel-art video with captions."
+      },
+      "extra": [
+        {
+          "url": "https://pixshort.mov/#demo",
+          "localizedUrl": { "en": "https://pixshort.mov/?lang=en#demo" },
+          "label": { "zh-Hant": "看短片範例", "en": "Watch a sample video" }
+        }
+      ],
+      "siteUpdates": [
+        {
+          "date": "2026-12-20",
+          "kind": "launch",
+          "title": { "zh-Hant": "PixShort 上線", "en": "PixShort launched" },
+          "detail": {
+            "zh-Hant": "用範例文章試做短片，逐幕查看旁白稿和畫面，也可以換成自己寫的文章或公開網址。",
+            "en": "Start with a sample article and review the script scene by scene. You can also bring your own text or a public link."
+          }
+        }
+      ],
+      "data": {
+        "zh-Hant": ["雲端製片會讀取文章或公開網址，並將旁白稿交給 Google Gemini TTS 合成語音。Cloudflare 儲存影片與帳號資料，選購時由 Polar 處理付款。詳見 pixshort.mov/privacy。"],
+        "en": ["PixShort reads the text or public URL you provide. Cloud rendering sends the narration script to Google Gemini TTS. Cloudflare stores videos and account data. Polar handles payments. See pixshort.mov/privacy?lang=en."],
+        "ja": ["記事または公開 URL を読み取り、クラウドでの動画制作時にナレーション原稿を Google Gemini TTS に送信します。Cloudflare に動画とアカウント情報を保存し、決済は Polar が処理します。詳細は pixshort.mov/privacy?lang=ja をご覧ください。"]
+      },
+      "services": ["cloudflare", "google-signin", "gemini-tts", "polar"]
+    },
     {
       "id": "danbing-taiwan",
       "work": "018",
