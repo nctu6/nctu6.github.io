@@ -150,6 +150,22 @@ for (const lang of ["zh-Hant","en"]) {
       }
     }
   });
+  test(lang+" · Indie Websites stays pinned ahead of LINE across views and sort orders",()=>{
+    const pins = ["indie-sites","line-stickers"];
+    const pages = [parseHTML(home).document];
+    for (const view of ["grid","list"]) {
+      for (const sort of ["popular","newest","oldest"]) pages.push(filter("?sort="+sort,view));
+    }
+    for (const doc of pages) {
+      assert.deepEqual(ids(doc).slice(0,2),pins);
+      for (const id of pins) {
+        assert.equal(doc.querySelector("#"+id+" .tile-meta .chip").textContent,languages[lang].index.worksPinnedBadge);
+        assert.equal(doc.querySelector('#popular-list [data-app-id="'+id+'"]'),null);
+      }
+    }
+    assert.equal(ids(filter("?category=web&sort=oldest"))[0],"indie-sites");
+    assert.deepEqual(ids(filter("?category=line")),["line-stickers"]);
+  });
   test(lang+" · indie sites share one home tile with localized website and guide links on the board",()=>{
     const {apps,websiteCollection:group} = JSON.parse(read("apps.json"));
     const path = "/"+prefix+"sites/";

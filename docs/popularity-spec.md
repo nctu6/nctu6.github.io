@@ -22,7 +22,7 @@ Every 0x6.ai work implements exactly this. No per-site variations.
 ```
 - `score`: non-negative integer = human page views over the trailing 30 days, bots/crawlers excluded.
 - `updated`: ISO 8601 UTC with `Z`, time the number was computed.
-- ids: `x-feed`, `agentusecases`, `amex-web`, `taiwan-last-train` (LINE stickers is pinned first on 0x6.ai and needs no endpoint).
+- ids: `x-feed`, `agentusecases`, `amex-web`, `taiwan-last-train` (LINE stickers is pinned on 0x6.ai and needs no endpoint).
 
 ## Counting rule (same for all)
 - Count page views of the work's public web pages on its own domain only.

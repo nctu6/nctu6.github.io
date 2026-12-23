@@ -226,8 +226,8 @@
     const order = new Map(list.map((a, i) => [a, i])); /* apps.json order = newest first */
     const byAge = (a, b) => (sort === "oldest" ? order.get(b) - order.get(a) : order.get(a) - order.get(b));
     return list.slice().sort((a, b) => {
-      const pin = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
-      if (pin) return pin;
+      // Keep matching pins in catalog order even when sorting oldest first.
+      if (a.pinned || b.pinned) return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
       if (sort === "popular") {
         const sa = score(a), sb = score(b);
         if (sa !== null || sb !== null) {
