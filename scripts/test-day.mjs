@@ -163,9 +163,10 @@ for (const lang of ["zh-Hant","en"]) {
     assert.match(site.querySelector(".hero img").alt,prefix ? /hiker.*red flag/i : /登山者.*紅旗/);
     assert.equal(site.querySelector(".brand img").getAttribute("alt"),"");
     assert.equal(group.goal,101);
-    assert.deepEqual(group.members.slice(0,4),["newyear-gifts","pixshort","camai","amex-web"]);
-    const newest = [...group.members].reverse();
-    assert.deepEqual([...site.querySelectorAll(".release")].map(card=>card.id),newest);
+    assert.deepEqual(group.members.slice(0,4),["amex-web","newyear-gifts","pixshort","camai"]);
+    assert.deepEqual([...site.querySelectorAll(".release")].map(card=>card.id),group.members);
+    assert.deepEqual([...site.querySelectorAll(".update-group h3 a")].map(link=>link.href),
+      group.members.map(id=>"#"+id));
     const schema = JSON.parse(site.querySelector('script[type="application/ld+json"]').textContent);
     assert.deepEqual(schema.mainEntity.itemListElement.map(item=>item.url),
       group.members.map(id=>{ const app=apps.find(a=>a.id===id); return app.localizedUrl?.[lang] || app.url; }));
@@ -181,7 +182,11 @@ for (const lang of ["zh-Hant","en"]) {
       const app=apps.find(a=>a.id===id);
       const release=site.getElementById(id);
       const href=app.localizedUrl?.[lang] || app.url;
+      const number = String(index+1).padStart(2,"0");
       assert.equal(links[index].href,href);
+      assert.equal(links[index].querySelector("span").textContent,number);
+      assert.equal(links[index].getAttribute("aria-label"),number+" · "+app.name[lang]);
+      assert.equal(schema.mainEntity.itemListElement[index].position,index+1);
       assert.ok(app.name[lang].trim());
       assert.equal(links[index].querySelector("img").alt,app.name[lang]);
       assert.equal(release.querySelector(".visit").href,href);
@@ -189,7 +194,7 @@ for (const lang of ["zh-Hant","en"]) {
       assert.equal(cover.src,app.image);
       assert.ok(existsSync(new URL(".."+cover.src,import.meta.url)),cover.src);
       assert.equal(cover.alt,app.imageAlt[lang]);
-      assert.equal(release.querySelector(".cover span").textContent,String(index+1).padStart(2,"0"));
+      assert.equal(release.querySelector(".cover span").textContent,number);
       for (const extra of app.extra || []) {
         assert.ok([...release.querySelectorAll(".guide")].some(a=>a.href===(extra.localizedUrl?.[lang] || extra.url) && a.textContent.includes(extra.label[lang])));
       }
@@ -206,9 +211,9 @@ for (const lang of ["zh-Hant","en"]) {
       assert.equal(tile.querySelector(".tile-link").target,"_blank");
       assert.equal(tile.querySelector(".sites-preview img").src,group.image);
       assert.deepEqual([...tile.querySelectorAll(".sites-strip img")].map(img=>img.src),
-        newest.slice(0,8).map(id=>apps.find(a=>a.id===id).image));
+        group.members.slice(0,8).map(id=>apps.find(a=>a.id===id).image));
       assert.ok(tile.querySelector(".tile-summary").textContent.includes(progress));
-      const names = newest.slice(0,3).map(id=>apps.find(a=>a.id===id).name[lang]);
+      const names = group.members.slice(0,3).map(id=>apps.find(a=>a.id===id).name[lang]);
       assert.ok(tile.querySelector(".tile-desc").textContent.endsWith(names.join(prefix ? ", " : "、")));
       if (doc.querySelector(".works-grid.is-list")) assert.ok(tile.querySelector(".tile-category").textContent.includes(progress));
     }
@@ -230,6 +235,7 @@ for (const lang of ["zh-Hant","en"]) {
     assert.match(site.querySelector(".plan").textContent,prefix ? /language versions share/ : /語言版本共用/);
     const note = site.querySelector(site.querySelector("#newyear-gifts .notes-link").href);
     assert.equal(note.id,"notes-newyear-gifts");
+    assert.match(note.querySelector(".byline").textContent,/ 02 · /);
     assert.match(note.textContent,prefix ? /Taipei.*Tokyo/s : /台北.*東京/s);
     assert.match(note.textContent,/19:59:59.*20:00:00/);
     const images = [...note.querySelectorAll("figure img")];

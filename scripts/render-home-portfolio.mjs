@@ -50,7 +50,7 @@ export function renderWorkPaths(source, en) {
     ["留一段時間讀書", `用${link("stayfocusdroom","留白")}設定專注時段，到${link("shuhai","書海城")}挑一本小說。平常在 Kindle、Kobo 或讀墨畫下的句子，也能匯入${link("pagekeepsakes","讀跡")}，寫下自己的想法。`],
     ["從消息找到出處", `在${link("x-feed","X 動態新聞")}點發布時間，回到原帖核對消息。想找藝人或女團的官方帳號，可以查${link("x-galaxy","白月光")}。想試跑在新聞裡看到的模型，可以從${link("blog","AI 實作筆記")}的本機教學開始。`],
     ["休息一下，玩一局", `到${link("game","白洞彼岸")}試試今天的挑戰，或打開${link("connect6","六子棋")}和電腦對弈。黑棋第一手只下一子，接下來雙方每手各下兩子。`],
-    ["一起拆開除夕賀卡", `台北和東京差了一小時，怎麼讓兩地的家人同時讀到祝福？我在「${sites}」裡，記下第一個作品「新年祝福袋」的開封設計與測試結果。`],
+    ["一起拆開除夕賀卡", `台北和東京差了一小時，怎麼讓兩地的家人同時讀到祝福？我在「${sites}」裡，記下「新年祝福袋」的開封設計與測試結果。`],
   ];
   const entries = rows.map(([title, body]) => `        <div><dt>${title}</dt><dd>${body}</dd></div>`).join("\n");
   const marker = /<!-- work-paths:start -->[\s\S]*?<!-- work-paths:end -->/;

@@ -6,7 +6,7 @@ const { goal, members } = group;
 if (!Number.isSafeInteger(goal) || goal < members.length || !members.length || new Set(members).size !== members.length) {
   throw Error("Check websiteCollection.goal and member IDs in apps.json");
 }
-// Append IDs in launch order. Their positions on the board stay stable when the portfolio is sorted.
+// The order in websiteCollection.members determines the site numbers across all views.
 const sites = members.map(id => {
   const site = apps.find(a => a.id === id && a.listed);
   if (!site?.image || !site.url.startsWith("https://")) throw Error("Missing published website or image: " + id);
@@ -44,18 +44,18 @@ export function renderSites(en) {
     ? `${goal} Indie Websites – An Indie Developer’s Portfolio | 0x6.ai`
     : `${goal} 個獨立網站計畫｜開發者作品集・0x6.ai`;
   const count = sites.length;
-  const recent = new Intl.ListFormat(lang).format(sites.slice(-3).reverse().map(site => local(site.name)));
+  const preview = new Intl.ListFormat(lang).format(sites.slice(0, 3).map(site => local(site.name)));
   const description = en
-    ? `Follow the 0x6.ai project to build ${goal} indie websites. ${count} are live so far. Explore ${recent}, with launch dates, updates and build notes.`
-    : `0x6.ai 的獨立網站開發計畫，已上線 ${count} 個，目標 ${goal} 個。探索${recent}，查看上線日期、作品更新紀錄和開發筆記。`;
+    ? `Follow the 0x6.ai project to build ${goal} indie websites. ${count} are live so far. Explore ${preview}, with launch dates, updates and build notes.`
+    : `0x6.ai 的獨立網站開發計畫，已上線 ${count} 個，目標 ${goal} 個。探索${preview}，查看上線日期、作品更新紀錄和開發筆記。`;
   const root = en ? "/en/" : "/";
   const canonical = "https://0x6.ai" + link(group);
   const heroAlt = en
     ? "A hiker with an orange backpack looks toward a red flag on a snowy summit"
     : "背著橘色背包的登山者望向雪峰上的紅旗";
   const intro = en
-    ? `I’m the <a href="/en/about/">indie developer behind 0x6.ai</a>. My goal is to build ${goal} websites, from interactive holiday cards to tools for everyday tasks. Each site gets a number when it goes live. All its language versions share one spot.`
-    : `我是 <a href="/about.html">0x6.ai 的獨立開發者</a>。我想做 ${goal} 個解決日常問題的小網站，從節慶互動賀卡到生活工具，打開瀏覽器就能用。每個網站公開上線後才編號，所有語言版本共用一格。`;
+    ? `I’m the <a href="/en/about/">indie developer behind 0x6.ai</a>. My goal is to build ${goal} websites, from interactive holiday cards to tools for everyday tasks. Each published site has one number. All its language versions share one spot.`
+    : `我是 <a href="/about.html">0x6.ai 的獨立開發者</a>。我想做 ${goal} 個解決日常問題的小網站，從節慶互動賀卡到生活工具，打開瀏覽器就能用。每個已上線的網站有一個編號，所有語言版本共用一格。`;
 
   const cards = sites.map((site, i) => {
     const extras = (site.extra || []).map(item =>
@@ -74,7 +74,7 @@ export function renderSites(en) {
       </div>
       <a class="visit" href="${link(site)}" ${external}>${en ? "Visit site" : "開啟網站"} <span aria-hidden="true">↗</span></a>
     </article>`;
-  }).reverse().join("\n");
+  }).join("\n");
 
   const notes = sites.map((site, i) => {
     const study = site.caseStudy;
@@ -97,7 +97,7 @@ export function renderSites(en) {
 ${screens}
         </div>
       </article>`;
-  }).reverse().join("\n");
+  }).join("\n");
 
   const formatDate = new Intl.DateTimeFormat(en ? "en-US" : "zh-TW", {
     dateStyle: "long", timeZone: "UTC"
@@ -122,7 +122,7 @@ ${screens}
 ${entries}
           </ol>
         </section>`;
-  }).reverse().join("\n");
+  }).join("\n");
 
   const cells = Array.from({length:goal}, (_,i) => {
     const site = sites[i];

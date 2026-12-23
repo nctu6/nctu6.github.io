@@ -161,7 +161,7 @@
   "websiteCollection": {
     "id": "indie-sites",
     "goal": 101,
-    "members": ["newyear-gifts", "pixshort", "camai", "amex-web"],
+    "members": ["amex-web", "newyear-gifts", "pixshort", "camai"],
     "kind": "web",
     "visual": "collection",
     "image": "/images/indie-sites.webp",
@@ -490,7 +490,7 @@
         {
           "date": "2026-12-20",
           "kind": "notes",
-          "title": { "zh-Hant": "成為 101 計畫的第一個作品", "en": "First site in the 101 Indie Websites project" },
+          "title": { "zh-Hant": "跨時區開封的開發筆記", "en": "Build notes on opening a card across time zones" },
           "detail": {
             "zh-Hant": "首篇開發筆記用台北和東京的除夕夜示範跨時區開封，附上倒數與開封畫面，並記錄開封前一秒的測試結果。",
             "en": "The first build note shows how one card opens at the same moment in Taipei and Tokyo, with screenshots and a test of what the recipient could read one second before opening."

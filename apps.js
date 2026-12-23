@@ -180,15 +180,15 @@
     const listed = data.apps.filter(a => a.listed);
     const group = data.websiteCollection;
     if (!group) return listed;
-    // Match the newest-first cards on /sites/ without renumbering the launch board.
-    const sites = group.members.map(id => listed.find(a => a.id === id)).filter(Boolean).reverse();
+    // Use the same site numbers as the cards and progress board on /sites/.
+    const sites = group.members.map(id => listed.find(a => a.id === id)).filter(Boolean);
     if (!sites.length) return listed;
     const first = listed.find(a => sites.includes(a));
     const progress = sites.length + " / " + group.goal;
-    const recent = sites.slice(0, 3);
+    const preview = sites.slice(0, 3);
     const description = {
-      "zh-Hant": progress + " 已上線 · " + recent.map(site => site.name["zh-Hant"]).join("、"),
-      en: progress + " live · " + recent.map(site => site.name.en).join(", ")
+      "zh-Hant": progress + " 已上線 · " + preview.map(site => site.name["zh-Hant"]).join("、"),
+      en: progress + " live · " + preview.map(site => site.name.en).join(", ")
     };
     return listed.filter(a => a === first || !sites.includes(a)).map(a =>
       a === first ? { ...group, sites, description } : a);
