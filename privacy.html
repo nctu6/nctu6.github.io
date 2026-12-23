@@ -175,15 +175,15 @@
           </article>
           <article class="app-entry" id="ma" aria-labelledby="ma-title">
             <h3 id="ma-title" data-i18n="maTitle">MA K 線工作台</h3>
-            <p data-i18n-html="maIntro">在 <a href="https://ma.0x6.ai/" target="_blank" rel="noopener">ma.0x6.ai</a> 看圖、自動畫線和逐根重播都免登入。顯示設定、未登入時的手繪框線與本機書籤保存在瀏覽器。共用同一瀏覽器的人可能看到這些資料，清除網站資料即可移除。登入不會自動上傳原有的本機書籤或框線。</p>
+            <p data-i18n-html="maIntro">在 <a href="https://taiex.dog/" target="_blank" rel="noopener">taiex.dog</a> 看圖、自動畫線和逐根重播都免登入。顯示設定、未登入時的手繪框線與本機書籤保存在瀏覽器。共用同一瀏覽器的人可能看到這些資料，清除網站資料即可移除。登入不會自動上傳原有的本機書籤或框線。</p>
             <h4 class="app-label" data-i18n="maLoginTitle">Google 登入與訊號權限</h4>
             <p data-i18n-html="maLogin">測試期間，查看重播訊號與模擬交易紀錄須透過 Google 登入。登入畫面顯示「0x6.ai services」。瀏覽器會連線到 Google 載入登入按鈕並驗證身分。MA 取得 Google 帳號識別碼與已驗證的電子郵件地址，不會取得密碼，不保存姓名或頭像，也不要求讀取 Google 雲端硬碟或 YouTube 資料。</p>
-            <p data-i18n-html="maUse">MA 在經營者管理的伺服器保存帳號識別碼、信箱、信箱是否由 Google 代管、註冊及最近登入時間。管理員可查看帳號資料、封鎖或解除封鎖。系統會記錄這些操作。這些資料只用於驗證身分及管理存取權限，不提供給券商，也不用於廣告。</p>
+            <p data-i18n-html="maUse">taiex.dog 與 ma.0x6.ai 共用會員帳號，各自登入並分開保存瀏覽器本機資料。MA 使用 Cloudflare D1 保存帳號識別碼、信箱、信箱是否由 Google 代管、註冊及最近登入時間。管理員可查看帳號資料、封鎖或解除封鎖。系統會記錄這些操作。這些資料只用於驗證身分及管理存取權限，不提供給券商，也不用於廣告。</p>
             <h4 class="app-label" data-i18n="maNotesTitle">帳號書籤與圖表標註</h4>
-            <p data-i18n-html="maBookmarks">登入後新增或選擇存至帳號的書籤，會在 MA 伺服器保存代號、週期、盤別、重播時間、畫面設定、模擬規則選項、名稱和備註，供跨裝置使用。你可在書籤清單移除，或申請刪除帳號資料。</p>
-            <p data-i18n-html="maDrawings">登入後新增或移除框線、移動或還原訊號時，MA 會將操作歷程存入伺服器的資料庫，並建立按帳號分開的私有 Markdown 檔。紀錄包含代號、週期、盤別、時間、價格座標、版本與原訊號位置，供本人複盤。管理員可檢視及匯出歷程，用於評估訊號品質。標註不公開、不會送給券商或觸發下單。移除圖形或還原位置後仍保留操作歷程，沒有自動刪除期限。可依下方方式申請刪除，包括私有檔案。</p>
+            <p data-i18n-html="maBookmarks">登入後新增或選擇存至帳號的書籤，會在 Cloudflare D1 保存代號、週期、盤別、重播時間、畫面設定、模擬規則選項、名稱和備註，供跨裝置使用。你可在書籤清單移除，或申請刪除帳號資料。</p>
+            <p data-i18n-html="maDrawings">登入後新增或移除框線、移動或還原訊號時，MA 會將操作歷程存入 Cloudflare D1，並在私有 Cloudflare R2 儲存空間按帳號保存 Markdown 匯出檔。紀錄包含代號、週期、盤別、時間、價格座標、版本與原訊號位置，供本人複盤。管理員可檢視及匯出歷程，用於評估訊號品質。標註不公開、不會送給券商或觸發下單。移除圖形或還原位置後仍保留操作歷程，沒有自動刪除期限。可依下方方式申請刪除，包括私有檔案。</p>
             <h4 class="app-label" data-i18n="maRetentionTitle">保存期間與刪除方式</h4>
-            <p data-i18n-html="maRetention">MA 使用必要的 Cookie 維持登入，最長 12 小時。伺服器保存登入憑證的雜湊值與到期時間，不保存憑證原文。登出只會結束這次登入，帳號與封鎖紀錄沒有自動刪除期限。若要查詢、更正或申請刪除 MA 資料，請從登入時使用的信箱寄信至 <a href="mailto:support@0x6.ai">support@0x6.ai</a>，在主旨註明 MA 和請求事項。</p>
+            <p data-i18n-html="maRetention">MA 使用必要的 Cookie 維持登入，最長 12 小時。Cloudflare D1 保存登入憑證的雜湊值與到期時間，不保存憑證原文。登出只會結束這次登入，帳號與封鎖紀錄沒有自動刪除期限。若要查詢、更正或申請刪除 MA 資料，請從登入時使用的信箱寄信至 <a href="mailto:support@0x6.ai">support@0x6.ai</a>，在主旨註明 MA 和請求事項。</p>
           </article>
           <article class="app-entry" id="tallybud" aria-labelledby="tallybud-title">
             <h3 id="tallybud-title" data-i18n="tallybudTitle">小帳苗（Tallybud）</h3>
