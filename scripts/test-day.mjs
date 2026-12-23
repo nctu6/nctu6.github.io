@@ -431,6 +431,79 @@ for (const lang of ["zh-Hant","en"]) {
     assert.equal(active(),"#directory");
     assert.equal(document.body.classList.contains("sky-view"),false);
   });
+  test(lang+" · constellation pan supports touch, mouse, wheel and keyboard without following a dragged link",()=>{
+    const {document,window} = parseHTML(read(prefix+"sites/index.html"));
+    window.location = {hash:""};
+    const viewport = document.querySelector(".sky-window");
+    const chart = viewport.querySelector(".sky-map");
+    const home = document.querySelector(".recenter");
+    Object.defineProperties(viewport,{clientWidth:{value:400},clientHeight:{value:500}});
+    Object.defineProperty(chart,"offsetHeight",{value:500,configurable:true});
+    runInNewContext(read("sites.js"),{window,document});
+    assert.equal(home.getAttribute("aria-label"),prefix ? "Recenter map" : "回到中心");
+    const star = chart.querySelector("a.star");
+    assert.ok(chart.contains(document.querySelector(".star-lines")));
+    assert.ok(chart.contains(document.querySelector(".moon")));
+    assert.equal(chart.contains(home),false);
+    assert.equal(chart.contains(document.querySelector(".star-search")),false);
+    const centered = chart.style.transform;
+    function send(target,type,data={}) {
+      const e = new window.Event(type,{bubbles:true,cancelable:true});
+      Object.assign(e,data);
+      target.dispatchEvent(e);
+      return e.defaultPrevented;
+    }
+    function point(type,x,y,pointerType="touch",pointerId=1) {
+      send(star,type,{pointerId,pointerType,button:0,isPrimary:true,clientX:x,clientY:y});
+    }
+    for (const kind of ["mouse","touch"]) {
+      point("pointerdown",20,120,kind);
+      point("pointermove",22,118,kind);
+      assert.equal(chart.style.transform,centered);
+      point("pointermove",100,60,kind);
+      assert.equal(chart.style.transform,"translate3d(80px,-60px,0)");
+      point("pointermove",125,145,kind,2);
+      assert.equal(chart.style.transform,"translate3d(80px,-60px,0)");
+      point("pointerup",100,60,kind);
+      assert.ok(send(star,"click",{detail:1}));
+      assert.equal(viewport.classList.contains("dragging"),false);
+      point("pointerdown",12,12,kind);
+      point("pointerup",12,12,kind);
+      assert.equal(send(star,"click",{detail:1}),false);
+      home.click();
+      assert.equal(chart.style.transform,centered);
+    }
+    point("pointerdown",100,100);
+    point("pointermove",-800,800);
+    point("pointercancel",-800,800);
+    point("pointermove",100,100);
+    assert.equal(chart.style.transform,"translate3d(-176px,220px,0)");
+    send(star,"keydown",{key:"Home"});
+    assert.equal(chart.style.transform,centered);
+    assert.equal(send(star,"wheel",{deltaX:22,deltaY:18,ctrlKey:true}),false);
+    assert.equal(chart.style.transform,centered);
+    assert.ok(send(star,"wheel",{deltaX:22,deltaY:18}));
+    assert.equal(chart.style.transform,"translate3d(-22px,-18px,0)");
+    send(star,"keydown",{key:"ArrowDown"});
+    assert.equal(chart.style.transform,"translate3d(-22px,-82px,0)");
+    Object.defineProperty(chart,"offsetHeight",{value:940});
+    send(star,"wheel",{deltaX:0,deltaY:1000});
+    assert.equal(chart.style.transform,"translate3d(-22px,-660px,0)");
+    const search = document.querySelector(".star-search input");
+    search.value="01";
+    send(search,"input");
+    assert.equal(chart.style.transform,centered);
+    assert.equal(chart.querySelector("a").href,"https://offer.cards/");
+    send(viewport,"wheel",{deltaX:20,deltaY:100});
+    window.location.hash="#directory";
+    send(window,"hashchange");
+    assert.equal(chart.style.transform,centered);
+    const banner = chart.querySelector(".hero");
+    assert.equal(send(banner,"wheel",{deltaX:0,deltaY:80}),false);
+    assert.equal(send(banner,"dragstart"),false);
+    assert.equal(send(banner,"keydown",{key:"ArrowDown"}),false);
+    assert.equal(chart.style.transform,centered);
+  });
   test(lang+" · 101 sites form 10 distinct constellations with direct search across groups",()=>{
     const {document,window} = parseHTML(read(prefix+"sites/index.html"));
     window.location = {hash:""};

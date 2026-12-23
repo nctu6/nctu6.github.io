@@ -20,6 +20,11 @@
   const views = document.querySelector(".view-switch");
   const atlas = document.querySelector(".atlas");
   const field = document.querySelector(".star-field");
+  const viewport = document.querySelector(".sky-window");
+  const chart = document.querySelector(".sky-map");
+  const home = document.querySelector(".recenter");
+  const night = document.querySelector(".night");
+  const lines = document.querySelector(".star-lines");
   const back = document.querySelector(".back-sky");
   const skySearch = document.querySelector(".star-search input");
   const skyStatus = document.querySelector(".sky-bar [role=status]");
@@ -161,6 +166,8 @@
   }
 
   function renderSky() {
+    stopDrag();
+    panTo(0, 0);
     const hits = matches(skySearch.value);
     const groups = new Map();
     for (const site of hits) {
@@ -216,6 +223,8 @@
       setOpen(false);
       resetGroup();
     } else {
+      stopDrag();
+      panTo(0, 0);
       filterSites();
       if (hash && hash !== "#directory") document.getElementById(hash.slice(1))?.scrollIntoView?.();
       updateCurrent();
@@ -223,17 +232,96 @@
     if (sky || hash === "#directory") window.scrollTo?.(0,0);
   }
 
-  const night = document.querySelector(".night");
+  // Move the links and their paths as a single layer. Never repaint the sky on pointermove.
+  let x = 0, y = 0, drag = null, blockClick = false;
+  function panTo(nextX, nextY, smooth = false) {
+    const dx = viewport.clientWidth * .44;
+    const dy = viewport.clientHeight * .44;
+    const bottom = Math.min(0, viewport.clientHeight - chart.offsetHeight);
+    x = Math.round(Math.max(-dx, Math.min(dx, nextX))) || 0;
+    y = Math.round(Math.max(bottom - dy, Math.min(dy, nextY))) || 0;
+    document.body.classList.toggle("centering", smooth);
+    atlas.classList.toggle("panned", x !== 0 || y !== 0);
+    chart.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+    night.style.transform = "translate3d(" + x * .14 + "px," + Math.max(-dy,y) * .14 + "px,0)";
+  }
+
+  function stopDrag() {
+    drag = null;
+    viewport.classList.remove("dragging");
+  }
+  viewport.addEventListener("dragstart", event => {
+    if (inSky()) event.preventDefault();
+  });
+  viewport.addEventListener("pointerdown", event => {
+    if (!inSky() || !event.isPrimary || event.button !== 0) return;
+    blockClick = false;
+    if (event.target.closest(".back-sky")) return;
+    drag = { id:event.pointerId, startX:event.clientX, startY:event.clientY, x, y };
+    // Capture on the original target so a stationary tap still activates the correct link.
+    event.target.setPointerCapture?.(event.pointerId);
+  });
+  viewport.addEventListener("pointermove", event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
+    if (!blockClick && Math.hypot(dx,dy) < 6) return;
+    blockClick = true;
+    viewport.classList.add("dragging");
+    panTo(drag.x + dx, drag.y + dy);
+  });
+  for (const type of ["pointerup","pointercancel","lostpointercapture"]) {
+    viewport.addEventListener(type, event => {
+      if (drag?.id === event.pointerId) stopDrag();
+    });
+  }
+  viewport.addEventListener("click", event => {
+    if (inSky() && blockClick && event.detail) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    blockClick = false;
+  }, true);
+  viewport.addEventListener("wheel", event => {
+    if (!inSky() || event.ctrlKey || event.metaKey || !event.cancelable) return;
+    const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1;
+    event.preventDefault();
+    panTo(x - event.deltaX * scale, y - event.deltaY * scale);
+  }, { passive:false });
+  function recenter() {
+    stopDrag();
+    panTo(0,0,true);
+  }
+  home.addEventListener("click", recenter);
+  viewport.addEventListener("keydown", event => {
+    if (!inSky() || event.altKey || event.metaKey || event.ctrlKey) return;
+    const step = {ArrowLeft:[64,0],ArrowRight:[-64,0],ArrowUp:[0,64],ArrowDown:[0,-64]}[event.key];
+    if (event.key === "Home") recenter();
+    else if (step) panTo(x + step[0], y + step[1]);
+    else return;
+    event.preventDefault();
+  });
+  field.addEventListener("focusin", event => {
+    if (drag || !event.target.matches(":focus-visible")) return;
+    const rect = event.target.getBoundingClientRect(), box = viewport.getBoundingClientRect();
+    const adjust = (start,end) => Math.max(0,start) - Math.max(0,end);
+    panTo(x + adjust(box.left+6-rect.left,rect.right-box.right+6),
+          y + adjust(box.top+6-rect.top,rect.bottom-box.bottom+6));
+  });
+
+  function canvasPen(canvas) {
+    const scale = Math.min(2,window.devicePixelRatio || 1);
+    canvas.width = Math.round(canvas.clientWidth * scale);
+    canvas.height = Math.round(canvas.clientHeight * scale);
+    const pen = canvas.getContext("2d");
+    pen?.scale(scale, scale);
+    return pen;
+  }
   function paintSky() {
     if (!inSky() || !night.clientWidth) return;
-    const w = night.clientWidth, h = night.clientHeight;
-    const scale = Math.min(2,window.devicePixelRatio || 1);
-    night.width = Math.round(w * scale);
-    night.height = Math.round(h * scale);
-    const pen = night.getContext("2d");
+    panTo(x,y);
+    let w = night.clientWidth, h = night.clientHeight;
+    let pen = canvasPen(night);
     if (!pen) return;
-    pen.scale(scale, scale);
-    const frame = night.getBoundingClientRect();
     let seed = 124;
     const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     function dot(x,y,r,color) {
@@ -278,6 +366,11 @@
       }
       connect(points,"#99baff35",.8);
     }
+    pen = canvasPen(lines);
+    if (!pen) return;
+    const frame = lines.getBoundingClientRect();
+    w = lines.clientWidth;
+    h = lines.clientHeight;
     const center = el => {
       const rect = el.getBoundingClientRect();
       return [rect.left + rect.width/2 - frame.left, rect.top + rect.height/2 - frame.top];
@@ -323,6 +416,7 @@
     const observer = new window.ResizeObserver(paintSky);
     observer.observe(atlas);
     observer.observe(field);
+    observer.observe(viewport);
   }
   views.hidden = false;
   window.addEventListener("hashchange", switchView);
