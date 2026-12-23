@@ -315,6 +315,74 @@ for (const lang of ["zh-Hant","en"]) {
     document.querySelector("h1").click();
     assert.equal(toggle.getAttribute("aria-expanded"),"false");
   });
+  test(lang+" · site directory searches 101 sites by exact number, localized name or domain",()=>{
+    const {document,window} = parseHTML(read(prefix+"sites/index.html"));
+    const directory = document.querySelector(".directory");
+    const toggle = directory.querySelector("button");
+    const input = directory.querySelector('input[type="search"]');
+    const results = document.getElementById(input.getAttribute("aria-controls"));
+    const status = directory.querySelector('[role="status"]');
+    const sheet = document.querySelector(".sheet");
+    assert.ok(input.parentElement.hidden);
+    assert.ok(input.getAttribute("aria-label"));
+    for (let i=sheet.querySelectorAll(".release").length+1; i<=101; i++) {
+      const link = document.createElement("a");
+      link.href = "#test-"+i;
+      link.dataset.domain = "site"+i+".example";
+      link.dataset.names = "Example "+i;
+      link.innerHTML = "<span>"+i+"</span> Example "+i;
+      results.prepend(link);
+      const section = document.createElement("article");
+      section.id = "test-"+i;
+      section.className = "release";
+      sheet.prepend(section);
+    }
+    directory.querySelector("#site-links").scrollIntoView = ()=>{};
+    runInNewContext(read("sites.js"),{window,document});
+    const visible = ()=>[...results.querySelectorAll("a:not([hidden])")].map(a=>a.href);
+    function find(value) {
+      input.value=value;
+      input.dispatchEvent(new window.Event("input",{bubbles:true}));
+      return visible();
+    }
+    function key(key,isComposing=false) {
+      const event = new window.Event("keydown",{bubbles:true,cancelable:true});
+      Object.assign(event,{key,isComposing});
+      input.dispatchEvent(event);
+    }
+    assert.equal(input.parentElement.hidden,false);
+    const all = visible();
+    assert.equal(results.querySelectorAll("[data-domain]").length,101);
+    for (const q of ["1","01","#01","美運"," MeIYun ","OFFER.CARDS","https://offer.cards","https://www.offer.cards/en/"]) {
+      assert.deepEqual(find(q),["#amex-web"],q);
+    }
+    for (const q of ["０２","新年祝福","New Year","メッセージ","year.gifts"]) {
+      assert.deepEqual(find(q),["#newyear-gifts"],q);
+    }
+    for (const i of [10,100,101]) assert.deepEqual(find(String(i)),["#test-"+i]);
+    assert.deepEqual(find("site10"),["#test-101","#test-100","#test-10"]);
+    assert.match(status.textContent,/3/);
+    assert.equal(sheet.querySelectorAll(".release:not([hidden])").length,101);
+    assert.deepEqual(find(""),all);
+    toggle.click();
+    assert.deepEqual(find("102"),[]);
+    assert.match(status.textContent,prefix ? /No sites/ : /找不到/);
+    key("Enter");
+    assert.equal(toggle.getAttribute("aria-expanded"),"true");
+    key("Escape");
+    assert.deepEqual(visible(),all);
+    assert.equal(toggle.getAttribute("aria-expanded"),"true");
+    let clicked;
+    results.addEventListener("click",event=>{clicked=event.target.href;});
+    find("short.mov");
+    key("Enter",true);
+    assert.equal(clicked,undefined);
+    key("Enter");
+    assert.equal(clicked,"#pixshort");
+    assert.equal(toggle.getAttribute("aria-expanded"),"false");
+    assert.equal(input.value,"");
+    assert.deepEqual(visible(),all);
+  });
   test(lang+" · the portfolio includes the project and a localized, illustrated build note before JavaScript",()=>{
     const site = parseHTML(read(prefix+"sites/index.html")).document;
     const aboutPath = prefix ? "/en/about/" : "/about.html";

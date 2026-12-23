@@ -15,8 +15,8 @@
   <meta property="og:description" content="Follow the 0x6.ai project to build 101 indie websites. 4 are live so far. Explore 美運優惠 MeiYun: Card Offers Map, New Year Wishes, and PixShort, with launch dates, updates and build notes.">
   <meta property="og:image" content="https://0x6.ai/images/indie-sites.webp">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sites.css?v=5">
-  <script defer src="/sites.js?v=1"></script>
+  <link rel="stylesheet" href="/sites.css?v=6">
+  <script defer src="/sites.js?v=2"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"101 Indie Websites – An Indie Developer’s Portfolio | 0x6.ai","url":"https://0x6.ai/en/sites/","inLanguage":"en","isPartOf":{"@id":"https://0x6.ai/#website"},"mainEntity":{"@type":"ItemList","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"name":"美運優惠 MeiYun: Card Offers Map","url":"https://offer.cards/"},{"@type":"ListItem","position":2,"name":"New Year Wishes","url":"https://newyear.gifts/?lang=en"},{"@type":"ListItem","position":3,"name":"PixShort","url":"https://pixshort.mov/?lang=en"},{"@type":"ListItem","position":4,"name":"CAMai","url":"https://camai.cc/en/"}]}}</script>
 </head>
 <body>
@@ -43,13 +43,20 @@
         </button>
         <h2><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h.5M3 10h.5M3 15h.5M8 5h9M8 10h9M8 15h9"/></svg> On this page</h2>
         <div id="site-links">
-          <a href="#camai"><span>04</span> CAMai</a>
-          <a href="#pixshort"><span>03</span> PixShort</a>
-          <a href="#newyear-gifts"><span>02</span> New Year Wishes</a>
-          <a href="#amex-web"><span>01</span> 美運優惠 MeiYun: Card Offers Map</a>
-          <a class="board-link" href="#progress">Website collection</a>
-          <a href="#notes-newyear-gifts">Build notes · New Year Wishes</a>
-          <a href="#updates">Site updates</a>
+          <label class="site-search" hidden>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4.5 4.5"/></svg>
+            <input type="search" aria-label="Search by site number, name or domain" placeholder="No., name, domain" aria-controls="site-results" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+          </label>
+          <p role="status"></p>
+          <div id="site-results">
+            <a href="#camai" data-domain="camai.cc" data-names="CAMai"><span>04</span> CAMai</a>
+            <a href="#pixshort" data-domain="pixshort.mov" data-names="PixShort"><span>03</span> PixShort</a>
+            <a href="#newyear-gifts" data-domain="newyear.gifts" data-names="新年祝福袋 New Year Wishes 新年メッセージ袋"><span>02</span> New Year Wishes</a>
+            <a href="#amex-web" data-domain="offer.cards" data-names="美運優惠：附近刷卡優惠地圖 美運優惠 MeiYun: Card Offers Map"><span>01</span> 美運優惠 MeiYun: Card Offers Map</a>
+            <a class="board-link" href="#progress">Website collection</a>
+            <a href="#notes-newyear-gifts">Build notes · New Year Wishes</a>
+            <a href="#updates">Site updates</a>
+          </div>
         </div>
       </nav>
       <div class="sheet">

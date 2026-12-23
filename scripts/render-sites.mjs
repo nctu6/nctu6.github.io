@@ -58,13 +58,14 @@ export function renderSites(en) {
     : `我是 <a href="/about.html">0x6.ai 的獨立開發者</a>。我想做 ${goal} 個解決日常問題的小網站，從節慶互動賀卡到生活工具，打開瀏覽器就能用。每個已上線的網站有一個編號，所有語言版本共用一格。`;
 
   const contents = en ? "On this page" : "作品目錄";
+  const searchHint = en ? "No., name, domain" : "編號、站名或網域";
   const boardLabel = en ? "Website collection" : "作品進度";
   const updatesLabel = en ? "Site updates" : "作品更新紀錄";
   const shortcuts = sites.map((site, i) =>
-    `          <a href="#${escape(site.id)}"><span>${number(i)}</span> ${local(site.name)}</a>`
+    `            <a href="#${escape(site.id)}" data-domain="${escape(site.domain)}" data-names="${escape([...new Set(Object.values(site.name))].join(" "))}"><span>${number(i)}</span> ${local(site.name)}</a>`
   ).reverse().join("\n");
   const noteLinks = sites.filter(site => site.caseStudy).map(site =>
-    `          <a href="#notes-${escape(site.id)}">${en ? "Build notes" : "開發筆記"} · ${local(site.name)}</a>`
+    `            <a href="#notes-${escape(site.id)}">${en ? "Build notes" : "開發筆記"} · ${local(site.name)}</a>`
   );
   const listIcon = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h.5M3 10h.5M3 15h.5M8 5h9M8 10h9M8 15h9"/></svg>';
 
@@ -166,8 +167,8 @@ ${entries}
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="https://0x6.ai${group.image}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sites.css?v=5">
-  <script defer src="/sites.js?v=1"></script>
+  <link rel="stylesheet" href="/sites.css?v=6">
+  <script defer src="/sites.js?v=2"></script>
   <script type="application/ld+json">${JSON.stringify(ld).replaceAll("<","\\u003c")}</script>
 </head>
 <body>
@@ -194,10 +195,17 @@ ${entries}
         </button>
         <h2>${listIcon} ${contents}</h2>
         <div id="site-links">
+          <label class="site-search" hidden>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4.5 4.5"/></svg>
+            <input type="search" aria-label="${en ? "Search by site number, name or domain" : "用編號、站名或網域搜尋作品"}" placeholder="${searchHint}" aria-controls="site-results" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+          </label>
+          <p role="status"></p>
+          <div id="site-results">
 ${shortcuts}
-          <a class="board-link" href="#progress">${boardLabel}</a>
+            <a class="board-link" href="#progress">${boardLabel}</a>
 ${noteLinks.join("\n")}
-          <a href="#updates">${updatesLabel}</a>
+            <a href="#updates">${updatesLabel}</a>
+          </div>
         </div>
       </nav>
       <div class="sheet">
