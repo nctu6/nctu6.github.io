@@ -295,15 +295,28 @@
         for (const point of points) connect([point,moon],"#a2c9ff67",1);
         pen.setLineDash([]);
         // Bend the main path around the title and leave room for site labels.
+        const titleBottom = atlas.querySelector(".headline").getBoundingClientRect().bottom - frame.top;
         for (let i=1;i<points.length;i++) {
           const [x,y] = points[i-1], [u,v] = points[i];
-          const join = i===2 ? [Math.min(w-12, Math.max(x,u)+w*.085), (v+y)/2] :
-            [(x+u)/2, Math.min(y,v)-Math.min(44,h*.05)];
-          connect([[x,y],join,[u,v]],"#c7deff8c",1.25);
+          let join = [(x+u)/2, Math.min(y,v)-Math.min(44,h*.05)];
+          const path = [[x,y]];
+          if (i===2) {
+            const outer = Math.min(w-14, Math.max(x,u)+Math.max(90,w*.085));
+            join = [outer,(v+y)/2];
+            if (w<820) path.push([outer-6,y+12]);
+          } else if (i===3) {
+            join[1] = Math.max(titleBottom+20,(y+v)/2+14);
+          }
+          connect([...path,join,[u,v]],"#c7deff8c",1.25);
           glow(...join,10,"#98bfff85");
           dot(...join,1.8,"#fff1ce");
         }
       }
+    }
+    // Leave the glyphs clear even when a translated title wraps onto more lines.
+    for (const text of atlas.querySelectorAll(".star-name, .star-domain, .headline h1, .headline p")) {
+      const rect = text.getBoundingClientRect();
+      pen.clearRect(rect.left-frame.left-3,rect.top-frame.top-1,rect.width+6,rect.height+2);
     }
   }
   if (window.ResizeObserver) {
