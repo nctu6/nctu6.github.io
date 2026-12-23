@@ -57,10 +57,21 @@ export function renderSites(en) {
     ? `I’m the <a href="/en/about/">indie developer behind 0x6.ai</a>. My goal is to build ${goal} websites, from interactive holiday cards to tools for everyday tasks. Each published site has one number. All its language versions share one spot.`
     : `我是 <a href="/about.html">0x6.ai 的獨立開發者</a>。我想做 ${goal} 個解決日常問題的小網站，從節慶互動賀卡到生活工具，打開瀏覽器就能用。每個已上線的網站有一個編號，所有語言版本共用一格。`;
 
+  const contents = en ? "On this page" : "作品目錄";
+  const boardLabel = en ? "Website collection" : "作品進度";
+  const updatesLabel = en ? "Site updates" : "作品更新紀錄";
+  const shortcuts = sites.map((site, i) =>
+    `          <a href="#${escape(site.id)}"><span>${number(i)}</span> ${local(site.name)}</a>`
+  ).reverse().join("\n");
+  const noteLinks = sites.filter(site => site.caseStudy).map(site =>
+    `          <a href="#notes-${escape(site.id)}">${en ? "Build notes" : "開發筆記"} · ${local(site.name)}</a>`
+  );
+  const listIcon = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h.5M3 10h.5M3 15h.5M8 5h9M8 10h9M8 15h9"/></svg>';
+
   const cards = sites.map((site, i) => {
     const extras = (site.extra || []).map(item =>
       `<a class="guide" href="${link(item)}" ${external}>${local(item.label)} <span aria-hidden="true">↗</span></a>`).join("\n");
-    return `    <article class="release" id="${escape(site.id)}">
+    return `    <article class="release" id="${escape(site.id)}" tabindex="-1">
       <a class="cover" href="${link(site)}" ${external} aria-label="${local(site.name)}">
         <img width="760" height="635" src="${escape(site.image)}" alt="${local(site.imageAlt || site.name)}">
         <span>${number(i)}</span>
@@ -155,7 +166,8 @@ ${entries}
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="https://0x6.ai${group.image}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sites.css?v=4">
+  <link rel="stylesheet" href="/sites.css?v=5">
+  <script defer src="/sites.js?v=1"></script>
   <script type="application/ld+json">${JSON.stringify(ld).replaceAll("<","\\u003c")}</script>
 </head>
 <body>
@@ -175,23 +187,37 @@ ${entries}
         <progress value="${count}" max="${goal}" aria-label="${en ? "Launch progress" : "上線進度"}">${count} / ${goal}</progress>
       </div>
     </div>
-    <div class="sheet">
+    <div class="portfolio">
+      <nav class="directory" aria-label="${contents}">
+        <button type="button" hidden aria-expanded="false" aria-controls="site-links">
+          ${listIcon} ${en ? "Jump to a site" : "跳到作品"}<small aria-hidden="true"></small>
+        </button>
+        <h2>${listIcon} ${contents}</h2>
+        <div id="site-links">
+${shortcuts}
+          <a class="board-link" href="#progress">${boardLabel}</a>
+${noteLinks.join("\n")}
+          <a href="#updates">${updatesLabel}</a>
+        </div>
+      </nav>
+      <div class="sheet">
 ${cards}
-      <section aria-labelledby="board-title">
+      <section id="progress" tabindex="-1" aria-labelledby="board-title">
         <div class="board-heading">
-          <h2 id="board-title">${en ? "Website collection" : "作品進度"}</h2>
+          <h2 id="board-title">${boardLabel}</h2>
           <span>${count} / ${goal}</span>
         </div>
-        <p class="plan">${intro} <a class="updates-link" href="#updates">${en ? "Site updates" : "作品更新紀錄"} <span aria-hidden="true">↓</span></a></p>
+        <p class="plan">${intro} <a class="updates-link" href="#updates">${updatesLabel} <span aria-hidden="true">↓</span></a></p>
         <ol class="board">
 ${cells}
         </ol>
       </section>
 ${notes}
       <section class="updates" id="updates" aria-labelledby="updates-title" tabindex="-1">
-        <h2 id="updates-title">${en ? "Site updates" : "作品更新紀錄"}</h2>
+        <h2 id="updates-title">${updatesLabel}</h2>
 ${history}
       </section>
+      </div>
     </div>
   </main>
   <footer>

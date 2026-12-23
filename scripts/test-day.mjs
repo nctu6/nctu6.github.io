@@ -268,6 +268,53 @@ for (const lang of ["zh-Hant","en"]) {
       assert.deepEqual(ids(filter(q)),[group.id]);
     }
   });
+  test(lang+" · site directory targets the displayed cards, progress, notes and updates in order",()=>{
+    const {document,window} = parseHTML(read(prefix+"sites/index.html"));
+    const directory = document.querySelector("nav.directory");
+    const toggle = directory.querySelector("button");
+    const links = [...directory.querySelectorAll("#site-links a")];
+    const sections = [...document.querySelectorAll(".sheet > [id]")];
+    assert.deepEqual(links.map(a=>a.href),sections.map(s=>"#"+s.id));
+    assert.equal(toggle.getAttribute("aria-controls"),"site-links");
+    assert.equal(toggle.textContent.trim(),prefix ? "Jump to a site" : "跳到作品");
+    assert.ok(toggle.hidden);
+    assert.ok(document.querySelector('script[defer][src^="/sites.js"]'));
+    for (const [i,section] of sections.entries()) {
+      assert.equal(section.getAttribute("tabindex"),"-1");
+      assert.equal(links[i].target,"");
+      if (section.matches(".release")) {
+        const number = section.querySelector(".cover span").textContent;
+        assert.equal(links[i].textContent,number+" "+section.querySelector("h2").textContent);
+      }
+    }
+    let offset = 0;
+    sections.forEach((section,i)=>{section.getBoundingClientRect=()=>({top:80+i*300-offset});});
+    directory.getBoundingClientRect=()=>({bottom:60});
+    let menuShown = false;
+    directory.querySelector("#site-links").scrollIntoView = options=>{menuShown=options.block==="nearest";};
+    Object.defineProperty(toggle,"offsetHeight",{value:52});
+    runInNewContext(read("sites.js"),{window,document});
+    assert.equal(toggle.hidden,false);
+    assert.equal(links[0].getAttribute("aria-current"),"location");
+    toggle.click();
+    assert.equal(toggle.getAttribute("aria-expanded"),"true");
+    assert.ok(menuShown);
+    links[2].click();
+    assert.equal(toggle.getAttribute("aria-expanded"),"false");
+    offset=600;
+    window.dispatchEvent(new window.Event("scroll"));
+    assert.equal(directory.querySelectorAll("[aria-current]").length,1);
+    assert.equal(links[2].getAttribute("aria-current"),"location");
+    assert.equal(toggle.querySelector("small").textContent,links[2].textContent);
+    toggle.click();
+    const escape = new window.Event("keydown",{bubbles:true});
+    escape.key="Escape";
+    toggle.dispatchEvent(escape);
+    assert.equal(toggle.getAttribute("aria-expanded"),"false");
+    toggle.click();
+    document.querySelector("h1").click();
+    assert.equal(toggle.getAttribute("aria-expanded"),"false");
+  });
   test(lang+" · the portfolio includes the project and a localized, illustrated build note before JavaScript",()=>{
     const site = parseHTML(read(prefix+"sites/index.html")).document;
     const aboutPath = prefix ? "/en/about/" : "/about.html";
