@@ -49,7 +49,7 @@
   </script>
   <link rel="stylesheet" href="/site.css">
 </head>
-<body data-page="external" data-langs="ja zh-Hant en" data-i18n-src="/language.json?v=meiyun-name">
+<body data-page="external" data-langs="ja zh-Hant en" data-i18n-src="/language.json?v=ask-20261223">
   <a class="skip-link" href="#main" data-i18n="skipContent">跳至主要內容</a>
   <header class="site-header">
     <div class="header-inner shell">
@@ -76,15 +76,17 @@
   <main id="main" class="document-page shell">
     <div class="document-title">
       <h1 class="page-title" data-i18n="title">外部送信に関する公表事項</h1>
-      <p class="lead" data-i18n="lead">「美運優惠：附近刷卡優惠地圖」の iPhone アプリとウェブ版 amex.0x6.ai は、ご利用中に、あなたの端末から次の送信先へ情報を送ります。電気通信事業法第27条の12にもとづき、送信される情報の内容、送信先、利用目的をお知らせします。</p>
-      <p class="updated" data-i18n="updated">最終更新：2026年11月28日</p>
+      <p class="lead" data-i18n="lead">電気通信事業法第27条の12に基づき、美運優惠の iPhone 版、Apple Watch 版、ウェブ版の送信先、送信される情報、利用目的をお知らせします。アプリ1.5以降の Ask については、当方のサーバーからの送信も記載します。</p>
+      <p class="updated" data-i18n="updated">最終更新　2026年12月23日</p>
     </div>
 
     <p data-i18n-html="tallybudJump">タリーバッドのリワード広告については <a href="#tallybud">タリーバッドの外部送信に関する公表事項</a> をご覧ください。</p>
 
+    <p data-i18n-html="askJump"><a href="#amex-ask">美運優惠 1.5 の Ask・OpenAI・購読について</a></p>
+
     <div class="summary">
-      <div><strong data-i18n="s1t">送信先は3つ</strong><span data-i18n="s1d">Google LLC、Cloudflare, Inc.、運営者のサーバー（amex.0x6.ai）です。</span></div>
-      <div><strong data-i18n="s2t">アプリは現在地を送りません</strong><span data-i18n="s2d">iPhone アプリでは、位置情報を端末の中だけで使います。</span></div>
+      <div><strong data-i18n="s1t">機能ごとの送信先</strong><span data-i18n="s1d">0x6.ai、Cloudflare、Google、Apple。Ask は同意がある場合に質問を OpenAI に送ります。</span></div>
+      <div><strong data-i18n="s2t">Ask に GPS 座標は付加しません</strong><span data-i18n="s2d">入力した地名は質問とともに送信されます。自宅の住所は入力しないでください。</span></div>
       <div><strong data-i18n="s3t">iPhone の広告は許可制</strong><span data-i18n="s3d">ウェブ版に広告はありません。iPhone 版は、トラッキングを許可した場合にのみ非パーソナライズ広告を読み込みます。</span></div>
     </div>
 
@@ -95,7 +97,7 @@
         <section class="card" id="scope">
           <div class="num">01</div>
           <h2 data-i18n="hScope">対象のサービス</h2>
-          <div class="rich" data-i18n-html="pScope_0"><ul><li>iPhone アプリ「美運優惠：附近刷卡優惠地圖」（App Store で配信）</li><li>ウェブ版 <a href="https://amex.0x6.ai/" target="_blank" rel="noopener">amex.0x6.ai</a></li></ul></div>
+          <div class="rich" data-i18n-html="pScope_0"><ul><li>iPhone アプリ「美運優惠：附近刷卡優惠地圖」（App Store で配信）</li><li>ウェブ版 <a href="https://amex.0x6.ai/" target="_blank" rel="noopener">amex.0x6.ai</a></li><li>ペアリングした Apple Watch と両端末の Ask ウィジェット</li></ul></li><li>ウェブ版 <a href="https://amex.0x6.ai/" target="_blank" rel="noopener">amex.0x6.ai</a></li></ul></div>
           <p data-i18n-html="pScope_1">運営者：0x6.ai（お問い合わせ：<a href="mailto:support@0x6.ai">support@0x6.ai</a>）</p>
         </section>
 
@@ -149,22 +151,58 @@
             <dt data-i18n="labelPurpose">利用目的</dt>
             <dd data-i18n-html="svPurpose"><ul><li>優待とラウンジのデータを届けるため</li><li>近くの優待を検索して表示するため</li><li>ボットによる大量アクセスや不正な利用を防ぐため</li></ul></dd>
           </dl>
-          <p data-i18n-html="svNote">サーバーは、座標をデータベースにもログにも保存しません。アプリのデータ更新の確認では、送信元を記録しません。ウェブ版のページ閲覧は、1日ごとの合計数だけを集計しています。</p>
+          <p data-i18n-html="svNote">通常の地図検索では検索中心の座標をデータベースにもログにも保存しません。アプリのデータ更新の確認では、送信元を記録しません。ウェブ版のページ閲覧は、1日ごとの合計数だけを集計しています。</p>
+        </section>
+
+        <section class="card" id="amex-ask">
+          <div class="num">05</div>
+          <h2 data-i18n="hAsk">Ask の情報送信（アプリ1.5以降）</h2>
+          <p data-i18n-html="askIntro">Ask は iPhone と Apple Watch の任意機能です。Apple Watch はペアリングした iPhone 経由で質問を送信します。システムの音声入力から Ask が受け取るのは文字のみです。ウェブ版や通常の優待検索では Ask は使われません。</p>
+          <h3 data-i18n="askAuth">Apple Inc. または Google LLC（認証）</h3>
+          <dl class="facts">
+            <dt data-i18n="labelData">送信される情報</dt>
+            <dd data-i18n-html="askAuthData">iPhone は選択した認証先にアプリ識別子、認証リクエスト、通信情報を送ります。当方のサーバーはその認証先と一度限りの認証コードや検証情報をやり取りし、利用者識別子を取得します。</dd>
+            <dt data-i18n="labelPurpose">利用目的</dt>
+            <dd data-i18n-html="askAuthUse">認証先は本人確認と連携解除を行います。当方は鍵付きハッシュに変換した識別子を使い、ログイン時と削除時に Ask アカウントを特定します。</dd>
+          </dl>
+          <h3 data-i18n="askServer">0x6.ai と Cloudflare, Inc.（リクエストと利用回数）</h3>
+          <dl class="facts">
+            <dt data-i18n="labelData">送信される情報</dt>
+            <dd data-i18n-html="askServerData">iPhone は Cloudflare 経由で amex.0x6.ai に接続します。操作に応じて認証コード、セッション情報、リクエスト ID、時刻、質問全文、表示言語、選択したカード種別、同意の有無、初回取引 ID が送られます。Cloudflare は IP アドレスや通信情報も処理します。</dd>
+            <dt data-i18n="labelPurpose">利用目的</dt>
+            <dd data-i18n-html="askServerUse">Cloudflare は通信を中継・保護します。当方は認証、優待検索、利用回数の同期、二重計上の防止に使います。当方のデータベースにはアカウント、利用回数、リクエスト記録を保存し、質問と回答は保存しません。</dd>
+          </dl>
+          <h3 data-i18n="askAI">OpenAI OpCo, LLC（当方サーバー経由）</h3>
+          <dl class="facts">
+            <dt data-i18n="labelData">送信される情報</dt>
+            <dd data-i18n-html="askAIData">同意して質問を送信すると、当方のサーバーが OpenAI Responses API に質問全文と言語を送ります。候補があれば質問に加え、候補の施設名、公開住所、条件の概要、有効期限、対象カード種別、入室区分を送ります。アカウント・取引・端末の識別子、支払情報、GPS 座標は付加しません。</dd>
+            <dt data-i18n="labelPurpose">利用目的</dt>
+            <dd data-i18n-html="askAIUse">OpenAI は条件を読み取り、候補から最大3件を選びます。<code>store: false</code> を指定しています。既定では API データはモデルの学習に使われません。不正利用監視用ログの保存期間は通常最長30日で、法令や安全上の理由で延長される場合があります。</dd>
+          </dl>
+          <h3 data-i18n="askStore">Apple（App Store の購読）</h3>
+          <dl class="facts">
+            <dt data-i18n="labelData">送信される情報</dt>
+            <dd data-i18n-html="askStoreData">購入時に iPhone は StoreKit で商品 ID と Ask アカウントを表すランダムなトークンを送ります。サーバーは初回取引 ID を使って Apple に購読状況を照会します。</dd>
+            <dt data-i18n="labelPurpose">利用目的</dt>
+            <dd data-i18n-html="askStoreUse">Apple は決済と更新を処理します。当方は購読資格の確認、購入の復元、利用枠の設定を行います。支払い用のカード番号は当方に届きません。</dd>
+          </dl>
+          <p data-i18n-html="askChoice">同意しない場合や質問を送信しない場合、OpenAI への照会は行われません。カード番号や個人情報は入力しないでください。iPhone の Ask でサインアウトやアカウント削除ができます。購読は App Store で別途解約してください。</p>
+          <p data-i18n-html="askLinks"><a href="/privacy.html?lang=ja#amex-ask">Ask のプライバシーと保存期間</a> · <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API のデータ管理</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a> · <a href="https://policies.google.com/privacy">Google</a></p>
         </section>
 
         <section class="card" id="choices">
-          <div class="num">05</div>
+          <div class="num">06</div>
           <h2 data-i18n="hChoices">送信を止めたいとき</h2>
-          <p data-i18n-html="pChoices_0">Google と Cloudflare への送信は、地図の表示と通信の保護に欠かせないため、アプリやウェブ版の中で個別に止める設定はありません。送信を望まない場合は、アプリやウェブ版のご利用をお控えください。位置情報の許可は、端末やブラウザの設定からいつでも取り消せます。</p>
+          <p data-i18n-html="pChoices_0">地図には Google Maps を使用し、amex.0x6.ai への通信は Cloudflare を経由します。これらの機能で送信だけを停止する設定はありません。位置情報やトラッキングの許可は端末の設定で変更できます。Ask の同意やログインは広告の許可とは別です。</p>
         </section>
 
         <section class="card" id="contact">
-          <div class="num">06</div>
+          <div class="num">07</div>
           <h2 data-i18n="hContact">お問い合わせ</h2>
           <p data-i18n-html="pContact_0">この公表事項についてのご質問は、<a href="mailto:support@0x6.ai">support@0x6.ai</a> へお送りください。個人情報の取り扱い全般については、<a href="/privacy.html?lang=ja">プライバシーポリシー</a>をご覧ください。</p>
         </section>
         <section class="card" id="tallybud">
-          <div class="num">07</div>
+          <div class="num">08</div>
           <h2 data-i18n="tallybudExternalTitle">タリーバッド · 任意のリワード広告</h2>
           <p data-i18n="tallybudExternalDate">最終更新 2026年11月28日</p>
           <dl class="facts">
