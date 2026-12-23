@@ -104,6 +104,10 @@
     {
       "pattern": "https://newyear.gifts/indexnow.txt",
       "zone_name": "newyear.gifts"
+    },
+    {
+      "pattern": "https://offer.cards/indexnow.txt",
+      "zone_name": "offer.cards"
     }
   ],
   "observability": {

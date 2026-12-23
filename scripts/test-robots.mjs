@@ -9,7 +9,9 @@ const hosts = new Set(routes.map(r=>r.pattern));
 const get = (url, method="GET")=>worker.fetch(new Request(url, {method}));
 test("public keys are unique per host and served only by exact routes",async()=>{
   assert.equal(hosts.size, routes.length);
-  assert.equal(new Set(Object.values(keys)).size,16);
+  assert.equal(new Set(Object.values(keys)).size,Object.keys(keys).length);
+  assert.ok(keys["offer.cards"]);
+  assert.deepEqual(routes.filter(r=>r.zone_name==="offer.cards").map(r=>r.pattern),["https://offer.cards/indexnow.txt"]);
   for(const [host,key] of Object.entries(keys)){
     assert.match(key,/^[a-f0-9]{32}$/);
     if(host==="0x6.ai"){
@@ -57,7 +59,7 @@ test("only substantial public profiles are included across catalog pages", async
 test("Microsoft training is disallowed separately from Bing search on each managed site", async()=>{
   const pref = "User-agent: __usage_ai-training\nDisallow: /\n\n";
   for(const host of Object.keys(keys)){
-    if(host==="newyear.gifts" || host==="keep.0x6.ai") continue;
+    if(host==="offer.cards" || host==="newyear.gifts" || host==="keep.0x6.ai") continue;
     const body=host==="0x6.ai"?readFileSync(new URL("../robots.txt",import.meta.url),"utf8"):
       await (await get("https://"+host+"/robots.txt")).text();
     assert.equal(body.split(pref).length,2,host);

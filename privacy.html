@@ -49,7 +49,7 @@
   </script>
   <link rel="stylesheet" href="/site.css?v=amex-privacy">
 </head>
-<body data-page="privacy" data-langs="zh-Hant en ja" data-i18n-src="/language.json?v=ask-20261223" data-apps-src="/apps.json?v=ask-20261223">
+<body data-page="privacy" data-langs="zh-Hant en ja" data-i18n-src="/language.json?v=offer-20261223" data-apps-src="/apps.json?v=offer-20261223">
   <a class="skip-link" href="#main" data-i18n="skipContent">跳至主要內容</a>
   <header class="site-header">
     <div class="header-inner shell">
@@ -151,7 +151,7 @@
         <section class="card" id="external">
           <div class="num">08</div>
           <h2 data-i18n="hExternal">外部傳送資訊（給日本的使用者）</h2>
-          <p data-i18n-html="pExternal_0">依日本《電氣通信事業法》的外部傳送規定，「美運優惠：附近刷卡優惠地圖」iPhone App、Apple Watch 與網頁版 amex.0x6.ai 從你的裝置傳到外部的資訊（接收者、資訊內容、利用目的），整理在<a href="/external-transmission.html?lang=zh-Hant">外部傳送資訊公布事項</a>。 「小帳苗」的獲勵廣告揭露見 <a href="/external-transmission.html?lang=zh-Hant#tallybud">小帳苗外部傳送揭露</a>。</p>
+          <p data-i18n-html="pExternal_0">依日本《電氣通信事業法》的外部傳送規定，「美運優惠：附近刷卡優惠地圖」iPhone App、Apple Watch 與網頁版 offer.cards 從你的裝置傳到外部的資訊（接收者、資訊內容、利用目的），整理在<a href="/external-transmission.html?lang=zh-Hant">外部傳送資訊公布事項</a>。 「小帳苗」的獲勵廣告揭露見 <a href="/external-transmission.html?lang=zh-Hant#tallybud">小帳苗外部傳送揭露</a>。</p>
         </section>
 
         <section class="card" id="apps">
@@ -164,7 +164,7 @@
             <h4 class="app-label" data-i18n="amexAskLoginTitle">登入與身分驗證</h4>
             <p data-i18n-html="amexAskLogin">Apple 或 Google 處理登入。美運伺服器用一次性授權碼確認身分，把登入方式和服務商識別碼合併後以加密金鑰雜湊，對應到隨機產生的 Ask 帳號 ID。Ask 不要求姓名、電子郵件或密碼。登入憑證存在 iPhone 鑰匙圈，伺服器只保存憑證的雜湊值與到期時間。登入最長有效 30 天，登出時撤銷本次登入，已過期的紀錄會在後續登入時清理。</p>
             <h4 class="app-label" data-i18n="amexAskAITitle">你同意傳送問題時</h4>
-            <p data-i18n-html="amexAskQuery">送出前請確認同意選項。問題全文會傳送，請勿輸入姓名、卡號、地址等個人資料。iPhone 透過 Cloudflare 將問題、所選卡別代碼、語言、同意狀態和請求代碼送到 amex.0x6.ai。伺服器先把問題和語言交給 OpenAI 解析，再依卡別和條件查詢資料庫。如有候選優惠，會把問題和候選店名、公開地址、條件摘要、期限、適用卡別代碼及入場類別交給 OpenAI，最多選出三筆。</p>
+            <p data-i18n-html="amexAskQuery">送出前請確認同意選項。問題全文會傳送，請勿輸入姓名、卡號、地址等個人資料。iPhone 透過 Cloudflare 將問題、所選卡別代碼、語言、同意狀態和請求代碼送到 offer.cards。伺服器先把問題和語言交給 OpenAI 解析，再依卡別和條件查詢資料庫。如有候選優惠，會把問題和候選店名、公開地址、條件摘要、期限、適用卡別代碼及入場類別交給 OpenAI，最多選出三筆。</p>
             <p data-i18n-html="amexAskAI">我們不會在送給 OpenAI 的請求中附加帳號、交易或裝置識別碼、付款資料或 GPS 座標。美運資料庫不保存問題與回答。OpenAI Responses API 設定為 <code>store: false</code>。依 OpenAI 的預設規則，API 資料不用於訓練模型。防濫用紀錄可能包含輸入和輸出，通常最多保留 30 天，法令或安全需要時可能更久。</p>
             <h4 class="app-label" data-i18n="amexAskPlanTitle">額度、訂閱與小工具</h4>
             <p data-i18n-html="amexAskPlan">伺服器依帳號保存計次月份和已用次數。為避免重複扣次，另記錄請求代碼及時間，在同帳號下次完成查詢時清除超過 35 天的紀錄。訂閱時 App 會把 Ask 帳號 ID 作為交易識別參數交給 Apple。伺服器保存原始交易 ID，向 Apple 查驗訂閱、回復購買及計算額度。Apple 處理付款，我們收不到支付卡號。</p>

@@ -12,6 +12,21 @@ const sitemap = read("sitemap.xml");
 const sceneNames = ["morning","streets","lunch","coffee","reading","train","books"];
 const ids = document => [...document.querySelectorAll(".work-tile")].map(n=>n.id);
 
+test("MeiYun uses the same public origin for both languages and the popularity feed",()=>{
+  const {apps} = JSON.parse(read("apps.json"));
+  const app = apps.find(a=>a.id==="amex-web");
+  assert.equal(app.domain,"offer.cards");
+  assert.equal(app.url,"https://offer.cards/");
+  assert.equal(app.popularityApi,app.url+"popularity.json");
+  for (const prefix of ["","en/"]) {
+    const home = parseHTML(read(prefix+"index.html")).document;
+    const tour = parseHTML(read(prefix+"experience/index.html")).document;
+    assert.equal(home.querySelector('[data-app-id="amex-web"] a.tile-link').href,app.url);
+    assert.equal(tour.querySelector('a[data-project="amex-web"]').href,app.url);
+    for (const page of [home,tour]) assert.equal(page.querySelectorAll('a[href^="https://amex.0x6.ai/"]').length,0);
+  }
+});
+
 test("website history requires a real launch date, valid links and complete translations",()=>{
   const make = (date,kind) => ({date,kind,title:{en:"News","zh-Hant":"消息"},detail:{en:"Text","zh-Hant":"內文"}});
   const launch = make("2026-12-12","launch");
@@ -290,7 +305,7 @@ for (const lang of ["zh-Hant","en"]) {
     const paths = [...about.querySelectorAll("main .work-paths dd a")];
     const hosts = ["history","atc","tallybud","sfr","shuhai","keep","x","galaxy","blog","game","connect6"];
     const expected = hosts.map(host=>"https://"+host+".0x6.ai/"+(prefix && ["keep","sfr","tallybud"].includes(host)?"en/":""));
-    expected.push("/"+prefix+"sites/");
+    expected.push("/"+prefix+"sites/", "https://offer.cards/", "https://offer.cards/assets/info/guide.html#airport-lounges");
     assert.deepEqual(paths.map(a=>a.href).sort(), expected.sort());
     for (const link of paths) {
       assert.ok(link.textContent.trim() && link.parentElement.textContent.length > link.textContent.length);
