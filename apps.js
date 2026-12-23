@@ -220,10 +220,9 @@
       else if (typeof v === "object") Object.values(v).forEach(add);
       else parts.push(String(v));
     };
-    [app.name, app.heading, app.summary, allDescTexts(app), app.tags, app.domain, app.work].forEach(add);
-    app.sites?.forEach(site => add(haystack(site)));
+    [app.name, app.shortName, app.heading, app.summary, allDescTexts(app), app.tags, app.domain, app.work].forEach(add);
     (app.extra || []).forEach((e) => add(e.label));
-    const s = parts.join("\n").toLowerCase();
+    const s = parts.join("\n").normalize("NFKC").toLowerCase();
     hay.set(app, s);
     return s;
   }
@@ -255,14 +254,25 @@
     return sortApps(list.filter((a) => !a.pinned && score(a) !== null), "popular").slice(0, 3);
   }
 
-  function filtered(list) {
-    const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  function filtered(list, siteNumbers) {
+    const query = state.q.normalize("NFKC").trim().toLowerCase();
+    const number = /^#?\d{1,3}$/.test(query) ? Number(query.replace("#", "")) : null;
+    const domain = query.match(/^(?:https?:\/\/)?(?:www\.)?([^\s/?#]+\.[^\s/?#]+)(?:[/?#]\S*)?$/);
+    const terms = (domain ? domain[1] : query).split(/\s+/).filter(Boolean);
+    const group = data.websiteCollection;
+    const groupNames = Object.values(group?.name || {}).join("\n").toLowerCase();
     return list.filter((a) => {
       const category = categoryOf(a);
       const matchesCategory = !state.category || category === state.category ||
         (state.category === "ios" && hasIOS(a)) || (state.category === "web" && category === "game");
       const matchesTag = !state.tag || tagKeys(a).includes(state.tag) || a.sites?.some(site => tagKeys(site).includes(state.tag));
-      return matchesCategory && matchesTag && terms.every((t) => haystack(a).includes(t));
+      if (!matchesCategory || !matchesTag) return false;
+      // Board numbers are independent of the older catalog's work IDs.
+      if (group && number !== null && (query.startsWith("#") || number <= group.goal)) {
+        return siteNumbers.get(a.id) === number;
+      }
+      return terms.every(t => haystack(a).includes(t) ||
+        (siteNumbers.has(a.id) && groupNames.includes(t)));
     });
   }
 
@@ -284,15 +294,17 @@
     root.closest("section").hidden = !ranked.length;
   }
 
-  function tile(app, popular) {
+  function tile(app, popular, siteNumber) {
     const href = urlOf(app);
     const name = L(app.name);
     const category = categoryOf(app);
     const label = T("worksCategory-" + category, app.kind) + (category !== "ios" && hasIOS(app) ? " · iOS" : "")
       + (app.sites && state.view === "list" ? " · " + app.sites.length + " / " + app.goal : "");
     const keys = tagKeys(app);
+    const prefix = siteNumber ? "#" + String(siteNumber).padStart(2, "0") + " " : "";
     const title = href
-      ? el("a", { class: "tile-link", href, target: "_blank", rel: "noopener", "aria-label": ui("aria") + " " + name }, L(app.shortName) || name)
+      ? el("a", { class: "tile-link", href, target: "_blank", rel: "noopener", "aria-label": ui("aria") + " " + prefix + name },
+        prefix ? el("span", { class: "site-number", text: prefix }) : null, L(app.shortName) || name)
       : el("span", { class: "tile-link" }, name + " (" + ui("coming") + ")");
     return el("article", { class: "work-tile", id: app.id, "data-app-id": app.id },
       el("div", { class: "tile-thumb", "aria-hidden": app.sites ? null : "true" }, visual(app)),
@@ -391,9 +403,12 @@
   function renderWorks(root) {
     bindToolbar(root);
     const all = listedApps();
-    // The iOS tab needs the individual apps and their regional App Store links.
-    const candidates = state.category === "ios" ? data.apps.filter(a => a.listed) : all;
-    const hits = sortApps(filtered(candidates));
+    // Search each site independently, including sites outside the home preview.
+    const searching = !!state.q.trim();
+    const members = data.websiteCollection?.members || [];
+    const siteNumbers = new Map(searching ? members.map((id, i) => [id, i + 1]) : []);
+    const candidates = searching || state.category === "ios" ? data.apps.filter(a => a.listed) : all;
+    const hits = sortApps(filtered(candidates, siteNumbers));
     const popular = new Set(topPopular(all).map((app) => app.id));
     const page = hits.slice(0, state.limit);
     root.classList.toggle("is-list", state.view === "list");
@@ -403,14 +418,14 @@
       el("span", { text: T("navWorks", "Works") }),
       el("span", { text: T("worksDescriptionColumn", "Description") }),
       el("span", { text: T("worksDomainColumn", "Domain") }));
-    root.replaceChildren(caption, ...page.map((app) => tile(app, popular.has(app.id))));
+    root.replaceChildren(caption, ...page.map((app) => tile(app, popular.has(app.id), siteNumbers.get(app.id))));
     renderChips(all);
     document.querySelectorAll(".works-view button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
     const count = document.getElementById("works-count");
     if (count) {
       const active = state.q.trim() || state.tag || state.category;
       count.textContent = active
-        ? fmt(T("worksCountFiltered", "{n} of {total} works"), { n: hits.length, total: all.length })
+        ? fmt(T("worksCountFiltered", "{n} of {total} works"), { n: hits.length, total: candidates.length })
         : (all.length === 1 ? T("worksCountOne", "1 work") : fmt(T("worksCount", "{n} works"), { n: all.length }));
     }
     const empty = document.getElementById("works-empty");

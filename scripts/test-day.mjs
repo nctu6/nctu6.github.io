@@ -92,7 +92,8 @@ for (const lang of ["zh-Hant","en"]) {
     const I18n = { lang, t:key=>t.index[key] ?? t.common[key] };
     runInNewContext(scripts, {
       document, window:{ I18n, AppsBuildSnapshot }, I18n, URLSearchParams,
-      location:{ search }, localStorage:{ getItem:()=>view }
+      location:{ search, pathname:"/"+prefix, hash:"#works" }, history:{ replaceState(){} },
+      localStorage:{ getItem:()=>view }
     });
     return document;
   }
@@ -262,11 +263,71 @@ for (const lang of ["zh-Hant","en"]) {
       assert.equal(tile.querySelector(".tile-desc").textContent,progress+(prefix ? " live · " : " 已上線 · ")+names);
       if (doc.querySelector(".works-grid.is-list")) assert.ok(tile.querySelector(".tile-category").textContent.includes(progress));
     }
-    for (const q of ["?q=newyear.gifts","?q=新年祝福袋","?tag=new-year","?q=New+Year+Wishes",
-      "?q=PixShort","?q=pixshort.mov","?tag=pixel-art","?q=CAMai","?q=camai.cc","?tag=webcams",
-      "?q=offer.cards","?q=美運優惠","?q=MeiYun","?tag=card-offers"]) {
+    for (const q of ["?tag=new-year","?tag=pixel-art","?tag=webcams","?tag=card-offers"]) {
       assert.deepEqual(ids(filter(q)),[group.id]);
     }
+  });
+  test(lang+" · homepage searches open individual sites in grid and list, and clear back to the collection",()=>{
+    const {apps,websiteCollection:group} = JSON.parse(read("apps.json"));
+    const queries = {
+      "amex-web":["1","01","#01","美運優惠","MeiYun","offer.cards","https://www.OFFER.cards/en/"],
+      "newyear-gifts":["０２","新年祝福袋","New Year Wishes","メッセージ","year.gifts"],
+      pixshort:["#3","PixShort","short.mov"],
+      camai:["04","CAMai","camai.cc"]
+    };
+    for (const view of ["grid","list"]) {
+      const doc = filter("",view);
+      const input = doc.getElementById("works-q");
+      assert.equal(input.getAttribute("placeholder"),languages[lang].index.worksSearchPlaceholder);
+      const type = text=>{
+        input.value=text;
+        input.dispatchEvent(new doc.defaultView.Event("input",{bubbles:true}));
+        return ids(doc);
+      };
+      for (const [id,terms] of Object.entries(queries)) {
+        const app = apps.find(a=>a.id===id);
+        for (const term of terms) assert.deepEqual(type(term),[id],term);
+        const tile = doc.getElementById(id);
+        const link = tile.querySelector(".tile-link");
+        const number = String(group.members.indexOf(id)+1).padStart(2,"0");
+        assert.equal(link.textContent,"#"+number+" "+app.name[lang]);
+        assert.equal(link.href,app.localizedUrl?.[lang] || app.url);
+        assert.equal(link.target,"_blank");
+        assert.equal(link.rel,"noopener");
+        assert.equal(tile.querySelector(".tile-domain").textContent,app.domain);
+      }
+      assert.deepEqual(type("CAMai PixShort"),[]);
+      assert.ok(!doc.getElementById("works-empty").hidden);
+      assert.deepEqual(type("Tallybud"),["tallybud"]);
+      assert.deepEqual(type("").slice(0,2),[group.id,"line-stickers"]);
+      assert.equal(doc.querySelectorAll("#indie-sites .sites-strip a").length,group.members.length);
+    }
+    assert.deepEqual(ids(filter("?q=offer.cards&tag=card-offers")),["amex-web"]);
+    assert.deepEqual(ids(filter("?q=offer.cards&tag=webcams")),[]);
+    assert.deepEqual(ids(filter("?q=03&category=ios")),[]);
+    assert.deepEqual(ids(filter("?q=01&category=ios")),["amex-web"]);
+  });
+  test(lang+" · homepage uses stable site numbers up to 101 even outside the eight previews",()=>{
+    const snapshot = JSON.parse(parseHTML(home).document.getElementById("portfolio-snapshot").textContent);
+    const {apps,websiteCollection:group} = snapshot.catalog;
+    for (let i=group.members.length+1;i<=group.goal;i++) {
+      const id = "example-"+i;
+      group.members.push(id);
+      apps.unshift({id,listed:true,kind:"web",name:{"zh-Hant":id,en:id},domain:id+".example",url:"https://"+id+".example/"});
+    }
+    for (const i of [1,10,100,101]) {
+      const doc = filter("?q="+i,"grid",snapshot);
+      assert.deepEqual(ids(doc),[group.members[i-1]]);
+      assert.equal(doc.querySelector(".work-tile .site-number").textContent.trim(),"#"+String(i).padStart(2,"0"));
+    }
+    const doc = filter("?q=獨立網站&sort=newest","list",snapshot);
+    const order = [...group.members].reverse();
+    assert.deepEqual(ids(doc),order.slice(0,24));
+    assert.ok(doc.getElementById("works-count").textContent.includes("101"));
+    assert.ok(doc.getElementById("works-count").textContent.includes(String(apps.length)));
+    for (let page=2;page<=5;page++) doc.getElementById("works-more").click();
+    assert.deepEqual(ids(doc),order);
+    assert.ok(doc.getElementById("works-more").hidden);
   });
   test(lang+" · site directory targets the displayed cards, progress, notes and updates in order",()=>{
     const {document,window} = parseHTML(read(prefix+"sites/index.html"));

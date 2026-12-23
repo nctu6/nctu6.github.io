@@ -258,7 +258,7 @@ img { display: block; max-width: 100%; }
   width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
 }
 .works-search input { padding: 0 12px 0 40px; font-size: 13px; color: var(--text); }
-.works-search input::placeholder { color: var(--quiet); opacity: 1; }
+.works-search input::placeholder { color: var(--quiet); font-size: 13px; opacity: 1; }
 .works-sort { position: relative; flex: none; }
 .works-sort select { appearance: none; padding: 0 35px 0 12px; color: var(--body); font-size: 12px; font-weight: 500; }
 .works-sort .icon { position: absolute; inset: 15px 12px auto auto; pointer-events: none; }
@@ -304,6 +304,7 @@ img { display: block; max-width: 100%; }
 .tile-summary, .tile-desc { margin: 0; color: var(--body); min-width: 0; }
 .tile-title { font-size: 14px; line-height: 22px; font-weight: 500; letter-spacing: 0; overflow-wrap: anywhere; }
 .tile-link { color: var(--text); text-decoration: none; }
+.site-number { color: var(--accent); font: 600 .88em var(--mono); }
 a.tile-link::after { position: absolute; inset: 0; content: ""; }
 a.tile-link:focus-visible { outline: none; }
 .tile-category { color: var(--quiet); font-size: 12px; font-weight: 500; line-height: 18px; }
@@ -462,6 +463,10 @@ a.tile-link:focus-visible { outline: none; }
   .works-grid.is-list .works-caption, .works-grid.is-list :is(.tile-domain, .tile-summary) { display: none; }
   .works-grid.is-list .work-tile { grid-template-columns: minmax(0, 1fr) 16px; min-height: 64px; }
   .works-grid.is-list .work-tile > .icon { grid-column: 2; }
+  .works-grid.is-list .work-tile:has(.site-number) { padding-block: 10px; row-gap: 4px; }
+  .works-grid.is-list .work-tile:has(.site-number) .tile-domain {
+    display: block; grid-column: 1 / -1; order: 1; text-align: left;
+  }
   .works-grid.is-list #indie-sites .tile-summary { display: block; grid-column: 1 / -1; order: 1; }
   .works-grid.is-list .work-tile:first-of-type { border-top: 0; }
   .chip-full:has(+ .chip-short) { display: none; }
@@ -486,9 +491,10 @@ a.tile-link:focus-visible { outline: none; }
   .menu-toggle { display: none; }
   .site-nav { position: static; display: grid; order: 3; width: 100%; padding: 0 0 18px; border: 0; }
 }
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   .works-toolbar { flex-wrap: wrap; }
   .works-search { flex-basis: 100%; }
+  .works-search input { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
