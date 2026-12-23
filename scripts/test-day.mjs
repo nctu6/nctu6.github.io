@@ -198,9 +198,10 @@ for (const lang of ["zh-Hant","en"]) {
     assert.equal(site.querySelector(".brand img").getAttribute("alt"),"");
     assert.equal(group.goal,101);
     assert.deepEqual(group.members.slice(0,4),["amex-web","newyear-gifts","pixshort","camai"]);
-    assert.deepEqual([...site.querySelectorAll(".release")].map(card=>card.id),group.members);
+    const newestFirst = [...group.members].reverse();
+    assert.deepEqual([...site.querySelectorAll(".release")].map(card=>card.id),newestFirst);
     assert.deepEqual([...site.querySelectorAll(".update-group h3 a")].map(link=>link.href),
-      [...group.members].reverse().map(id=>"#"+id));
+      newestFirst.map(id=>"#"+id));
     const schema = JSON.parse(site.querySelector('script[type="application/ld+json"]').textContent);
     assert.deepEqual(schema.mainEntity.itemListElement.map(item=>item.url),
       group.members.map(id=>{ const app=apps.find(a=>a.id===id); return app.localizedUrl?.[lang] || app.url; }));

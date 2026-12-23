@@ -74,7 +74,7 @@ export function renderSites(en) {
       </div>
       <a class="visit" href="${link(site)}" ${external}>${en ? "Visit site" : "開啟網站"} <span aria-hidden="true">↗</span></a>
     </article>`;
-  }).join("\n");
+  }).reverse().join("\n");
 
   const notes = sites.map((site, i) => {
     const study = site.caseStudy;
