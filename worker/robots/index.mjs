@@ -3,7 +3,11 @@ import { galaxySitemap } from "./galaxy.mjs";
 
 const publicSites = new Map([
   ["agentusecases.0x6.ai", {"sitemap":"/sitemap.xml"}],
-  ["amex.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/"] }],
+  ["amex.0x6.ai", {
+    canonicalOrigin: "https://offer.cards",
+    sitemap: "/sitemap.xml",
+    sitemapPages: ["/", "/assets/info/guide.html", "/assets/info/privacy.html", "/assets/info/support.html"],
+  }],
   ["atc.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/", "/guide", "/support"] }],
   ["blog.0x6.ai", {"sitemap":"/sitemap-index.xml"}],
   ["connect6.0x6.ai", { sitemap: "/sitemap.xml", sitemapPages: ["/"] }],
@@ -51,7 +55,7 @@ function robots(url) {
   ];
   // Microsoft treats training and answer grounding as separate preferences.
   if (Object.hasOwn(keys, url.hostname)) groups.push(group(["__usage_ai-training"], ["Disallow: /"]));
-  if (site.sitemap) groups.push(`Sitemap: ${new URL(site.sitemap, url).href}`);
+  if (site.sitemap) groups.push(`Sitemap: ${new URL(site.sitemap, site.canonicalOrigin ?? url).href}`);
   return groups.join("\n\n") + "\n";
 }
 
@@ -89,7 +93,7 @@ export default {
         const generate = paths => sitemap(url.origin, [...site.sitemapPages, ...paths]);
         return galaxySitemap(url, head, generate, sitemapHeaders, ctx);
       }
-      return new Response(head ? null : sitemap(url.origin, site.sitemapPages), { headers: sitemapHeaders });
+      return new Response(head ? null : sitemap(site.canonicalOrigin ?? url.origin, site.sitemapPages), { headers: sitemapHeaders });
     }
     return fetch(request);
   },

@@ -10,6 +10,10 @@
       "zone_name": "0x6.ai"
     },
     {
+      "pattern": "https://amex.0x6.ai/robots.txt",
+      "zone_name": "0x6.ai"
+    },
+    {
       "pattern": "https://amex.0x6.ai/sitemap.xml",
       "zone_name": "0x6.ai"
     },

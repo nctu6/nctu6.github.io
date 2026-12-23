@@ -25,11 +25,12 @@ test("public keys are unique per host and served only by exact routes",async()=>
   }
 });
 test("sitemaps and robots agree on all existing and new static routes",async()=>{
-  for(const [sub,count] of Object.entries({connect6:1,shuhai:2,history:3,x:1,"taiwan-last-train":2,amex:1,atc:3,tallybud:9})){
+  for(const [sub,count] of Object.entries({connect6:1,shuhai:2,history:3,x:1,"taiwan-last-train":2,amex:4,atc:3,tallybud:9})){
     const base="https://"+sub+".0x6.ai/";
+    const canonical=sub==="amex"?"https://offer.cards/":base;
     const txt=await (await get(base+"robots.txt")).text();
     assert.equal(txt.split("Sitemap: ").length,2);
-    assert.ok(txt.includes("Sitemap: "+base+"sitemap.xml\n"));
+    assert.ok(txt.includes("Sitemap: "+canonical+"sitemap.xml\n"));
     assert.match(txt,/User-agent: Bingbot\nAllow: \//);
     assert.match(txt,/User-agent: GPTBot[\s\S]*Disallow: \/\n/);
     assert.ok(hosts.has(base+"sitemap.xml"));
@@ -37,7 +38,12 @@ test("sitemaps and robots agree on all existing and new static routes",async()=>
     const links=[...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
     assert.equal(links.length,count);
     assert.equal(new Set(links).size,count);
-    assert.ok(links.every(l=>l.startsWith(base)&&!/[?#]/.test(l)));
+    assert.ok(links.every(l=>l.startsWith(canonical)&&!/[?#]/.test(l)));
+    if(sub==="amex"){
+      assert.ok(hosts.has(base+"robots.txt"));
+      assert.deepEqual(links,["","assets/info/guide.html","assets/info/privacy.html","assets/info/support.html"].map(path=>canonical+path));
+      assert.doesNotMatch(txt+map,/amex\.0x6\.ai/);
+    }
     assert.equal((await get(base+"sitemap.xml","HEAD")).body,null);
   }
   assert.equal(await(await get("https://unknown.0x6.ai/robots.txt")).text(),"User-agent: *\nDisallow: /\n");
