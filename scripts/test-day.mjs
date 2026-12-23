@@ -85,9 +85,9 @@ for (const lang of ["zh-Hant","en"]) {
   const prefix = lang === "en" ? "en/" : "";
   const home = read(prefix+"index.html");
   const tour = read(prefix+"experience/index.html");
-  function filter(search, view="grid") {
+  function filter(search, view="grid", snapshot) {
     const { document } = parseHTML(home);
-    const AppsBuildSnapshot = JSON.parse(document.getElementById("portfolio-snapshot").textContent);
+    const AppsBuildSnapshot = snapshot ?? JSON.parse(document.getElementById("portfolio-snapshot").textContent);
     const t = languages[lang];
     const I18n = { lang, t:key=>t.index[key] ?? t.common[key] };
     runInNewContext(scripts, {
@@ -166,6 +166,21 @@ for (const lang of ["zh-Hant","en"]) {
     assert.equal(ids(filter("?category=web&sort=oldest"))[0],"indie-sites");
     assert.deepEqual(ids(filter("?category=line")),["line-stickers"]);
   });
+  test(lang+" · homepage shortcuts keep the eight highest site numbers as the collection grows",()=>{
+    const snapshot = JSON.parse(parseHTML(home).document.getElementById("portfolio-snapshot").textContent);
+    const {websiteCollection:group,apps} = snapshot.catalog;
+    const sample = apps.find(a=>a.id==="amex-web");
+    for (let i=5;i<=10;i++) {
+      const id = "site-"+i;
+      group.members.push(id);
+      apps.push({...sample,id,url:"https://"+id+".example/"});
+    }
+    const order = [...group.members];
+    const doc = filter("?category=web","grid",snapshot);
+    assert.deepEqual([...doc.querySelectorAll("#indie-sites .sites-strip a")].map(a=>a.href),
+      order.slice(-8).reverse().map(id=>{ const site=apps.find(a=>a.id===id); return site.localizedUrl?.[lang] || site.url; }));
+    assert.deepEqual(group.members,order);
+  });
   test(lang+" · indie sites share one home tile with localized website and guide links on the board",()=>{
     const {apps,websiteCollection:group} = JSON.parse(read("apps.json"));
     const path = "/"+prefix+"sites/";
@@ -226,8 +241,18 @@ for (const lang of ["zh-Hant","en"]) {
       assert.equal(tile.querySelector(".tile-link").href,path);
       assert.equal(tile.querySelector(".tile-link").target,"_blank");
       assert.equal(tile.querySelector(".sites-preview img").src,group.image);
-      assert.deepEqual([...tile.querySelectorAll(".sites-strip img")].map(img=>img.src),
-        group.members.slice(0,8).map(id=>apps.find(a=>a.id===id).image));
+      const icons = [...tile.querySelectorAll(".sites-strip a")];
+      const newest = group.members.slice(-8).reverse().map(id=>apps.find(a=>a.id===id));
+      assert.deepEqual(icons.map(a=>a.href),newest.map(app=>app.localizedUrl?.[lang] || app.url));
+      assert.equal(tile.querySelectorAll("a").length,icons.length + 1);
+      assert.equal(tile.querySelector("button"),null);
+      for (const [i,icon] of icons.entries()) {
+        assert.equal(icon.querySelector("img").src,newest[i].image);
+        assert.ok(icon.getAttribute("aria-label").includes(newest[i].name[lang]));
+        assert.equal(icon.closest('[aria-hidden="true"]'),null);
+        assert.equal(icon.target,"_blank");
+        assert.equal(icon.rel,"noopener");
+      }
       assert.ok(tile.querySelector(".tile-summary").textContent.includes(progress));
       const names = group.members.slice(0,3).map(id=>apps.find(a=>a.id===id).name[lang]);
       assert.ok(tile.querySelector(".tile-desc").textContent.endsWith(names.join(prefix ? ", " : "、")));

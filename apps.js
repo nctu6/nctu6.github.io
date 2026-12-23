@@ -64,12 +64,18 @@
     if (app.visual === "collection") {
       const count = app.sites.length;
       const preview = Array.from({ length: Math.min(8, app.goal) }, (_, i) => {
-        const site = app.sites[i];
-        return el("span", {}, site ? el("img", { src: site.image, alt: "", loading: "lazy" }) : "+");
+        // Show the highest site numbers first without changing the collection order.
+        const site = app.sites[count - 1 - i];
+        if (!site) return el("span", { "aria-hidden": "true" }, "+");
+        const name = L(site.name);
+        return el("a", {
+          href: urlOf(site), target: "_blank", rel: "noopener",
+          "aria-label": ui("aria") + " " + name, title: name + " · " + site.domain
+        }, el("img", { src: site.image, alt: "", loading: "lazy" }));
       });
-      return el("div", { class: "sites-preview", "aria-hidden": "true" },
+      return el("div", { class: "sites-preview" },
         el("img", { src: app.image, alt: "", loading: "lazy", decoding: "async" }),
-        el("div", { class: "sites-count" },
+        el("div", { class: "sites-count", "aria-hidden": "true" },
           el("strong", { text: count }), " / " + app.goal,
           el("small", { text: lang() === "en" ? "Sites live" : "已上線網站" })),
         el("div", { class: "sites-strip" }, preview));
@@ -258,7 +264,7 @@
   function popularCard(app) {
     const href = urlOf(app);
     return el("article", { class: "popular-card", "data-app-id": app.id },
-      el("div", { class: "tile-thumb", "aria-hidden": "true" }, visual(app)),
+      el("div", { class: "tile-thumb", "aria-hidden": app.sites ? null : "true" }, visual(app)),
       el(href ? "a" : "div", { class: "popular-copy", href, target: href ? "_blank" : null, rel: href ? "noopener" : null },
         el("div", { class: "popular-meta" },
           el("span", { text: app.popularLabel || T("popularCategory-" + categoryOf(app), "PROJECT") }),
@@ -284,7 +290,7 @@
       ? el("a", { class: "tile-link", href, target: "_blank", rel: "noopener", "aria-label": ui("aria") + " " + name }, L(app.shortName) || name)
       : el("span", { class: "tile-link" }, name + " (" + ui("coming") + ")");
     return el("article", { class: "work-tile", id: app.id, "data-app-id": app.id },
-      el("div", { class: "tile-thumb", "aria-hidden": "true" }, visual(app)),
+      el("div", { class: "tile-thumb", "aria-hidden": app.sites ? null : "true" }, visual(app)),
       el("div", { class: "tile-meta" },
         app.pinned ? el("span", { class: "chip", text: T("worksPinnedBadge", "Pinned") }) : null,
         popular ? el("span", { class: "chip", text: T("worksPopularBadge", "Popular") }) : null),
@@ -296,9 +302,10 @@
       href ? externalIcon() : null,
       el("p", { class: "tile-desc", text: descText(app), "data-desc-for": app.statsApi ? app.id : null }),
       el("div", { class: "tile-foot" },
-        el("div", { class: "tile-tags" }, (L(app.tags) || []).map((label, i) => el("button", {
-          class: "chip", type: "button", text: label, "data-tag": keys[i], "aria-pressed": String(state.tag === keys[i])
-        }))),
+        el("div", { class: "tile-tags" }, (L(app.tags) || []).map((label, i) =>
+          app.sites ? el("span", { class: "chip", text: label }) : el("button", {
+            class: "chip", type: "button", text: label, "data-tag": keys[i], "aria-pressed": String(state.tag === keys[i])
+          }))),
         (app.extra || []).map((e) => el("a", { class: "tile-extra", href: urlOf(e), target: "_blank", rel: "noopener", text: L(e.label) + " ↗" }))));
   }
 
