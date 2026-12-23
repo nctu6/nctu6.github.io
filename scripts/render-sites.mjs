@@ -68,6 +68,9 @@ export function renderSites(en) {
     `            <a href="#notes-${escape(site.id)}">${en ? "Build notes" : "開發筆記"} · ${local(site.name)}</a>`
   );
   const listIcon = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h.5M3 10h.5M3 15h.5M8 5h9M8 10h9M8 15h9"/></svg>';
+  const starIcon = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m4 17 4-12 8 5 4-6m-4 6 3 10"/><g fill="currentColor"><circle cx="4" cy="17" r="1.7"/><circle cx="8" cy="5" r="1.7"/><circle cx="16" cy="10" r="1.7"/><circle cx="20" cy="4" r="1.3"/><circle cx="19" cy="20" r="1.3"/></g></svg>';
+  const searchIcon = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4.5 4.5"/></svg>';
+  const searchLabel = en ? "Search by site number, name or domain" : "用編號、站名或網域搜尋作品";
 
   const cards = sites.map((site, i) => {
     const extras = (site.extra || []).map(item =>
@@ -167,26 +170,47 @@ ${entries}
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="https://0x6.ai${group.image}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sites.css?v=7">
-  <script defer src="/sites.js?v=2"></script>
+  <link rel="stylesheet" href="/sites.css?v=8">
+  <script defer src="/sites.js?v=3"></script>
   <script type="application/ld+json">${JSON.stringify(ld).replaceAll("<","\\u003c")}</script>
 </head>
 <body>
+  <canvas class="night" aria-hidden="true"></canvas>
   <header>
     <nav aria-label="${en ? "Navigation" : "導覽"}">
       <a class="brand" href="${root}"><img src="/assets/portfolio/mark.svg" width="30" height="30" alt="">0x6.ai</a>
+      <div class="view-switch" role="group" aria-label="${en ? "Directory view" : "目錄檢視方式"}" hidden>
+        <a href="#stars">${starIcon} ${en ? "Constellations" : "星座目錄"}</a>
+        <a href="#directory">${listIcon} ${en ? "Site directory" : "作品目錄"}</a>
+      </div>
       <a href="${root}#works">← ${en ? "All works" : "全部作品"}</a>
       <a class="locale" hreflang="${en ? "zh-Hant" : "en"}" lang="${en ? "zh-Hant" : "en"}" href="${en ? "/sites/" : "/en/sites/"}">${en ? "繁中" : "EN"}</a>
     </nav>
   </header>
-  <main>
+  <main id="directory">
+    <div class="atlas" id="stars">
     <div class="hero">
-      <img src="${group.image}" alt="${escape(heroAlt)}" fetchpriority="high">
+      <img src="${group.image}" alt="${escape(heroAlt)}" loading="lazy">
       <div class="headline">
+        <div class="moon" aria-hidden="true"></div>
         <h1>${en ? "Building " : ""}<strong>${goal}</strong> ${en ? "Indie Websites" : "個獨立網站計畫"}</h1>
         <p><b>${count}</b> ${en ? "launched" : "個已上線"} <span>·</span> ${goal - count} ${en ? "to go" : "個待完成"}</p>
         <progress value="${count}" max="${goal}" aria-label="${en ? "Launch progress" : "上線進度"}">${count} / ${goal}</progress>
       </div>
+    </div>
+    <section class="sky" aria-label="${en ? "Constellations" : "星座目錄"}">
+      <button class="back-sky" type="button" hidden>← ${en ? "All constellations" : "全部星座"}</button>
+      <div class="star-field" id="star-field"></div>
+    </section>
+    <div class="sky-bar">
+      <a href="#progress">${en ? "Progress" : "作品進度"} <span aria-hidden="true">↘</span></a>
+      <label class="star-search">
+        ${searchIcon}
+        <input type="search" aria-label="${searchLabel}" placeholder="${en ? "Site number, name or domain" : "搜尋編號、站名或網域"}" aria-controls="star-field" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+      </label>
+      <a href="#updates">${updatesLabel} <span aria-hidden="true">↘</span></a>
+      <p role="status"></p>
+    </div>
     </div>
     <div class="portfolio">
       <nav class="directory" aria-label="${contents}">
@@ -196,8 +220,8 @@ ${entries}
         <h2>${listIcon} ${contents}</h2>
         <div id="site-links">
           <label class="site-search" hidden>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4.5 4.5"/></svg>
-            <input type="search" aria-label="${en ? "Search by site number, name or domain" : "用編號、站名或網域搜尋作品"}" placeholder="${searchHint}" aria-controls="site-results" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+            ${searchIcon}
+            <input type="search" aria-label="${searchLabel}" placeholder="${searchHint}" aria-controls="site-results" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
           </label>
           <p role="status"></p>
           <div id="site-results">

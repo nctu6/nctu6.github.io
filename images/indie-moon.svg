@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="surface" cx=".25" cy=".25" r=".76">
+      <stop stop-color="#fff9df"/><stop offset=".48" stop-color="#d1dced"/>
+      <stop offset=".75" stop-color="#7197c6"/><stop offset="1" stop-color="#253961"/>
+    </radialGradient>
+    <filter id="terrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence seed="18" type="fractalNoise" baseFrequency=".045" numOctaves="5"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="1.7" intercept="-.55"/></feComponentTransfer>
+    </filter>
+    <radialGradient id="shade" cx=".1" cy=".28" r=".88">
+      <stop offset=".42" stop-color="#0c1b3a" stop-opacity="0"/>
+      <stop offset=".77" stop-color="#0c1b3a" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#08152f" stop-opacity=".95"/>
+    </radialGradient>
+    <linearGradient id="crater" x2=".5" y2="1">
+      <stop stop-color="#344971"/><stop offset="1" stop-color="#e2ecff"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#surface)"/>
+  <g fill="#435985" opacity=".36">
+    <path d="M62 12 82 8 90 25 74 40 72 54 61 65 70 72 55 87 41 82 30 94 18 85 24 64 40 52 42 27Z"/>
+    <path d="M85 70 98 42 125 44 131 65 147 75 129 99 108 95 95 111 71 102 81 85Z"/>
+    <path d="M27 121 50 96 65 107 73 136 62 148 46 143Z"/>
+  </g>
+  <g fill="url(#crater)" opacity=".7">
+    <circle cx="95" cy="52" r="9"/><circle cx="39" cy="91" r="7"/>
+    <circle cx="74" cy="133" r="12"/><circle cx="57" cy="106" r="6"/>
+    <circle cx="133" cy="26" r="6"/><circle cx="69" cy="28" r="4"/>
+  </g>
+  <rect width="200" height="200" filter="url(#terrain)" opacity=".6" style="mix-blend-mode:overlay"/>
+  <circle cx="100" cy="100" r="100" fill="url(#shade)"/>
+  <circle cx="100" cy="100" r="99" fill="none" stroke="#e9f7ff" stroke-opacity=".32" stroke-width="2"/>
+</svg>

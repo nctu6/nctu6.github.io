@@ -331,6 +331,7 @@ for (const lang of ["zh-Hant","en"]) {
   });
   test(lang+" · site directory targets the displayed cards, progress, notes and updates in order",()=>{
     const {document,window} = parseHTML(read(prefix+"sites/index.html"));
+    window.location = {hash:"#directory"};
     const directory = document.querySelector("nav.directory");
     const toggle = directory.querySelector("button");
     const links = [...directory.querySelectorAll("#site-links a")];
@@ -376,16 +377,9 @@ for (const lang of ["zh-Hant","en"]) {
     document.querySelector("h1").click();
     assert.equal(toggle.getAttribute("aria-expanded"),"false");
   });
-  test(lang+" · site directory searches 101 sites by exact number, localized name or domain",()=>{
-    const {document,window} = parseHTML(read(prefix+"sites/index.html"));
-    const directory = document.querySelector(".directory");
-    const toggle = directory.querySelector("button");
-    const input = directory.querySelector('input[type="search"]');
-    const results = document.getElementById(input.getAttribute("aria-controls"));
-    const status = directory.querySelector('[role="status"]');
+  function fillSiteBoard(document) {
+    const results = document.getElementById("site-results");
     const sheet = document.querySelector(".sheet");
-    assert.ok(input.parentElement.hidden);
-    assert.ok(input.getAttribute("aria-label"));
     for (let i=sheet.querySelectorAll(".release").length+1; i<=101; i++) {
       const link = document.createElement("a");
       link.href = "#test-"+i;
@@ -396,8 +390,86 @@ for (const lang of ["zh-Hant","en"]) {
       const section = document.createElement("article");
       section.id = "test-"+i;
       section.className = "release";
+      section.innerHTML = '<h2><a href="https://site'+i+'.example/">Example '+i+'</a></h2>';
       sheet.prepend(section);
     }
+  }
+  test(lang+" · constellations open by default, link directly and preserve searches across both views",()=>{
+    const {document,window} = parseHTML(read(prefix+"sites/index.html"));
+    window.location = {hash:""};
+    const views = document.querySelector(".view-switch");
+    assert.ok(views.hidden);
+    runInNewContext(read("sites.js"),{window,document});
+    const active = ()=>views.querySelector('[aria-current="true"]').href;
+    function navigate(hash) {
+      window.location.hash = hash;
+      window.dispatchEvent(new window.Event("hashchange"));
+    }
+    assert.equal(views.hidden,false);
+    assert.equal(active(),"#stars");
+    assert.ok(document.body.classList.contains("sky-view"));
+    assert.equal(views.querySelectorAll("a svg").length,2);
+    const stars=[...document.querySelectorAll(".star-field a")];
+    const destinations=[...document.querySelectorAll(".release h2 a")];
+    assert.deepEqual(stars.map(a=>a.href),destinations.map(a=>a.href));
+    for(const star of stars) {
+      assert.equal(star.target,"_blank");
+      assert.equal(star.rel,"noopener");
+      assert.equal(star.querySelector(".star-domain").textContent,new URL(star.href).hostname);
+    }
+    const search=document.querySelector(".star-search input");
+    search.value="美運";
+    search.dispatchEvent(new window.Event("input"));
+    assert.equal(document.querySelectorAll(".star").length,1);
+    assert.equal(document.querySelector(".star").href,"https://offer.cards/");
+    navigate("#directory");
+    assert.equal(active(),"#directory");
+    assert.equal(document.querySelector(".directory input").value,"美運");
+    assert.equal(document.querySelector("#site-results a:not([hidden])").href,"#amex-web");
+    navigate("#stars");
+    navigate("#updates");
+    assert.equal(active(),"#directory");
+    assert.equal(document.body.classList.contains("sky-view"),false);
+  });
+  test(lang+" · 101 sites form 10 distinct constellations with direct search across groups",()=>{
+    const {document,window} = parseHTML(read(prefix+"sites/index.html"));
+    window.location = {hash:""};
+    fillSiteBoard(document);
+    runInNewContext(read("sites.js"),{window,document});
+    const field = document.querySelector(".star-field");
+    assert.equal(field.querySelectorAll(".cluster").length,10);
+    assert.equal(field.querySelectorAll(".spark").length,101);
+    const urls = [];
+    for(let group=9;group>=0;group--) {
+      field.querySelector('[data-group="'+group+'"]').click();
+      const sites = [...field.querySelectorAll("a.star")];
+      assert.equal(sites.length,group===9?11:10);
+      urls.push(...sites.map(site=>site.href));
+      document.querySelector(".back-sky").click();
+    }
+    assert.deepEqual(urls,[...document.querySelectorAll(".release h2 a")].map(a=>a.href));
+    const input = document.querySelector(".star-search input");
+    input.value="site10";
+    input.dispatchEvent(new window.Event("input"));
+    assert.deepEqual([...field.querySelectorAll("a")].map(a=>a.href),[101,100,10].map(i=>"https://site"+i+".example/"));
+    for(const [q,url] of [["1","https://offer.cards/"],["#101","https://site101.example/"],["site83.example","https://site83.example/"],["MeiYun","https://offer.cards/"]]) {
+      input.value=q;
+      input.dispatchEvent(new window.Event("input"));
+      assert.deepEqual([...field.querySelectorAll("a")].map(a=>a.href),[url]);
+    }
+  });
+  test(lang+" · site directory searches 101 sites by exact number, localized name or domain",()=>{
+    const {document,window} = parseHTML(read(prefix+"sites/index.html"));
+    window.location = {hash:"#directory"};
+    const directory = document.querySelector(".directory");
+    const toggle = directory.querySelector("button");
+    const input = directory.querySelector('input[type="search"]');
+    const results = document.getElementById(input.getAttribute("aria-controls"));
+    const status = directory.querySelector('[role="status"]');
+    const sheet = document.querySelector(".sheet");
+    assert.ok(input.parentElement.hidden);
+    assert.ok(input.getAttribute("aria-label"));
+    fillSiteBoard(document);
     directory.querySelector("#site-links").scrollIntoView = ()=>{};
     runInNewContext(read("sites.js"),{window,document});
     const visible = ()=>[...results.querySelectorAll("a:not([hidden])")].map(a=>a.href);
