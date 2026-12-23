@@ -161,7 +161,7 @@
   "websiteCollection": {
     "id": "indie-sites",
     "goal": 101,
-    "members": ["newyear-gifts", "pixshort", "camai"],
+    "members": ["newyear-gifts", "pixshort", "camai", "amex-web"],
     "kind": "web",
     "visual": "collection",
     "image": "/images/indie-sites.webp",
@@ -1495,6 +1495,22 @@
       "popularityApi": "https://offer.cards/popularity.json",
       "kind": "web",
       "visual": "map",
+      "image": "/images/offer-cards.svg",
+      "imageAlt": {
+        "zh-Hant": "地圖上的彩色標記顯示附近提供美國運通刷卡優惠的店家",
+        "en": "Colored pins mark nearby merchants with American Express card offers."
+      },
+      "siteUpdates": [
+        {
+          "date": "2026-12-23",
+          "kind": "launch",
+          "title": { "zh-Hant": "美運優惠在 offer.cards 上線", "en": "MeiYun launched on offer.cards" },
+          "detail": {
+            "zh-Hant": "選擇台灣或日本發行的美國運通卡，查附近有哪些店家提供優惠，或輸入機場代碼查詢貴賓室。",
+            "en": "Choose a Taiwan- or Japan-issued American Express card to find nearby offers, or enter an airport code to look up lounges."
+          }
+        }
+      ],
       "url": "https://offer.cards/",
       "domain": "offer.cards",
       "name": {

@@ -180,11 +180,12 @@
     const listed = data.apps.filter(a => a.listed);
     const group = data.websiteCollection;
     if (!group) return listed;
-    const sites = group.members.map(id => listed.find(a => a.id === id)).filter(Boolean);
+    // Match the newest-first cards on /sites/ without renumbering the launch board.
+    const sites = group.members.map(id => listed.find(a => a.id === id)).filter(Boolean).reverse();
     if (!sites.length) return listed;
     const first = listed.find(a => sites.includes(a));
     const progress = sites.length + " / " + group.goal;
-    const recent = sites.slice(-3).reverse();
+    const recent = sites.slice(0, 3);
     const description = {
       "zh-Hant": progress + " 已上線 · " + recent.map(site => site.name["zh-Hant"]).join("、"),
       en: progress + " live · " + recent.map(site => site.name.en).join(", ")
@@ -378,7 +379,9 @@
   function renderWorks(root) {
     bindToolbar(root);
     const all = listedApps();
-    const hits = sortApps(filtered(all));
+    // The iOS tab needs the individual apps and their regional App Store links.
+    const candidates = state.category === "ios" ? data.apps.filter(a => a.listed) : all;
+    const hits = sortApps(filtered(candidates));
     const popular = new Set(topPopular(all).map((app) => app.id));
     const page = hits.slice(0, state.limit);
     root.classList.toggle("is-list", state.view === "list");

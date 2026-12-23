@@ -21,7 +21,9 @@ test("MeiYun uses the same public origin for both languages and the popularity f
   for (const prefix of ["","en/"]) {
     const home = parseHTML(read(prefix+"index.html")).document;
     const tour = parseHTML(read(prefix+"experience/index.html")).document;
-    assert.equal(home.querySelector('[data-app-id="amex-web"] a.tile-link').href,app.url);
+    const sites = parseHTML(read(prefix+"sites/index.html")).document;
+    assert.equal(home.querySelector('[data-app-id="amex-web"]'),null);
+    assert.equal(sites.querySelector("#amex-web a.visit").href,app.url);
     assert.equal(tour.querySelector('a[data-project="amex-web"]').href,app.url);
     for (const page of [home,tour]) assert.equal(page.querySelectorAll('a[href^="https://amex.0x6.ai/"]').length,0);
   }
@@ -161,7 +163,9 @@ for (const lang of ["zh-Hant","en"]) {
     assert.match(site.querySelector(".hero img").alt,prefix ? /hiker.*red flag/i : /登山者.*紅旗/);
     assert.equal(site.querySelector(".brand img").getAttribute("alt"),"");
     assert.equal(group.goal,101);
-    assert.deepEqual(group.members.slice(0,3),["newyear-gifts","pixshort","camai"]);
+    assert.deepEqual(group.members.slice(0,4),["newyear-gifts","pixshort","camai","amex-web"]);
+    const newest = [...group.members].reverse();
+    assert.deepEqual([...site.querySelectorAll(".release")].map(card=>card.id),newest);
     const schema = JSON.parse(site.querySelector('script[type="application/ld+json"]').textContent);
     assert.deepEqual(schema.mainEntity.itemListElement.map(item=>item.url),
       group.members.map(id=>{ const app=apps.find(a=>a.id===id); return app.localizedUrl?.[lang] || app.url; }));
@@ -202,15 +206,15 @@ for (const lang of ["zh-Hant","en"]) {
       assert.equal(tile.querySelector(".tile-link").target,"_blank");
       assert.equal(tile.querySelector(".sites-preview img").src,group.image);
       assert.deepEqual([...tile.querySelectorAll(".sites-strip img")].map(img=>img.src),
-        group.members.slice(0,8).map(id=>apps.find(a=>a.id===id).image));
+        newest.slice(0,8).map(id=>apps.find(a=>a.id===id).image));
       assert.ok(tile.querySelector(".tile-summary").textContent.includes(progress));
-      for (const id of group.members.slice(-3)) {
-        assert.ok(tile.querySelector(".tile-desc").textContent.includes(apps.find(a=>a.id===id).name[lang]));
-      }
+      const names = newest.slice(0,3).map(id=>apps.find(a=>a.id===id).name[lang]);
+      assert.ok(tile.querySelector(".tile-desc").textContent.endsWith(names.join(prefix ? ", " : "、")));
       if (doc.querySelector(".works-grid.is-list")) assert.ok(tile.querySelector(".tile-category").textContent.includes(progress));
     }
     for (const q of ["?q=newyear.gifts","?q=新年祝福袋","?tag=new-year","?q=New+Year+Wishes",
-      "?q=PixShort","?q=pixshort.mov","?tag=pixel-art","?q=CAMai","?q=camai.cc","?tag=webcams"]) {
+      "?q=PixShort","?q=pixshort.mov","?tag=pixel-art","?q=CAMai","?q=camai.cc","?tag=webcams",
+      "?q=offer.cards","?q=美運優惠","?q=MeiYun","?tag=card-offers"]) {
       assert.deepEqual(ids(filter(q)),[group.id]);
     }
   });
@@ -323,8 +327,10 @@ for (const lang of ["zh-Hant","en"]) {
     const catalog = JSON.parse(read("apps.json")).apps.filter(a=>a.listed);
     const expected = catalog.flatMap(a=>a.extra?.map(e=>e.url).filter(u=>u.startsWith("https://apps.apple.com/")) || []);
     assert.deepEqual(links.sort(),expected.sort());
+    assert.ok(web.includes("indie-sites") && !web.includes("amex-web"));
+    assert.ok(web.includes("x-galaxy"));
     for (const id of ["amex-web","x-galaxy"]) {
-      assert.ok(web.includes(id) && ids(store).includes(id));
+      assert.ok(ids(store).includes(id));
       assert.match(store.querySelector("#"+id+" .tile-category").textContent,/iOS/);
     }
     for (const id of ["pagekeepsakes","tallybud","atc"]) assert.ok(ids(store).includes(id));
@@ -332,5 +338,8 @@ for (const lang of ["zh-Hant","en"]) {
     assert.ok(list.querySelector("#works-list.is-list"));
     assert.deepEqual(ids(list),catalog.filter(a=>ids(store).includes(a.id)).map(a=>a.id));
     assert.deepEqual(ids(filter("?category=ios&q=tallybud")),["tallybud"]);
+    assert.deepEqual(ids(filter("?category=ios&q=offer.cards")),["amex-web"]);
+    assert.deepEqual([...list.querySelectorAll("#amex-web a.tile-extra")].map(a=>a.href),
+      ["https://apps.apple.com/tw/app/6821340794","https://apps.apple.com/jp/app/6821340794"]);
   });
 }
