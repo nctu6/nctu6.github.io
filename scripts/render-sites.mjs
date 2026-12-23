@@ -171,8 +171,9 @@ ${entries}
   <meta property="og:description" content="${description}">
   <meta property="og:image" content="https://0x6.ai${group.image}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sites.css?v=10">
-  <script defer src="/sites.js?v=5"></script>
+  <link rel="stylesheet" href="/sites.css?v=11">
+  <script defer src="/star-sphere.js?v=1"></script>
+  <script defer src="/sites.js?v=6"></script>
   <script type="application/ld+json">${JSON.stringify(ld).replaceAll("<","\\u003c")}</script>
 </head>
 <body>
@@ -216,12 +217,13 @@ ${entries}
           <input type="search" aria-label="${searchLabel}" placeholder="${en ? "Site #, name or domain" : "搜尋編號、站名或網域"}" aria-controls="star-field" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
         </label>
         <button class="recenter" type="button" title="${recenter}" aria-label="${recenter}" aria-controls="star-field">
+          <span class="zoom-level" aria-hidden="true" hidden>100%</span>
           <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>
         </button>
       </div>
       <a href="#updates">${updatesLabel} <span aria-hidden="true">↘</span></a>
       <p role="status"></p>
-      <span id="sky-help" hidden>${en ? "Drag or use the arrow keys to move the map. Press Home to recenter." : "拖曳或使用方向鍵移動星圖，按 Home 鍵回到中心。"}</span>
+      <span id="sky-help" hidden>${en ? "Drag or use the arrow keys to rotate the sky. Pinch, scroll or use + and − to zoom. Press Home to reset the view and zoom." : "拖曳或使用方向鍵旋轉星空。用雙指、滾輪或加減鍵縮放。按 Home 鍵恢復原始視角和倍率。"}</span>
     </div>
     </div>
     <div class="portfolio">

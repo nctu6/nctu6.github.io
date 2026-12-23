@@ -7,6 +7,7 @@ import { orderedUpdates } from "./render-sites.mjs";
 
 const read = file => readFileSync(new URL("../"+file, import.meta.url), "utf8");
 const scripts = read("apps.js");
+const siteScripts = read("star-sphere.js")+"\n"+read("sites.js");
 const languages = JSON.parse(read("language.json"));
 const sitemap = read("sitemap.xml");
 const sceneNames = ["morning","streets","lunch","coffee","reading","train","books"];
@@ -340,7 +341,7 @@ for (const lang of ["zh-Hant","en"]) {
     assert.equal(toggle.getAttribute("aria-controls"),"site-links");
     assert.equal(toggle.textContent.trim(),prefix ? "Jump to a site" : "跳到作品");
     assert.ok(toggle.hidden);
-    assert.ok(document.querySelector('script[defer][src^="/sites.js"]'));
+    assert.deepEqual([...document.querySelectorAll("script[defer]")].map(el=>el.src.split("?")[0]),["/star-sphere.js","/sites.js"]);
     for (const [i,section] of sections.entries()) {
       assert.equal(section.getAttribute("tabindex"),"-1");
       assert.equal(links[i].target,"");
@@ -355,7 +356,7 @@ for (const lang of ["zh-Hant","en"]) {
     let menuShown = false;
     directory.querySelector("#site-links").scrollIntoView = options=>{menuShown=options.block==="nearest";};
     Object.defineProperty(toggle,"offsetHeight",{value:52});
-    runInNewContext(read("sites.js"),{window,document});
+    runInNewContext(siteScripts,{window,document});
     assert.equal(toggle.hidden,false);
     assert.equal(links[0].getAttribute("aria-current"),"location");
     toggle.click();
@@ -399,7 +400,7 @@ for (const lang of ["zh-Hant","en"]) {
     window.location = {hash:""};
     const views = document.querySelector(".view-switch");
     assert.ok(views.hidden);
-    runInNewContext(read("sites.js"),{window,document});
+    runInNewContext(siteScripts,{window,document});
     const active = ()=>views.querySelector('[aria-current="true"]').href;
     function navigate(hash) {
       window.location.hash = hash;
@@ -431,22 +432,33 @@ for (const lang of ["zh-Hant","en"]) {
     assert.equal(active(),"#directory");
     assert.equal(document.body.classList.contains("sky-view"),false);
   });
-  test(lang+" · constellation pan supports touch, mouse, wheel and keyboard without following a dragged link",()=>{
+  function skyFixture() {
     const {document,window} = parseHTML(read(prefix+"sites/index.html"));
     window.location = {hash:""};
     const viewport = document.querySelector(".sky-window");
     const chart = viewport.querySelector(".sky-map");
+    const field = viewport.querySelector(".star-field");
     const home = document.querySelector(".recenter");
+    const percent = home.querySelector(".zoom-level");
+    const hero = chart.querySelector(".hero");
     Object.defineProperties(viewport,{clientWidth:{value:400},clientHeight:{value:500}});
-    Object.defineProperty(chart,"offsetHeight",{value:500,configurable:true});
-    runInNewContext(read("sites.js"),{window,document});
-    assert.equal(home.getAttribute("aria-label"),prefix ? "Recenter map" : "回到中心");
+    viewport.getBoundingClientRect = () => ({left:10,top:76,width:400,height:500});
+    function position(el,x,y) {
+      el.getBoundingClientRect = () => ({left:x-10,top:y-10,width:20,height:20,bottom:y+10});
+    }
+    position(hero,210,300);
+    position(chart.querySelector(".moon"),210,300);
+    const replace = field.replaceChildren.bind(field);
+    field.replaceChildren = (...nodes) => {
+      replace(...nodes);
+      nodes.forEach((el,i) => {
+        const x = [110,310,330,90][i], y = [180,150,440,470][i];
+        position(el,x,y);
+        position(el.querySelector(".spark"),x,y);
+      });
+    };
+    runInNewContext(siteScripts,{window,document});
     const star = chart.querySelector("a.star");
-    assert.ok(chart.contains(document.querySelector(".star-lines")));
-    assert.ok(chart.contains(document.querySelector(".moon")));
-    assert.equal(chart.contains(home),false);
-    assert.equal(chart.contains(document.querySelector(".star-search")),false);
-    const centered = chart.style.transform;
     function send(target,type,data={}) {
       const e = new window.Event(type,{bubbles:true,cancelable:true});
       Object.assign(e,data);
@@ -454,61 +466,150 @@ for (const lang of ["zh-Hant","en"]) {
       return e.defaultPrevented;
     }
     function point(type,x,y,pointerType="touch",pointerId=1) {
-      send(star,type,{pointerId,pointerType,button:0,isPrimary:true,clientX:x,clientY:y});
+      send(star,type,{pointerId,pointerType,button:0,isPrimary:pointerId===1,clientX:x,clientY:y});
     }
+    function delta(el) {
+      const match = el.style.transform.match(/translate3d\(([^,]+)px,([^,]+)px,0\) scale\(([^)]+)\)/);
+      assert.ok(match,el.style.transform);
+      return match.slice(1).map(Number);
+    }
+    return {document,window,chart,viewport,home,star,hero,percent,point,send,delta};
+  }
+  test(lang+" · spherical drag keeps the grabbed star under the pointer and does not follow dragged links",()=>{
+    const {chart,viewport,home,star,hero,point,send,delta,document} = skyFixture();
+    assert.equal(home.getAttribute("aria-label"),prefix ? "Recenter map" : "回到中心");
+    assert.ok(chart.contains(document.querySelector(".star-lines")));
+    assert.ok(chart.contains(chart.querySelector(".moon")));
+    assert.equal(chart.contains(home),false);
+    assert.equal(chart.contains(document.querySelector(".star-search")),false);
+    const centered = star.style.transform;
     for (const kind of ["mouse","touch"]) {
-      point("pointerdown",20,120,kind);
-      point("pointermove",22,118,kind);
-      assert.equal(chart.style.transform,centered);
-      point("pointermove",100,60,kind);
-      assert.equal(chart.style.transform,"translate3d(80px,-60px,0)");
+      point("pointerdown",110,180,kind);
+      point("pointermove",112,178,kind);
+      assert.equal(star.style.transform,centered);
+      point("pointermove",190,120,kind);
+      const [x,y] = delta(star);
+      assert.ok(Math.abs(x-80)<.01 && Math.abs(y+60)<.01);
+      assert.ok(Math.abs(delta(hero)[0]-x)>1,"nearby moon and distant star rotate through different arcs");
+      const dragged = star.style.transform;
       point("pointermove",125,145,kind,2);
-      assert.equal(chart.style.transform,"translate3d(80px,-60px,0)");
-      point("pointerup",100,60,kind);
+      assert.equal(star.style.transform,dragged);
+      point("pointerup",190,120,kind);
       assert.ok(send(star,"click",{detail:1}));
       assert.equal(viewport.classList.contains("dragging"),false);
       point("pointerdown",12,12,kind);
       point("pointerup",12,12,kind);
       assert.equal(send(star,"click",{detail:1}),false);
       home.click();
-      assert.equal(chart.style.transform,centered);
+      assert.equal(star.style.transform,centered);
     }
     point("pointerdown",100,100);
     point("pointermove",-800,800);
     point("pointercancel",-800,800);
+    const cancelled = star.style.transform;
     point("pointermove",100,100);
-    assert.equal(chart.style.transform,"translate3d(-176px,220px,0)");
+    assert.equal(star.style.transform,cancelled);
     send(star,"keydown",{key:"Home"});
-    assert.equal(chart.style.transform,centered);
-    assert.equal(send(star,"wheel",{deltaX:22,deltaY:18,ctrlKey:true}),false);
-    assert.equal(chart.style.transform,centered);
-    assert.ok(send(star,"wheel",{deltaX:22,deltaY:18}));
-    assert.equal(chart.style.transform,"translate3d(-22px,-18px,0)");
+    assert.equal(star.style.transform,centered);
+  });
+  test(lang+" · sky rotates past the back of the sphere and returns from the opposite side",()=>{
+    const {star,send,delta,home} = skyFixture();
+    const start = star.style.transform;
+    const positions = [];
+    for (let i=0;i<32;i++) {
+      send(star,"keydown",{key:"ArrowLeft"});
+      const [x,y,scale] = delta(star);
+      assert.ok([x,y,scale].every(Number.isFinite));
+      positions.push(110+x);
+    }
+    const right = positions.findIndex(x=>x>410);
+    const left = positions.findIndex((x,i)=>i>right && x<10);
+    assert.ok(right>0 && left>right);
+    assert.ok(positions.slice(left).some(x=>x>10 && x<410));
+    home.click();
+    assert.equal(star.style.transform,start);
+  });
+  test(lang+" · two fingers zoom around their moving midpoint and transition back to one-finger rotation",()=>{
+    const {home,star,percent,point,send,delta} = skyFixture();
+    const centered = star.style.transform;
+    point("pointerdown",60,180);
+    point("pointerdown",160,180,"touch",2);
+    point("pointermove",260,180,"touch",2);
+    assert.equal(percent.textContent,"200%");
+    assert.equal(percent.hidden,false);
+    assert.ok(Math.abs(delta(star)[0]-50)<.01 && Math.abs(delta(star)[1])<.01);
+    assert.ok(delta(star)[2]>1);
+    const doubled = star.style.transform;
+    point("pointerdown",80,80,"touch",3);
+    point("pointermove",200,180,"touch",3);
+    assert.equal(star.style.transform,doubled);
+    point("pointermove",110,180,"touch",2);
+    assert.equal(percent.textContent,"50%");
+    point("pointerup",110,180,"touch",2);
+    const single = star.style.transform;
+    point("pointermove",85,210);
+    assert.notEqual(star.style.transform,single);
+    assert.equal(percent.textContent,"50%");
+    point("pointerup",85,210);
+    assert.ok(send(star,"click",{detail:1}));
+    home.click();
+    assert.equal(percent.textContent,"100%");
+    assert.equal(percent.hidden,true);
+    assert.equal(star.style.transform,centered);
+  });
+  test(lang+" · wheel, trackpad and keyboard zoom keep the focus and reset both pose and scale",()=>{
+    const {chart,star,home,hero,percent,delta,send,document,window} = skyFixture();
+    const centered = star.style.transform;
+    const anchor = {clientX:110,clientY:180};
+    const wheel = (deltaY,opts={}) => send(star,"wheel",{...anchor,deltaY,...opts});
+    assert.equal(wheel(-100,{metaKey:true}),false);
+    assert.equal(star.style.transform,centered);
+    assert.ok(wheel(-100));
+    assert.equal(percent.textContent,"125%");
+    assert.ok(Math.abs(delta(star)[0])<.01 && Math.abs(delta(star)[1])<.01);
+    assert.ok(delta(hero)[0]>15);
+    assert.ok(wheel(100));
+    assert.equal(percent.textContent,"100%");
+    assert.ok(wheel(-20,{ctrlKey:true}));
+    assert.equal(percent.textContent,"122%");
+    for (let i=0;i<8;i++) wheel(-3,{deltaMode:2});
+    assert.equal(percent.textContent,"300%");
+    for (let i=0;i<20;i++) wheel(3,{deltaMode:1});
+    assert.equal(percent.textContent,"50%");
+    home.click();
+    assert.ok(send(star,"gesturestart",{...anchor,scale:1}));
+    assert.ok(send(star,"gesturechange",{...anchor,scale:1.6}));
+    assert.equal(percent.textContent,"160%");
+    send(star,"gestureend");
     send(star,"keydown",{key:"ArrowDown"});
-    assert.equal(chart.style.transform,"translate3d(-22px,-82px,0)");
-    Object.defineProperty(chart,"offsetHeight",{value:940});
-    send(star,"wheel",{deltaX:0,deltaY:1000});
-    assert.equal(chart.style.transform,"translate3d(-22px,-660px,0)");
+    send(star,"keydown",{key:"+"});
+    assert.equal(percent.textContent,"200%");
+    send(star,"keydown",{key:"Home"});
+    assert.equal(percent.textContent,"100%");
+    assert.equal(star.style.transform,centered);
+    wheel(-80);
     const search = document.querySelector(".star-search input");
     search.value="01";
     send(search,"input");
-    assert.equal(chart.style.transform,centered);
-    assert.equal(chart.querySelector("a").href,"https://offer.cards/");
-    send(viewport,"wheel",{deltaX:20,deltaY:100});
+    assert.equal(percent.textContent,"100%");
+    const result = chart.querySelector("a");
+    assert.equal(result.href,"https://offer.cards/");
+    send(result,"wheel",{...anchor,deltaY:100});
+    assert.equal(percent.hidden,false);
     window.location.hash="#directory";
     send(window,"hashchange");
-    assert.equal(chart.style.transform,centered);
-    const banner = chart.querySelector(".hero");
-    assert.equal(send(banner,"wheel",{deltaX:0,deltaY:80}),false);
-    assert.equal(send(banner,"dragstart"),false);
-    assert.equal(send(banner,"keydown",{key:"ArrowDown"}),false);
-    assert.equal(chart.style.transform,centered);
+    assert.equal(percent.hidden,true);
+    assert.equal(hero.style.transform,"");
+    assert.equal(send(hero,"wheel",{deltaY:80}),false);
+    assert.equal(send(hero,"gesturestart",{scale:1}),false);
+    assert.equal(send(hero,"dragstart"),false);
+    assert.equal(send(hero,"keydown",{key:"ArrowDown"}),false);
   });
   test(lang+" · 101 sites form 10 distinct constellations with direct search across groups",()=>{
     const {document,window} = parseHTML(read(prefix+"sites/index.html"));
     window.location = {hash:""};
     fillSiteBoard(document);
-    runInNewContext(read("sites.js"),{window,document});
+    runInNewContext(siteScripts,{window,document});
     const field = document.querySelector(".star-field");
     assert.equal(field.querySelectorAll(".cluster").length,10);
     assert.equal(field.querySelectorAll(".spark").length,101);
@@ -544,7 +645,7 @@ for (const lang of ["zh-Hant","en"]) {
     assert.ok(input.getAttribute("aria-label"));
     fillSiteBoard(document);
     directory.querySelector("#site-links").scrollIntoView = ()=>{};
-    runInNewContext(read("sites.js"),{window,document});
+    runInNewContext(siteScripts,{window,document});
     const visible = ()=>[...results.querySelectorAll("a:not([hidden])")].map(a=>a.href);
     function find(value) {
       input.value=value;

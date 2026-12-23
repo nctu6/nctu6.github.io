@@ -326,7 +326,7 @@ header nav { position: relative; min-height: var(--mast); }
 .sky-view .sky-background {
   display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
 }
-.night { position: absolute; left: -8%; top: -8%; width: 116%; height: 116%; }
+.night { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sky-view header { background: linear-gradient(#060b19e0,transparent); }
 .sky-view .locale { border-color: #94b6ff56; }
 .sky-view a:hover { color: #bcdcff; }
@@ -341,7 +341,7 @@ header nav { position: relative; min-height: var(--mast); }
 .sky-window,.sky-map { display: contents; }
 .sky-view .sky-window {
   display: block; position: relative; overflow: clip; cursor: grab;
-  touch-action: pinch-zoom; -webkit-user-select: none; user-select: none;
+  touch-action: none; -webkit-user-select: none; user-select: none;
 }
 .sky-view .sky-map {
   display: grid; position: absolute; inset: 0 0 auto; min-height: 100%; isolation: isolate;
@@ -352,9 +352,8 @@ header nav { position: relative; min-height: var(--mast); }
 .sky-view .sky:focus-visible { outline-offset: -4px; }
 .sky-window.dragging,.sky-window.dragging * { cursor: grabbing; }
 .sky-window.dragging .star-field .spark { transition: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .centering :is(.night,.sky-map) { transition: transform .25s ease-out; }
-}
+.sky-view .wide :is(.star-domain,.headline p) { visibility: hidden; }
+.sky-view .wide:not(.dense) .headline h1 { visibility: hidden; }
 .sky-view .hero {
   grid-area: 1/1; align-self: center; justify-self: center; text-align: center;
   padding: 0; min-height: 0; pointer-events: none; text-shadow: 0 2px 12px #02091f;
@@ -381,7 +380,7 @@ header nav { position: relative; min-height: var(--mast); }
   text-align: center; line-height: 1.4; text-shadow: 0 1px 5px #03091e,0 0 14px #050b1d;
   border-radius: 14px; padding: 0 4px 10px; outline-offset: 2px;
 }
-.star { position: absolute; width: 32%; max-width: 330px; transform: translate(-50%,-21px); }
+.star { position: absolute; width: 32%; max-width: 330px; translate: -50% -21px; }
 .star:nth-child(1) { left: 22%; top: 29%; }
 .star:nth-child(2) { left: 73%; top: 17%; }
 .star:nth-child(3) { left: 79%; top: 65%; }
@@ -420,8 +419,13 @@ header nav { position: relative; min-height: var(--mast); }
 .sky-actions { display: flex; align-items: center; gap: 10px; }
 .star-search { position: relative; flex: 1; min-width: 0; }
 .recenter {
-  display: grid; place-items: center; flex: none; height: 48px; width: 48px;
+  position: relative; display: grid; place-items: center; flex: none; height: 48px; width: 48px;
   color: #daedff; background: #101f3cde; border: 1px solid #a6c5fb63; border-radius: 50%; cursor: pointer;
+}
+.zoom-level {
+  position: absolute; bottom: calc(100% + 5px); padding: 2px 7px; pointer-events: none;
+  border: 1px solid #a6c5fb63; border-radius: 14px; background: #0c1730ee;
+  font: 600 12px/1.3 system-ui,sans-serif; font-variant-numeric: tabular-nums; color: #daedff;
 }
 .recenter:hover,.recenter:focus-visible,.panned .recenter { color: #102347; background: #d6e9ff; }
 .star-search svg { position: absolute; left: 17px; top: 16px; color: #c5e3ff; }
@@ -440,11 +444,13 @@ header nav { position: relative; min-height: var(--mast); }
   display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 12px;
   margin: auto; width: min(1100px,94%); min-height: 0; align-items: center;
 }
-.dense .star { position: static; width: auto; max-width: none; transform: none; }
+.dense .star { position: static; width: auto; max-width: none; translate: none; }
 .dense .star-field > :nth-child(even) { margin-top: 54px; }
 .cluster,.back-sky { border: 0; cursor: pointer; background: none; font: inherit; }
 .cluster { padding-top: 14px; min-width: 0; }
 .cluster-shape { width: min(100%,175px); position: relative; height: 84px; }
+.cluster-shape svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cluster-shape polyline { fill: none; stroke: #c3ddffbb; vector-effect: non-scaling-stroke; }
 .cluster .spark { position: absolute; width: 0; height: 0; }
 .cluster .spark::before { width: 5px; height: 5px; box-shadow: 0 0 7px currentColor,0 0 14px currentColor; }
 .cluster .star-name { font: 700 16px Geist,system-ui; }
