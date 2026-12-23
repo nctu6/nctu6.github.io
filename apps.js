@@ -60,12 +60,13 @@
     });
   }
 
+  const SITE_PREVIEW_LIMIT = 8;
+
   function visual(app) {
     if (app.visual === "collection") {
       const count = app.sites.length;
-      const preview = Array.from({ length: Math.min(8, app.goal) }, (_, i) => {
-        // Show the highest site numbers first without changing the collection order.
-        const site = app.sites[count - 1 - i];
+      const preview = Array.from({ length: Math.min(SITE_PREVIEW_LIMIT, app.goal) }, (_, i) => {
+        const site = app.sites[i];
         if (!site) return el("span", { "aria-hidden": "true" }, "+");
         const name = L(site.name);
         return el("a", {
@@ -186,18 +187,22 @@
     const listed = data.apps.filter(a => a.listed);
     const group = data.websiteCollection;
     if (!group) return listed;
-    // Use the same site numbers as the cards and progress board on /sites/.
-    const sites = group.members.map(id => listed.find(a => a.id === id)).filter(Boolean);
+    // Icons and names share one descending order. Keep the catalog in board order.
+    const sites = group.members.map(id => listed.find(a => a.id === id)).filter(Boolean).reverse();
     if (!sites.length) return listed;
     const first = listed.find(a => sites.includes(a));
     const progress = sites.length + " / " + group.goal;
-    const preview = sites.slice(0, 3);
+    const preview = sites.slice(0, SITE_PREVIEW_LIMIT);
+    const summary = {
+      "zh-Hant": preview.map(site => site.name["zh-Hant"]).join("、"),
+      en: preview.map(site => site.name.en).join(", ")
+    };
     const description = {
-      "zh-Hant": progress + " 已上線 · " + preview.map(site => site.name["zh-Hant"]).join("、"),
-      en: progress + " live · " + preview.map(site => site.name.en).join(", ")
+      "zh-Hant": progress + " 已上線 · " + summary["zh-Hant"],
+      en: progress + " live · " + summary.en
     };
     return listed.filter(a => a === first || !sites.includes(a)).map(a =>
-      a === first ? { ...group, sites, description } : a);
+      a === first ? { ...group, sites, summary, description } : a);
   }
 
   function tagKeys(app) {

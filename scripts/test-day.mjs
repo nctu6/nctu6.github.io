@@ -173,12 +173,15 @@ for (const lang of ["zh-Hant","en"]) {
     for (let i=5;i<=10;i++) {
       const id = "site-"+i;
       group.members.push(id);
-      apps.push({...sample,id,url:"https://"+id+".example/"});
+      apps.push({...sample,id,name:{"zh-Hant":id,en:id},url:"https://"+id+".example/"});
     }
     const order = [...group.members];
     const doc = filter("?category=web","grid",snapshot);
+    const preview = order.slice(-8).reverse().map(id=>apps.find(a=>a.id===id));
     assert.deepEqual([...doc.querySelectorAll("#indie-sites .sites-strip a")].map(a=>a.href),
-      order.slice(-8).reverse().map(id=>{ const site=apps.find(a=>a.id===id); return site.localizedUrl?.[lang] || site.url; }));
+      preview.map(site=>site.localizedUrl?.[lang] || site.url));
+    assert.equal(doc.querySelector("#indie-sites .tile-summary").textContent,
+      preview.map(site=>site.name[lang]).join(prefix ? ", " : "、"));
     assert.deepEqual(group.members,order);
   });
   test(lang+" · indie sites share one home tile with localized website and guide links on the board",()=>{
@@ -197,7 +200,7 @@ for (const lang of ["zh-Hant","en"]) {
     assert.deepEqual(group.members.slice(0,4),["amex-web","newyear-gifts","pixshort","camai"]);
     assert.deepEqual([...site.querySelectorAll(".release")].map(card=>card.id),group.members);
     assert.deepEqual([...site.querySelectorAll(".update-group h3 a")].map(link=>link.href),
-      group.members.map(id=>"#"+id));
+      [...group.members].reverse().map(id=>"#"+id));
     const schema = JSON.parse(site.querySelector('script[type="application/ld+json"]').textContent);
     assert.deepEqual(schema.mainEntity.itemListElement.map(item=>item.url),
       group.members.map(id=>{ const app=apps.find(a=>a.id===id); return app.localizedUrl?.[lang] || app.url; }));
@@ -253,9 +256,9 @@ for (const lang of ["zh-Hant","en"]) {
         assert.equal(icon.target,"_blank");
         assert.equal(icon.rel,"noopener");
       }
-      assert.ok(tile.querySelector(".tile-summary").textContent.includes(progress));
-      const names = group.members.slice(0,3).map(id=>apps.find(a=>a.id===id).name[lang]);
-      assert.ok(tile.querySelector(".tile-desc").textContent.endsWith(names.join(prefix ? ", " : "、")));
+      const names = newest.map(app=>app.name[lang]).join(prefix ? ", " : "、");
+      assert.equal(tile.querySelector(".tile-summary").textContent,names);
+      assert.equal(tile.querySelector(".tile-desc").textContent,progress+(prefix ? " live · " : " 已上線 · ")+names);
       if (doc.querySelector(".works-grid.is-list")) assert.ok(tile.querySelector(".tile-category").textContent.includes(progress));
     }
     for (const q of ["?q=newyear.gifts","?q=新年祝福袋","?tag=new-year","?q=New+Year+Wishes",

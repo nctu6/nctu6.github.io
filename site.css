@@ -299,6 +299,8 @@ img { display: block; max-width: 100%; }
 .works-grid.is-list .tile-tags > :not([data-tag="apple-watch"]) { display: none; }
 .works-grid.is-list .tile-foot { align-items: center; }
 .works-grid.is-list .tile-summary { font-size: 13px; line-height: 22px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.works-grid.is-list #indie-sites { row-gap: 4px; padding-block: 8px; }
+.works-grid.is-list #indie-sites .tile-summary { white-space: normal; overflow-wrap: anywhere; }
 .tile-summary, .tile-desc { margin: 0; color: var(--body); min-width: 0; }
 .tile-title { font-size: 14px; line-height: 22px; font-weight: 500; letter-spacing: 0; overflow-wrap: anywhere; }
 .tile-link { color: var(--text); text-decoration: none; }
@@ -322,7 +324,8 @@ a.tile-link:focus-visible { outline: none; }
 .tile-meta:empty { display: none; }
 .tile-meta .chip { min-height: 24px; color: var(--accent); background: var(--accent-soft); padding-inline: 8px; }
 .tile-desc, .tile-foot { grid-column: 1 / -1; order: 3; }
-/* Keep platform requirements visible alongside the guide and store links. */
+/* Keep all preview names and platform requirements visible. */
+.works-grid:not(.is-list) #indie-sites .tile-desc,
 .works-grid:not(.is-list) .work-tile:has(.tile-extra:not([href^="https://apps.apple.com/"])) .tile-desc {
   display: block; overflow: visible;
 }
@@ -459,6 +462,7 @@ a.tile-link:focus-visible { outline: none; }
   .works-grid.is-list .works-caption, .works-grid.is-list :is(.tile-domain, .tile-summary) { display: none; }
   .works-grid.is-list .work-tile { grid-template-columns: minmax(0, 1fr) 16px; min-height: 64px; }
   .works-grid.is-list .work-tile > .icon { grid-column: 2; }
+  .works-grid.is-list #indie-sites .tile-summary { display: block; grid-column: 1 / -1; order: 1; }
   .works-grid.is-list .work-tile:first-of-type { border-top: 0; }
   .chip-full:has(+ .chip-short) { display: none; }
   .chip-short { display: inline; }

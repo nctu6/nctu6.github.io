@@ -122,7 +122,7 @@ ${screens}
 ${entries}
           </ol>
         </section>`;
-  }).join("\n");
+  }).reverse().join("\n");
 
   const cells = Array.from({length:goal}, (_,i) => {
     const site = sites[i];
