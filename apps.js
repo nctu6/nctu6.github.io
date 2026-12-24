@@ -312,6 +312,7 @@
         app.pinned ? el("span", { class: "chip", text: T("worksPinnedBadge", "Pinned") }) : null,
         popular ? el("span", { class: "chip", text: T("worksPopularBadge", "Popular") }) : null),
       el("div", { class: "tile-info" },
+        app.avatar ? el("img", { class: "tile-avatar", src: app.avatar, width: 48, height: 48, alt: "", loading: "lazy", decoding: "async" }) : null,
         el("h3", { class: "tile-title" }, title),
         el("p", { class: "tile-category", text: label })),
       el("p", { class: "tile-summary", text: summaryText(app) }),

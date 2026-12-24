@@ -8,7 +8,7 @@ const [appsSource, catalog, popularity, stickers, languages] = await Promise.all
   read("apps.js"), ...["apps.json", "popularity.json", "stickers.json", "language.json"].map(async (file) => JSON.parse(await read(file)))
 ]);
 const fields = [
-  "id", "listed", "pinned", "visual", "kind", "category", "image", "domain", "url", "localizedUrl",
+  "id", "listed", "pinned", "visual", "kind", "category", "image", "avatar", "domain", "url", "localizedUrl",
   "name", "shortName", "heading", "work", "popularLabel", "tags", "summary", "description",
   "extra", "statsApi", "descriptionStats"
 ];

@@ -769,13 +769,19 @@ for (const lang of ["zh-Hant","en"]) {
       assert.ok(work.querySelector('a.tile-extra[href="https://www.youtube.com/shorts/wsYsjTwhZfw"]'));
       const playlist = work.querySelector('a.tile-extra[href="https://www.youtube.com/playlist?list=PLcmoNEKtezW8"]');
       assert.match(playlist.textContent,prefix ? /Taiwan playlist/ : /「Taiwan」播放清單/);
-      assert.equal(work.querySelector(".tile-thumb img").getAttribute("src"),"/images/danbing-ai.webp");
+      const banner = work.querySelector(".tile-thumb img");
+      assert.equal(banner.getAttribute("src"),"/images/danbing-ai.webp?v=42e7f45c");
+      const avatar = work.querySelector(".tile-info > img.tile-avatar");
+      assert.equal(avatar.getAttribute("src"),"/images/danbing-ai-avatar.webp");
+      assert.equal(avatar.getAttribute("alt"),"");
+      assert.equal(doc.querySelectorAll(".work-tile .tile-avatar").length,1);
       for (const link of work.querySelectorAll("a")) {
         assert.equal(link.target,"_blank");
         assert.equal(link.getAttribute("rel"),"noopener");
       }
     }
     assert.ok(existsSync(new URL("../images/danbing-ai.webp",import.meta.url)));
+    assert.ok(existsSync(new URL("../images/danbing-ai-avatar.webp",import.meta.url)));
   });
   test(lang+" · verified sticker examples and Connect6 career links",()=>{
     const examples = [["38814933","謝謝你"],["38720501","謝啦"],["37969860","辛苦了"]];

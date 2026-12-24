@@ -302,6 +302,14 @@ img { display: block; max-width: 100%; }
 .works-grid.is-list #indie-sites { row-gap: 4px; padding-block: 8px; }
 .works-grid.is-list #indie-sites .tile-summary { white-space: normal; overflow-wrap: anywhere; }
 .tile-summary, .tile-desc { margin: 0; color: var(--body); min-width: 0; }
+.tile-info:has(> .tile-avatar) {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-content: center;
+}
+.tile-avatar { grid-row: 1 / span 2; align-self: center; border-radius: 50%; }
+.works-grid.is-list .tile-avatar { width: 36px; height: 36px; }
+@media (min-width: 741px) and (max-width: 860px) {
+  .tile-avatar { width: 36px; height: 36px; }
+}
 .tile-title { font-size: 14px; line-height: 22px; font-weight: 500; letter-spacing: 0; overflow-wrap: anywhere; }
 .tile-link { color: var(--text); text-decoration: none; }
 .site-number { color: var(--accent); font: 600 .88em var(--mono); }

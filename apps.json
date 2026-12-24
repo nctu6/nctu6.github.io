@@ -613,10 +613,11 @@
       "category": "youtube",
       "popularityApi": null,
       "visual": "image",
-      "image": "/images/danbing-ai.webp",
+      "image": "/images/danbing-ai.webp?v=42e7f45c",
+      "avatar": "/images/danbing-ai-avatar.webp",
       "imageAlt": {
-        "zh-Hant": "蛋餅看 AI 的像素風頻道橫幅",
-        "en": "Pixel-art banner for 蛋餅看 AI"
+        "zh-Hant": "蛋餅看 AI 頻道橫幅，台灣島裡的山海日出搭配像素蛋餅和播放鍵",
+        "en": "Channel banner for 蛋餅看 AI with a sunrise inside Taiwan’s outline, a pixel-art egg crepe and a play button"
       },
       "url": "https://www.youtube.com/@0x6ai",
       "domain": "youtube.com",
