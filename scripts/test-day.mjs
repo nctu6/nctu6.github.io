@@ -748,22 +748,28 @@ for (const lang of ["zh-Hant","en"]) {
     assert.equal(first.querySelector('time[datetime="2026-12-12"]').textContent,prefix?"December 12, 2026":"2026年12月12日");
     assert.equal(doc.querySelector(".board-heading span").textContent,group.members.length+" / "+group.goal);
   });
-  test(lang+" · Taiwan stories and AI videos open their own YouTube channels",()=>{
-    const category = filter("?category=youtube&sort=newest");
-    assert.equal(ids(category)[0],"danbing-taiwan");
-    for (const doc of [parseHTML(home).document, category, filter("?category=youtube","list")]) {
-      const work = doc.querySelector("#danbing-taiwan");
-      assert.equal(work.querySelector(".tile-link").textContent,"蛋餅看 Taiwan");
-      assert.equal(work.querySelector(".tile-link").href,"https://www.youtube.com/@0x6taiwan");
-      assert.equal(work.querySelector(".tile-extra").href,"https://www.youtube.com/watch?v=Hh7osNQqM4k");
-      assert.equal(work.querySelector(".tile-thumb img").getAttribute("src"),"/images/danbing-taiwan.webp");
+  test(lang+" · the retired Taiwan channel is unlisted and the AI channel remains available",()=>{
+    assert.doesNotMatch(home,/danbing-taiwan|0x6taiwan|Hh7osNQqM4k|蛋餅看 Taiwan/);
+    const docs = [parseHTML(home).document];
+    for (const view of ["grid","list"]) {
+      const category = filter("?category=youtube&sort=newest",view);
+      assert.deepEqual(ids(category),["danbing-ai"]);
+      assert.deepEqual(ids(filter("?q=0x6taiwan",view)),[]);
+      docs.push(category,filter("",view));
+    }
+    for (const doc of docs) {
+      assert.equal(doc.querySelector("#danbing-taiwan"),null);
+      const work = doc.querySelector("#danbing-ai");
+      assert.equal(work.querySelector(".tile-link").textContent,"蛋餅看 AI");
+      assert.equal(work.querySelector(".tile-link").href,"https://www.youtube.com/@0x6ai");
+      assert.equal(work.querySelector(".tile-extra").href,"https://www.youtube.com/shorts/wsYsjTwhZfw");
+      assert.equal(work.querySelector(".tile-thumb img").getAttribute("src"),"/images/danbing-ai.webp");
       for (const link of work.querySelectorAll("a")) {
         assert.equal(link.target,"_blank");
         assert.equal(link.getAttribute("rel"),"noopener");
       }
-      assert.equal(doc.querySelector("#danbing-ai .tile-link").href,"https://www.youtube.com/@0x6ai");
     }
-    assert.ok(existsSync(new URL("../images/danbing-taiwan.webp",import.meta.url)));
+    assert.ok(existsSync(new URL("../images/danbing-ai.webp",import.meta.url)));
   });
   test(lang+" · verified sticker examples and Connect6 career links",()=>{
     const examples = [["38814933","謝謝你"],["38720501","謝啦"],["37969860","辛苦了"]];
