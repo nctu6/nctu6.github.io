@@ -748,21 +748,27 @@ for (const lang of ["zh-Hant","en"]) {
     assert.equal(first.querySelector('time[datetime="2026-12-12"]').textContent,prefix?"December 12, 2026":"2026年12月12日");
     assert.equal(doc.querySelector(".board-heading span").textContent,group.members.length+" / "+group.goal);
   });
-  test(lang+" · the retired Taiwan channel is unlisted and the AI channel remains available",()=>{
+  test(lang+" · Taiwan stories link to the playlist on the AI channel, with the retired channel unlisted",()=>{
     assert.doesNotMatch(home,/danbing-taiwan|0x6taiwan|Hh7osNQqM4k|蛋餅看 Taiwan/);
     const docs = [parseHTML(home).document];
     for (const view of ["grid","list"]) {
       const category = filter("?category=youtube&sort=newest",view);
       assert.deepEqual(ids(category),["danbing-ai"]);
       assert.deepEqual(ids(filter("?q=0x6taiwan",view)),[]);
-      docs.push(category,filter("",view));
+      const stories = filter("?q="+encodeURIComponent(prefix ? "Taiwan stories" : "台灣故事"),view);
+      assert.ok(ids(stories).includes("danbing-ai"));
+      docs.push(category,stories,filter("",view));
     }
     for (const doc of docs) {
       assert.equal(doc.querySelector("#danbing-taiwan"),null);
       const work = doc.querySelector("#danbing-ai");
       assert.equal(work.querySelector(".tile-link").textContent,"蛋餅看 AI");
       assert.equal(work.querySelector(".tile-link").href,"https://www.youtube.com/@0x6ai");
-      assert.equal(work.querySelector(".tile-extra").href,"https://www.youtube.com/shorts/wsYsjTwhZfw");
+      assert.match(work.querySelector(".tile-summary").textContent,prefix ? /stories from Taiwan/ : /台灣故事/);
+      assert.match(work.querySelector(".tile-desc").textContent,prefix ? /Taiwan playlist/ : /台灣故事/);
+      assert.ok(work.querySelector('a.tile-extra[href="https://www.youtube.com/shorts/wsYsjTwhZfw"]'));
+      const playlist = work.querySelector('a.tile-extra[href="https://www.youtube.com/playlist?list=PLcmoNEKtezW8"]');
+      assert.match(playlist.textContent,prefix ? /Taiwan playlist/ : /「Taiwan」播放清單/);
       assert.equal(work.querySelector(".tile-thumb img").getAttribute("src"),"/images/danbing-ai.webp");
       for (const link of work.querySelectorAll("a")) {
         assert.equal(link.target,"_blank");

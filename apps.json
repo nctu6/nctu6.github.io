@@ -625,16 +625,16 @@
         "en": "蛋餅看 AI"
       },
       "tags": {
-        "zh-Hant": ["YouTube", "AI 新聞", "大型語言模型", "短影音"],
-        "en": ["YouTube", "AI news", "Large language models", "Shorts"]
+        "zh-Hant": ["YouTube", "AI 新聞", "大型語言模型", "短影音", "台灣故事"],
+        "en": ["YouTube", "AI news", "Large language models", "Shorts", "Taiwan stories"]
       },
       "summary": {
-        "zh-Hant": "台灣華語的 AI 新聞與實作教學短片",
-        "en": "AI news and hands-on tutorials in Taiwanese Mandarin"
+        "zh-Hant": "AI 新聞、實作教學與 45 秒台灣故事",
+        "en": "AI news, tutorials and 45-second stories from Taiwan"
       },
       "description": {
-        "zh-Hant": "台灣華語 AI 新聞與實作教學，首支短片介紹 Mac mini 本機推論。",
-        "en": "AI news in Taiwanese Mandarin, starting with local LLMs on Mac mini."
+        "zh-Hant": "用台灣華語解說 AI 新聞，示範如何在 Mac mini 上跑大型語言模型。「Taiwan」系列用 45 秒英文短片說台灣故事，帶你看彰化扇形車庫如何讓 49 噸的火車頭原地轉身。",
+        "en": "AI news and tutorials in Taiwanese Mandarin, including how to run an LLM on a Mac mini. The Taiwan playlist tells local stories in 45-second films with English captions. See how a 49-tonne locomotive turns around at the Changhua Roundhouse."
       },
       "extra": [
         {
@@ -642,6 +642,13 @@
           "label": {
             "zh-Hant": "觀看首支短片",
             "en": "Watch the first Short"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/playlist?list=PLcmoNEKtezW8",
+          "label": {
+            "zh-Hant": "觀看「Taiwan」播放清單",
+            "en": "Watch the Taiwan playlist"
           }
         }
       ],
