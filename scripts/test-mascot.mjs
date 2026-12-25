@@ -13,8 +13,10 @@ const SPRITES = [
 test("mascot assets stay under budget and avoid layout animation", () => {
   const js = read("mascot.js");
   const css = read("mascot.css");
+  const garden = read("mascot-garden.js");
   assert.equal(SPRITES.length, 20);
-  assert.ok(size("mascot.js") + size("mascot.css") < 32 * 1024, "mascot.js + mascot.css must stay under 32KB");
+  assert.ok(size("mascot.js") + size("mascot.css") < 56 * 1024, "mascot.js + mascot.css must stay under 56KB");
+  assert.ok(size("mascot-garden.js") < 28 * 1024, "mascot-garden.js must stay under 28KB");
   let webp = 0;
   for (const name of SPRITES) {
     const path = "assets/mascot/" + name;
@@ -35,6 +37,9 @@ test("mascot assets stay under budget and avoid layout animation", () => {
   assert.match(js, /問我 0x6\.ai 作品的事！/);
   assert.match(js, /Ask me about 0x6\.ai!/);
   assert.match(js, /0x6\.aiの作品を聞いてね！/);
+  assert.match(js, /後花園/);
+  assert.match(js, /Garden/);
+  assert.match(js, /お庭/);
   assert.match(js, /sessionStorage/);
   assert.match(js, /localStorage/);
   assert.match(js, /visibilitychange/);
@@ -55,11 +60,18 @@ test("mascot assets stay under budget and avoid layout animation", () => {
   assert.match(js, /pounce/);
   assert.match(js, /meetup/);
   assert.match(js, /chase/);
+  assert.match(js, /perch/);
   assert.match(js, /zZz/);
   assert.match(js, /pointerdown/);
   assert.match(js, /pointermove/);
-  assert.match(js, /,380\)/);
+  assert.match(js, /380/);
   assert.match(js, /walk1.*walk2.*walk3.*walk2/);
+  assert.match(js, /getBoundingClientRect/);
+  assert.match(js, /180/);
+  assert.match(js, /popular-card/);
+  assert.match(js, /work-tile/);
+  assert.match(js, /mascot-garden\.js\?v=mascot6/);
+  assert.match(js, /translate3d/);
   assert.doesNotMatch(js, /"walk"===.*pose\?"idle"/);
   assert.doesNotMatch(js, /requestAnimationFrame/);
   assert.doesNotMatch(js, /<svg /);
@@ -90,17 +102,34 @@ test("mascot assets stay under budget and avoid layout animation", () => {
   assert.match(css, /translate3d\(0,-28px,0\)/);
   assert.match(css, /scale\(1\.16\)/);
   assert.match(css, /scaleY\(0\.92\)/);
+  assert.match(css, /mascot-garden-btn/);
+  assert.match(css, /mascot-tuft/);
+  assert.match(css, /mascot-fly/);
   assert.doesNotMatch(css, /backdrop-filter/);
   assert.match(js, /pointer: coarse/);
   assert.match(js, /hover: hover/);
   assert.match(js, /pointerType/);
-  assert.match(js, /1100\+300\*Math\.random\(\)/);
-  assert.match(js, /2800\+2e3\*Math\.random\(\)/);
-  assert.match(js, /\/mascot\.css\?v=mascot5/);
+  assert.match(js, /1100 \+ 300 \* Math\.random\(\)/);
+  assert.match(js, /2800 \+ 2e3 \* Math\.random\(\)/);
+  assert.match(js, /\/mascot\.css\?v=mascot6/);
   assert.doesNotMatch(js, /classList\.contains\("is-on"\)/);
   assert.doesNotMatch(js, /matches\?0/);
   assert.doesNotMatch(css, /prefers-reduced-motion:reduce\)\{\s*\.mascot-cat/);
   assert.match(css, /prefers-reduced-motion:reduce\)\{\s*\.mascot-art/);
+  assert.match(garden, /返回作品集/);
+  assert.match(garden, /Back/);
+  assert.match(garden, /戻る/);
+  assert.match(garden, /丟毛線球/);
+  assert.match(garden, /Toss Yarn/);
+  assert.match(garden, /毛糸玉/);
+  assert.match(garden, /data-plat="ground"/);
+  assert.match(garden, /data-plat="fence"/);
+  assert.match(garden, /data-plat="tree1"/);
+  assert.match(garden, /garden-yarn/);
+  assert.match(garden, /<svg /);
+  assert.match(garden, /Escape|close/);
+  assert.doesNotMatch(garden, /requestAnimationFrame/);
+  assert.doesNotMatch(garden, /transition:[^;}]*\b(left|top|width|height)\b/);
 });
 
 test("homepages lazy-load the mascot after window.load", () => {
@@ -109,15 +138,21 @@ test("homepages lazy-load the mascot after window.load", () => {
     const { document } = parseHTML(html);
     assert.equal(document.body.dataset.page, "index");
     assert.match(html, /requestIdleCallback/);
-    assert.match(html, /\/mascot\.js\?v=mascot5/);
-    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot5"]'), null);
+    assert.match(html, /\/mascot\.js\?v=mascot6/);
+    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot6"]'), null);
     assert.ok(document.getElementById("portfolio-snapshot"));
+    assert.ok(document.querySelector(".popular-card"));
+    assert.ok(document.querySelector(".work-tile"));
+    assert.ok(document.querySelector(".timebar"));
+    assert.ok(document.querySelector(".moment-copy"));
   }
 });
 
 test("mascot.js parses and exposes both cats plus local quick actions", () => {
   const js = read("mascot.js");
+  const garden = read("mascot-garden.js");
   assert.doesNotThrow(() => new Function(js));
+  assert.doesNotThrow(() => new Function(garden));
   assert.match(js, /data-cat="black"/);
   assert.match(js, /data-cat="white"/);
   assert.match(js, /qGame/);

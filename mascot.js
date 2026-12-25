@@ -1,1 +1,883 @@
-(()=>{const t="0x6-mascot-sleep",e="0x6-mascot-hello",a="0x6-mascot-chat",s=["idle","walk1","walk2","walk3","jump","happy","sleep","play","purr","blep"],o=["walk1","walk2","walk3","walk2"],i=[{pose:"purr",icons:["♥","♪"]},{pose:"happy",icons:["✨","♥"]},{pose:"play",icons:["🐾","！"]},{pose:"blep",icons:["♡","？"]}],n=["stroll","pounce","nap","meetup","chase","blep"],c={"zh-Hant":{black:"黑貓",white:"白貓",newsHint:"點我看最新 X AI 熱門新聞",chatHint:"問我 0x6.ai 作品的事！",sleep:"讓貓咪休息",wake:"叫醒貓咪",newsTitle:"X AI 熱門新聞",chatTitle:"問問白貓",close:"關閉",openPost:"在 X 查看原文",loading:"載入中…",newsFail:"暫時無法取得新聞。",likes:"喜歡",reposts:"轉發",send:"送出",placeholder:"問一件 0x6.ai 的事…",quota:"今日剩餘 {n} / {limit} 次",quotaOut:"今天的提問次數用完了，明天再來找我吧。",chatFail:"暫時無法回覆，請稍後再試。",tooLong:"請縮短到 200 字以內。",qGame:"推薦一個好玩的遊戲或工具",qBlog:"AI 實作筆記",qLine:"LINE 貼圖",qMail:"聯絡開發者",aGame:"可以先試試「{name}」：{summary} {url}",aBlog:"AI 實作筆記：https://blog.0x6.ai/",aLine:"LINE 貼圖：{url}",aMail:"聯絡：support@0x6.ai"},en:{black:"Black cat",white:"White cat",newsHint:"Tap for top X AI news",chatHint:"Ask me about 0x6.ai!",sleep:"Let the cats rest",wake:"Wake the cats",newsTitle:"Top X AI news",chatTitle:"Ask the white cat",close:"Close",openPost:"Open original post",loading:"Loading…",newsFail:"News is unavailable right now.",likes:"likes",reposts:"reposts",send:"Send",placeholder:"Ask about 0x6.ai…",quota:"{n} / {limit} questions left today",quotaOut:"That's all for today's questions. Come back tomorrow.",chatFail:"I can't reply right now. Please try again later.",tooLong:"Please keep it under 200 characters.",qGame:"Recommend a fun game or tool",qBlog:"Hands-on AI notes",qLine:"LINE stickers",qMail:"Contact the developer",aGame:"Try “{name}”: {summary} {url}",aBlog:"Hands-on AI Notes: https://blog.0x6.ai/",aLine:"LINE stickers: {url}",aMail:"Email: support@0x6.ai"},ja:{black:"黒猫",white:"白猫",newsHint:"最新のX AI人気ニュース",chatHint:"0x6.aiの作品を聞いてね！",sleep:"猫を休ませる",wake:"猫を起こす",newsTitle:"XのAI人気ニュース",chatTitle:"白猫に聞く",close:"閉じる",openPost:"元の投稿を開く",loading:"読み込み中…",newsFail:"ニュースを取得できません。",likes:"いいね",reposts:"リポスト",send:"送信",placeholder:"0x6.aiについて聞く…",quota:"本日の残り {n} / {limit} 回",quotaOut:"本日の質問回数を使い切りました。また明日どうぞ。",chatFail:"いま返事ができません。しばらくしてからどうぞ。",tooLong:"200文字以内にしてください。",qGame:"楽しいゲームやツールを勧めて",qBlog:"AI実践ノート",qLine:"LINEスタンプ",qMail:"開発者に連絡",aGame:"「{name}」をどうぞ：{summary} {url}",aBlog:"AI実践ノート：https://blog.0x6.ai/",aLine:"LINEスタンプ：{url}",aMail:"メール：support@0x6.ai"}},r=t=>`<button class="mascot-cat ${t}" type="button" data-cat="${t}" data-pose="idle"><span class="mascot-bubble"></span><span class="mascot-heart" aria-hidden="true">♥</span><span class="mascot-mood" aria-hidden="true"></span><span class="mascot-art">${s.map(e=>((t,e)=>`<img class="mascot-sprite" data-pose="${e}" src="/assets/mascot/${t}-${e}.webp" alt="" width="192" height="192" decoding="async" draggable="false">`)(t,e)).join("")}</span></button>`,l=()=>{const t=window.I18n&&I18n.lang||document.body.dataset.fixedLang||document.documentElement.lang||"zh-Hant";return c[t]?t:String(t).startsWith("zh")?"zh-Hant":String(t).startsWith("ja")?"ja":"en"},d=t=>c[l()][t],p=matchMedia("(prefers-reduced-motion: reduce)"),m=matchMedia("(max-width: 639px)"),u=matchMedia("(pointer: coarse)"),h=matchMedia("(hover: hover)"),b=(t,e,a)=>{try{return void 0===a?t.getItem(e):t.setItem(e,a)}catch{}},w=t=>t&&"object"==typeof t?t[l()]||t.en||t["zh-Hant"]||"":t||"",y=t=>String(t).replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[t])),k=(t,e)=>t+Math.random()*(e-t),g=t=>t[Math.floor(Math.random()*t.length)],f=t=>"black"===t?"white":"black";function x(){if(document.querySelector(".mascot-root"))return;const s=document.createElement("div");s.className="mascot-root",s.innerHTML=`<div class="mascot-strip">\n<button class="mascot-toggle" type="button"></button>\n${r("black")}${r("white")}\n<div class="mascot-party" aria-hidden="true"><span>♥</span><span>✨</span><span>♥</span></div>\n</div>\n<section class="mascot-panel" data-panel="news" hidden><header><h2></h2><button class="mascot-close" type="button">×</button></header><div class="mascot-body"></div></section>\n<section class="mascot-panel" data-panel="chat" hidden><header><h2></h2><button class="mascot-close" type="button">×</button></header><div class="mascot-body"><div class="mascot-quick"></div><div class="mascot-log"></div></div><p class="mascot-quota" hidden></p><form class="mascot-form"><input maxlength="200" autocomplete="off"><button class="mascot-send" type="submit"></button></form></section>`,document.body.appendChild(s);const c={black:s.querySelector('[data-cat="black"]'),white:s.querySelector('[data-cat="white"]')},x=s.querySelector(".mascot-toggle"),v=s.querySelector(".mascot-party"),q=s.querySelector('[data-panel="news"]'),T=s.querySelector('[data-panel="chat"]'),L=()=>m.matches?68:88,M=()=>Math.max(8,innerWidth-L()-8),S=t=>Math.max(8,Math.min(M(),t)),E={black:{x:72,face:1,pose:"idle",walking:!1,gait:0},white:{x:240,face:-1,pose:"idle",walking:!1,gait:0},asleep:"1"===b(localStorage,t),paused:document.hidden,busy:!1,petting:!1,timer:0,fadeTimer:0,clickTimer:0,wait:0,petTimer:0,inviteTimer:0,gen:0,cycle:0,lastAct:"",quota:null,step:{black:0,white:0},hop:{black:0,white:0},hopWait:{black:0,white:0},arrive:{black:0,white:0},tapAt:0,tapId:"",pettedAt:0,petCool:{black:0,white:0},lastPet:{black:"",white:""},petStreak:{black:0,white:0}};E.white.x=S(Math.max(m.matches?200:160,.48*innerWidth));const I=t=>{const e=c[t].querySelector(".mascot-bubble"),a=Math.min(220,innerWidth-24);let s=0;E[t].x+a>innerWidth-8&&(s=innerWidth-8-a-E[t].x),E[t].x+s<8&&(s=8-E[t].x),e.style.setProperty("--bx",s+"px")},A=t=>{const e=c[t],a=E[t];e.style.setProperty("--x",a.x+"px"),e.style.setProperty("--face",String(a.face)),e.dataset.pose=a.pose,I(t)},C=(t,e)=>{E[t].pose=e,c[t].dataset.pose=e},z=t=>{clearInterval(E.step[t]),E.step[t]=0},H=t=>{clearTimeout(E.hop[t]),clearTimeout(E.hopWait[t]),clearTimeout(E.arrive[t]),E.hop[t]=0,E.hopWait[t]=0,E.arrive[t]=0,c[t].classList.remove("is-leap","is-land")},W=t=>{E[t].walking=!1,z(t),H(t),C(t,"idle")},N=(t,e)=>{clearTimeout(E.arrive[t]),E.arrive[t]=setTimeout(()=>{E.arrive[t]=0,E.hopWait[t]||W(t),A(t)},e)},P=t=>new Promise(e=>{E.wait=setTimeout(e,t)}),$=()=>k(32,44),j=(t,e,a)=>{const s=S(e),i=Math.abs(s-E[t].x);if(i<2)return W(t),A(t),0;E[t].face=s>=E[t].x?1:-1,E[t].x=s;const n=Math.max(.5,i/a);return c[t].style.transitionDuration=n+"s",((t,e)=>{z(t),H(t),E[t].walking=!0,E[t].gait=0;const a=e>=52?140:190,s=()=>{E.paused||E.asleep||!E[t].walking||(C(t,o[E[t].gait%4]),E[t].gait+=1)};s(),E.step[t]=setInterval(s,a)})(t,a),A(t),N(t,1e3*n),1e3*n},B=(t,e)=>{const a=S(e);return Math.abs(a-E[t].x)<2?(W(t),A(t),0):(z(t),H(t),E[t].walking=!1,E[t].face=a>=E[t].x?1:-1,E[t].x=a,C(t,"jump"),c[t].classList.add("is-leap"),c[t].style.transitionDuration="0.52s",A(t),E.hop[t]=setTimeout(()=>{c[t].classList.remove("is-leap"),c[t].classList.add("is-land"),E.hop[t]=setTimeout(()=>{c[t].classList.remove("is-land"),E.hop[t]=0},120)},520),N(t,640),640)},O=(t,e,a,s)=>{const o=S(e),i=Math.abs(o-E[t].x);if(i<2)return W(t),A(t),0;if(!1!==s&&i>=48&&Math.random()<.22){const e=Math.min(i,k(60,110)),s=E[t].x+(o>=E[t].x?e:-e),n=B(t,s),c=Math.abs(o-S(s));if(c<2)return n;const r=Math.max(500,1e3*c/a);return clearTimeout(E.arrive[t]),E.arrive[t]=0,E.hopWait[t]=setTimeout(()=>{E.hopWait[t]=0,E.paused||E.asleep||j(t,o,a)},n),n+r}return j(t,e,a)},X=()=>{const t=E.black.x<=E.white.x?"black":"white",e=f(t);E[t].face=1,E[e].face=-1,A("black"),A("white")},D=(t,e,a)=>{const s=c[t];s.querySelector(".mascot-mood").textContent=e,s.classList.remove("is-mood","is-zzz"),s.offsetWidth,s.classList.add(a?"is-zzz":"is-mood")},F=()=>{for(const t of["black","white"])c[t].classList.remove("is-mood","is-zzz","is-heart"),c[t].querySelector(".mascot-mood").textContent=""},G=()=>{c.black.setAttribute("aria-label",d("black")+" · "+d("newsHint")),c.white.setAttribute("aria-label",d("white")+" · "+d("chatHint")),c.black.querySelector(".mascot-bubble").textContent=d("newsHint"),c.white.querySelector(".mascot-bubble").textContent=d("chatHint"),x.setAttribute("aria-label",E.asleep?d("wake"):d("sleep")),x.textContent=E.asleep?"☀":"☾",q.querySelector("h2").textContent=d("newsTitle"),T.querySelector("h2").textContent=d("chatTitle"),q.querySelector(".mascot-close").setAttribute("aria-label",d("close")),T.querySelector(".mascot-close").setAttribute("aria-label",d("close")),T.querySelector("input").placeholder=d("placeholder"),T.querySelector(".mascot-send").textContent=d("send"),T.querySelector(".mascot-quick").replaceChildren(...["qGame","qBlog","qLine","qMail"].map((t,e)=>{const a=document.createElement("button");return a.type="button",a.dataset.quick=String(e),a.textContent=d(t),a})),I("black"),I("white")},_=()=>{q.hidden=!0,T.hidden=!0},J=()=>{c.black.querySelector(".mascot-bubble").classList.remove("is-on"),c.white.querySelector(".mascot-bubble").classList.remove("is-on")},U=()=>{clearTimeout(E.timer),clearTimeout(E.wait),clearTimeout(E.petTimer),clearTimeout(E.inviteTimer),E.timer=0,E.wait=0,z("black"),z("white"),H("black"),H("white"),clearTimeout(E.arrive.black),clearTimeout(E.arrive.white),E.arrive.black=E.arrive.white=0,E.black.walking=E.white.walking=!1,E.gen+=1,E.busy=!1,E.petting=!1},R=t=>t===E.gen&&!E.paused&&!E.asleep,Y=async(t,e)=>(e&&await P(e+40),!!R(t)&&(W("black"),W("white"),!0)),Z=t=>{const e=Date.now();if(e<E.petCool[t])return;E.petCool[t]=e+420,E.pettedAt=e,J(),clearTimeout(E.clickTimer),U(),E.petting=!0,E.busy=!0;const a=(t=>{const e=E.lastPet[t],a=i.filter(t=>t.pose!==e);return g(a.length?a:i)})(t);E.lastPet[t]=a.pose,W(t),C(t,a.pose),c[t].querySelector(".mascot-heart").textContent="♥"===a.icons[0]||"♡"===a.icons[0]?a.icons[0]:"♥",D(t,g(a.icons)),"happy"!==a.pose&&"purr"!==a.pose||(c[t].classList.remove("is-heart"),c[t].offsetWidth,c[t].classList.add("is-heart")),E.petStreak[t]+=1,E.petStreak[f(t)]=0,E.petStreak[t]>=2&&(t=>{const e=f(t),a=.92*L(),s=S(E[t].x+(E[e].x<=E[t].x?-a:a)),o=Math.random()<.5?"play":"blep";O(e,s,$()),E.inviteTimer=setTimeout(()=>{E.paused||E.asleep||(W(e),E[e].face=E[t].x>=E[e].x?1:-1,A(e),C(e,o),D(e,"play"===o?"🐾":"？"),E.inviteTimer=setTimeout(()=>{E[e].pose===o&&W(e),c[e].classList.remove("is-mood")},1600))},900)})(t),E.petTimer=setTimeout(()=>{c[t].classList.remove("is-heart","is-mood"),E[t].pose===a.pose&&W(t),E.petting=!1,E.busy=!1,ot()},2e3)},K=e=>{E.asleep=e,b(localStorage,t,e?"1":"0"),c.black.hidden=c.white.hidden=e,e&&(_(),U()),G(),e||ot()},Q=()=>{try{return JSON.parse(b(sessionStorage,a)||"[]")}catch{return[]}},V=()=>{T.querySelector(".mascot-log").replaceChildren(...Q().map(t=>{const e=document.createElement("div");return e.className="mascot-msg "+t.role,e.textContent=t.content,e}))},tt=t=>{E.quota=t||E.quota;const e=T.querySelector(".mascot-quota");E.quota?(e.hidden=!1,e.textContent=d("quota").replace("{n}",String(E.quota.remaining)).replace("{limit}",String(E.quota.limit))):e.hidden=!0},et=(t,e)=>{const s=Q();s.push({role:t,content:e}),b(sessionStorage,a,JSON.stringify(s.slice(-4))),V()},at=async(t,e,a)=>{const s=Math.random()<.45?2:1;let o=0;for(let a=0;a<s;a++)if(o=B(e,S(E[e].x+E[e].face*k(60,110))),a<s-1&&(clearTimeout(E.arrive[e]),E.arrive[e]=0,await P(o),!R(t)))return 0;return a&&D(e,a),o},st=async()=>{if(E.paused||E.asleep||E.busy||E.petting)return;const t=E.gen,e=(()=>{if(0===E.cycle)return"stroll";const t=n.filter(t=>t!==E.lastAct);return g(t)})();E.busy=!0,E.cycle+=1,E.lastAct=e,F(),v.classList.remove("is-on");try{"stroll"===e?await(async t=>{const e=Math.random()<.5?"black":"white",a=8+Math.random()*(M()-8),s=O(e,a,$());Math.random()<.45&&O(f(e),8+Math.random()*(M()-8),$()),await Y(t,s)&&await(async(t,e)=>{E[e].face=-E[e].face,A(e),await P(420),R(t)&&(E[e].face=-E[e].face,A(e))})(t,e)})(t):"pounce"===e?await(async t=>{const e=Math.random()<.5?"black":"white";if(W(e),C(e,"play"),D(e,Math.random()<.5?"🐾":"！"),await P(900),!R(t))return;const a=await at(t,e,Math.random()<.5?"happy":"");await Y(t,a)&&(C(e,Math.random()<.5?"happy":"play"),await P(700),R(t)&&(W(e),F()))})(t):"nap"===e?await(async t=>{const e=Math.random()<.5;if(e){const e=E.black.x<=E.white.x,a=S(Math.min(E.black.x,E.white.x,M()-.9*L())),s=O(e?"black":"white",a,$()),o=O(e?"white":"black",a+.86*L(),$());if(!await Y(t,Math.max(s,o)))return;E.black.face=E.white.face=1,A("black"),A("white")}const a=e?["black","white"]:[Math.random()<.5?"black":"white"];for(const t of a)W(t),C(t,"sleep"),D(t,"zZz",!0);if(await P(k(4e3,6e3)),R(t)){for(const t of a)W(t);F()}})(t):"meetup"===e?await(async t=>{const e=Math.random()<.5?"black":"white",a=f(e),s=.78*L(),o=E[e].x<=E[a].x?-1:1;let i=S(E[a].x+o*s);Math.abs(i-E[a].x)<.6*s&&(i=S(E[a].x-o*s));const n=O(e,i,$());if(!await Y(t,n))return;X();const c=Math.random()<.5?"happy":"purr";C("black",c),C("white",c),D("black","happy"===c?"✨":"♥"),D("white","happy"===c?"♥":"✨"),(()=>{const t=(E.black.x+E.white.x)/2+L()/2;v.style.setProperty("--x",t+"px"),v.classList.remove("is-on"),v.offsetWidth,v.classList.add("is-on"),setTimeout(()=>v.classList.remove("is-on"),1300)})(),await P(1800),R(t)&&(W("black"),W("white"),F())})(t):"chase"===e?await(async t=>{const e=Math.random()<.5?"black":"white",a=f(e);if(W(e),C(e,"play"),D(e,"🐾"),await P(520),!R(t))return;const s=Math.random()<.5?8:M(),o=E[e].x+(s-E[e].x)*k(.42,.68);let i=0;if(i=Math.random()<.55?await at(t,e):O(e,o,k(58,74)),await P(280),!R(t))return;const n=(Math.random()<.55?E[e].x:o)+(E[e].face>0?-.78*L():.78*L()),c=O(a,n,$());if(!await Y(t,Math.max(i-280,c)))return;X();const r=Math.random()<.5?"happy":"blep";C(e,r),C(a,r),D(e,"happy"===r?"✨":"♡"),D(a,"happy"===r?"♥":"？"),await P(1500),R(t)&&(W("black"),W("white"),F())})(t):await(async t=>{const e=Math.random()<.5?"black":"white";W("black"),W("white"),X(),C(e,"blep"),D(e,Math.random()<.5?"♡":"？"),await P(1800),R(t)&&(W(e),F())})(t)}finally{t===E.gen&&(E.busy=!1)}},ot=()=>{if(clearTimeout(E.timer),E.timer=0,E.paused||E.asleep||E.petting)return;const t=E.cycle?2800+2e3*Math.random():1100+300*Math.random();E.timer=setTimeout(async()=>{await st(),ot()},t)},it=t=>{E.paused=t,s.classList.toggle("is-paused",t),t?U():ot()};s.addEventListener("click",t=>{if(t.target.closest(".mascot-toggle"))return void K(!E.asleep);if(t.target.closest(".mascot-close"))return void _();const e=t.target.closest("[data-quick]");if(e)return void et("assistant",(t=>{const e=(()=>{const t=document.getElementById("portfolio-snapshot");if(!t)return null;try{return JSON.parse(t.textContent)}catch{return null}})(),a=e&&e.catalog&&e.catalog.apps||[];if(0===t){const t=a.find(t=>"game"===t.id)||a.find(t=>"game"===t.category)||a[0];return d("aGame").replace("{name}",w(t&&t.name)||"0x6.ai").replace("{summary}",w(t&&t.summary)||"").replace("{url}",(s=t)?"{LINE}"===s.url?"https://store.line.me/stickershop/author/5344394/"+("zh-Hant"===l()?"zh-Hant":"en"):s.localizedUrl&&(s.localizedUrl[l()]||s.localizedUrl.en)||s.url:"https://0x6.ai/")}var s;if(1===t)return d("aBlog");if(2===t){const t=e&&e.stickers&&e.stickers[0];return d("aLine").replace("{url}",t&&t.href||"https://store.line.me/stickershop/author/5344394/"+("zh-Hant"===l()?"zh-Hant":"en"))}return d("aMail")})(Number(e.dataset.quick)));const a=t.target.closest(".mascot-cat");a&&(t=>{const e=Date.now();if(!(e-E.pettedAt<520)){if(J(),e-E.tapAt<340&&E.tapId===t)return clearTimeout(E.clickTimer),E.tapAt=0,void Z(t);E.tapAt=e,E.tapId=t,clearTimeout(E.clickTimer),E.clickTimer=setTimeout(()=>{"black"===t?(async()=>{_(),q.hidden=!1;const t=q.querySelector(".mascot-body");t.textContent=d("loading");try{const e=await fetch("https://mascot.0x6.ai/api/ai-news?lang="+encodeURIComponent(l())),a=await e.json();if(!a.ok||!a.post)throw new Error("news");const s=a.post,o=s.created_at?new Date(s.created_at).toLocaleString("zh-Hant"===l()?"zh-TW":l()):"";t.replaceChildren();const i=document.createElement("p");i.textContent=s.summary||s.text||"";const n=document.createElement("div");n.className="mascot-meta",n.innerHTML=`<span>@${y(s.username||"")}</span><span class="mascot-badge">♥ ${s.like_count??0} ${d("likes")} · ↻ ${s.retweet_count??0} ${d("reposts")}</span><span>${y(o)}</span>`;const c=document.createElement("a");c.href=s.url||"#",c.target="_blank",c.rel="noopener",c.textContent=d("openPost"),t.append(i,n,c)}catch{t.textContent=d("newsFail")}})():(_(),T.hidden=!1,V(),tt(E.quota),T.querySelector("input").focus())},280)}})(a.dataset.cat)}),s.addEventListener("dblclick",t=>{const e=t.target.closest(".mascot-cat");e&&(t.preventDefault(),clearTimeout(E.clickTimer),E.tapAt=0,Z(e.dataset.cat))});for(const t of["black","white"]){const a=c[t];let s=null,o=0;const i={x:0,dir:0,flips:0,dist:0,cool:0},n=()=>{i.x=0,i.dir=0,i.flips=0,i.dist=0};a.addEventListener("pointerdown",e=>{s={x:e.clientX,y:e.clientY,petted:!1},clearTimeout(o),o=setTimeout(()=>{s&&!s.petted&&(s.petted=!0,Z(t))},380);try{a.setPointerCapture(e.pointerId)}catch{}}),a.addEventListener("pointermove",e=>{if(s){const a=e.clientX-s.x,i=e.clientY-s.y;return Math.hypot(a,i)>10&&clearTimeout(o),void(!s.petted&&Math.abs(a)>16&&Math.abs(a)>=Math.abs(i)&&(s.petted=!0,Z(t)))}if("mouse"!==e.pointerType||e.buttons)return;const a=e.clientX;if(!i.x)return void(i.x=a);const c=a-i.x;if(Math.abs(c)<3)return;const r=c>0?1:-1;i.dir&&r!==i.dir&&(i.flips+=1),i.dir=r,i.dist+=Math.abs(c),i.x=a;const l=Date.now();i.flips>=1&&i.dist>28&&l>i.cool&&(i.cool=l+780,n(),Z(t))});const r=()=>{clearTimeout(o),s=null};a.addEventListener("pointerup",r),a.addEventListener("pointercancel",r),a.addEventListener("pointerleave",()=>{s||n()}),a.addEventListener("pointerenter",e=>{h.matches&&"mouse"===e.pointerType&&(I(t),a.querySelector(".mascot-bubble").classList.add("is-on"))}),a.addEventListener("pointerleave",()=>{"1"===b(sessionStorage,e)&&a.querySelector(".mascot-bubble").classList.remove("is-on")})}T.querySelector("form").addEventListener("submit",t=>{t.preventDefault();const e=T.querySelector("input").value;e.length>200?et("assistant",d("tooLong")):(async t=>{const e=t.trim().slice(0,200);if(e){et("user",e),T.querySelector("input").value="";try{const t=await fetch("https://mascot.0x6.ai/api/chat",{method:"POST",credentials:"include",headers:{"content-type":"application/json"},body:JSON.stringify({message:e,lang:l(),history:Q().slice(0,-1).slice(-4)})}),a=await t.json();if(a.quota&&tt(a.quota),429===t.status||"quota_exceeded"===a.error)return void et("assistant",d("quotaOut"));if(!a.ok)throw new Error("chat");et("assistant",a.reply||"")}catch{et("assistant",d("chatFail"))}}})(e)}),document.addEventListener("visibilitychange",()=>it(document.hidden)),addEventListener("resize",()=>{E.black.x=S(E.black.x),E.white.x=S(E.white.x),A("black"),A("white"),ot()}),m.addEventListener("change",()=>{A("black"),A("white")}),p.addEventListener("change",ot),u.matches&&(s.dataset.coarse="1"),document.addEventListener("keydown",t=>{"Escape"===t.key&&_()}),window.I18n&&I18n.onApply(G),G(),A("black"),A("white"),K(E.asleep),E.paused&&it(!0),setTimeout(()=>{E.asleep||"1"===b(sessionStorage,e)||(I("black"),I("white"),c.black.querySelector(".mascot-bubble").classList.add("is-on"),c.white.querySelector(".mascot-bubble").classList.add("is-on"),b(sessionStorage,e,"1"),clearTimeout(E.fadeTimer),E.fadeTimer=setTimeout(J,6e3))},1200)}const v=()=>{(window.requestIdleCallback||(t=>setTimeout(t,1)))(()=>{for(const t of["black","white"])for(const e of s){const a=new Image;a.decoding="async",a.src="/assets/mascot/"+t+"-"+e+".webp"}if(document.querySelector('link[href^="/mascot.css"]'))return void x();const t=document.createElement("link");t.rel="stylesheet",t.href="/mascot.css?v=mascot5",t.onload=x,t.onerror=x,document.head.appendChild(t)},{timeout:2e3})};"complete"===document.readyState?v():addEventListener("load",v,{once:!0})})();
+(() => {
+  const SLEEP_KEY = "0x6-mascot-sleep";
+  const HELLO_KEY = "0x6-mascot-hello";
+  const CHAT_KEY = "0x6-mascot-chat";
+  const POSES = ["idle", "walk1", "walk2", "walk3", "jump", "happy", "sleep", "play", "purr", "blep"];
+  const GAIT = ["walk1", "walk2", "walk3", "walk2"];
+  const PETS = [
+    { pose: "purr", icons: ["♥", "♪"] },
+    { pose: "happy", icons: ["✨", "♥"] },
+    { pose: "play", icons: ["🐾", "！"] },
+    { pose: "blep", icons: ["♡", "？"] },
+  ];
+  const ACTS = ["stroll", "pounce", "nap", "meetup", "chase", "blep", "perch", "firefly"];
+  const LEDGES = ".popular-card, .works-grid:not(.is-list) .work-tile, .timebar, .moment-copy, .contact-panel, .maker";
+  const I18N = {
+    "zh-Hant": {
+      black: "黑貓", white: "白貓", newsHint: "點我看最新 X AI 熱門新聞", chatHint: "問我 0x6.ai 作品的事！",
+      sleep: "讓貓咪休息", wake: "叫醒貓咪", garden: "後花園", newsTitle: "X AI 熱門新聞", chatTitle: "問問白貓",
+      close: "關閉", openPost: "在 X 查看原文", loading: "載入中…", newsFail: "暫時無法取得新聞。",
+      likes: "喜歡", reposts: "轉發", send: "送出", placeholder: "問一件 0x6.ai 的事…",
+      quota: "今日剩餘 {n} / {limit} 次", quotaOut: "今天的提問次數用完了，明天再來找我吧。",
+      chatFail: "暫時無法回覆，請稍後再試。", tooLong: "請縮短到 200 字以內。",
+      qGame: "推薦一個好玩的遊戲或工具", qBlog: "AI 實作筆記", qLine: "LINE 貼圖", qMail: "聯絡開發者",
+      aGame: "可以先試試「{name}」：{summary} {url}", aBlog: "AI 實作筆記：https://blog.0x6.ai/",
+      aLine: "LINE 貼圖：{url}", aMail: "聯絡：support@0x6.ai",
+    },
+    en: {
+      black: "Black cat", white: "White cat", newsHint: "Tap for top X AI news", chatHint: "Ask me about 0x6.ai!",
+      sleep: "Let the cats rest", wake: "Wake the cats", garden: "Garden", newsTitle: "Top X AI news", chatTitle: "Ask the white cat",
+      close: "Close", openPost: "Open original post", loading: "Loading…", newsFail: "News is unavailable right now.",
+      likes: "likes", reposts: "reposts", send: "Send", placeholder: "Ask about 0x6.ai…",
+      quota: "{n} / {limit} questions left today", quotaOut: "That's all for today's questions. Come back tomorrow.",
+      chatFail: "I can't reply right now. Please try again later.", tooLong: "Please keep it under 200 characters.",
+      qGame: "Recommend a fun game or tool", qBlog: "Hands-on AI notes", qLine: "LINE stickers", qMail: "Contact the developer",
+      aGame: "Try “{name}”: {summary} {url}", aBlog: "Hands-on AI Notes: https://blog.0x6.ai/",
+      aLine: "LINE stickers: {url}", aMail: "Email: support@0x6.ai",
+    },
+    ja: {
+      black: "黒猫", white: "白猫", newsHint: "最新のX AI人気ニュース", chatHint: "0x6.aiの作品を聞いてね！",
+      sleep: "猫を休ませる", wake: "猫を起こす", garden: "お庭", newsTitle: "XのAI人気ニュース", chatTitle: "白猫に聞く",
+      close: "閉じる", openPost: "元の投稿を開く", loading: "読み込み中…", newsFail: "ニュースを取得できません。",
+      likes: "いいね", reposts: "リポスト", send: "送信", placeholder: "0x6.aiについて聞く…",
+      quota: "本日の残り {n} / {limit} 回", quotaOut: "本日の質問回数を使い切りました。また明日どうぞ。",
+      chatFail: "いま返事ができません。しばらくしてからどうぞ。", tooLong: "200文字以内にしてください。",
+      qGame: "楽しいゲームやツールを勧めて", qBlog: "AI実践ノート", qLine: "LINEスタンプ", qMail: "開発者に連絡",
+      aGame: "「{name}」をどうぞ：{summary} {url}", aBlog: "AI実践ノート：https://blog.0x6.ai/",
+      aLine: "LINEスタンプ：{url}", aMail: "メール：support@0x6.ai",
+    },
+  };
+
+  const catMarkup = (id) =>
+    `<button class="mascot-cat ${id}" type="button" data-cat="${id}" data-pose="idle"><span class="mascot-bubble"></span><span class="mascot-heart" aria-hidden="true">♥</span><span class="mascot-mood" aria-hidden="true"></span><span class="mascot-art">${POSES.map((pose) => `<img class="mascot-sprite" data-pose="${pose}" src="/assets/mascot/${id}-${pose}.webp" alt="" width="192" height="192" decoding="async" draggable="false">`).join("")}</span></button>`;
+
+  const lang = () => {
+    const value = (window.I18n && I18n.lang) || document.body.dataset.fixedLang || document.documentElement.lang || "zh-Hant";
+    return I18N[value] ? value : String(value).startsWith("zh") ? "zh-Hant" : String(value).startsWith("ja") ? "ja" : "en";
+  };
+  const t = (key) => I18N[lang()][key];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const mobile = matchMedia("(max-width: 639px)");
+  const coarse = matchMedia("(pointer: coarse)");
+  const hoverable = matchMedia("(hover: hover)");
+  const store = (storage, key, value) => {
+    try { return value === undefined ? storage.getItem(key) : storage.setItem(key, value); } catch {}
+  };
+  const loc = (value) => (value && typeof value === "object" ? value[lang()] || value.en || value["zh-Hant"] || "" : value || "");
+  const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  const other = (id) => (id === "black" ? "white" : "black");
+
+  function boot() {
+    if (document.querySelector(".mascot-root")) return;
+    const root = document.createElement("div");
+    root.className = "mascot-root";
+    root.innerHTML = `<div class="mascot-stage">
+<div class="mascot-ambience" aria-hidden="true"><span class="mascot-tuft left"><i></i><i></i><i></i><i></i></span><span class="mascot-tuft right"><i></i><i></i><i></i><i></i></span><span class="mascot-fly"></span><span class="mascot-fly b"></span></div>
+<button class="mascot-toggle" type="button"></button>
+<button class="mascot-garden-btn" type="button">🌿</button>
+${catMarkup("black")}${catMarkup("white")}
+<div class="mascot-party" aria-hidden="true"><span>♥</span><span>✨</span><span>♥</span></div>
+<div class="mascot-safe" aria-hidden="true"></div>
+</div>
+<section class="mascot-panel" data-panel="news" hidden><header><h2></h2><button class="mascot-close" type="button">×</button></header><div class="mascot-body"></div></section>
+<section class="mascot-panel" data-panel="chat" hidden><header><h2></h2><button class="mascot-close" type="button">×</button></header><div class="mascot-body"><div class="mascot-quick"></div><div class="mascot-log"></div></div><p class="mascot-quota" hidden></p><form class="mascot-form"><input maxlength="200" autocomplete="off"><button class="mascot-send" type="submit"></button></form></section>`;
+    document.body.appendChild(root);
+
+    const cats = { black: root.querySelector('[data-cat="black"]'), white: root.querySelector('[data-cat="white"]') };
+    const sleepBtn = root.querySelector(".mascot-toggle");
+    const gardenBtn = root.querySelector(".mascot-garden-btn");
+    const party = root.querySelector(".mascot-party");
+    const news = root.querySelector('[data-panel="news"]');
+    const chat = root.querySelector('[data-panel="chat"]');
+    const safeEl = root.querySelector(".mascot-safe");
+    const size = () => (mobile.matches ? 68 : 88);
+    const maxX = () => Math.max(8, innerWidth - size() - 8);
+    const clampX = (x) => Math.max(8, Math.min(maxX(), x));
+    let safePx = 0;
+    const cacheSafe = () => { safePx = safeEl.getBoundingClientRect().height || 0; };
+    const safeBottom = () => safePx;
+    const groundY = () => innerHeight - size() - 8 - safeBottom();
+
+    const state = {
+      black: { x: 72, y: 0, face: 1, pose: "idle", walking: false, gait: 0, plat: "ground" },
+      white: { x: 240, y: 0, face: -1, pose: "idle", walking: false, gait: 0, plat: "ground" },
+      asleep: store(localStorage, SLEEP_KEY) === "1",
+      paused: document.hidden,
+      busy: false,
+      petting: false,
+      garden: false,
+      timer: 0, fadeTimer: 0, clickTimer: 0, wait: 0, petTimer: 0, inviteTimer: 0, scrollTimer: 0,
+      gen: 0, cycle: 0, lastAct: "", quota: null,
+      step: { black: 0, white: 0 }, hop: { black: 0, white: 0 }, hopWait: { black: 0, white: 0 }, arrive: { black: 0, white: 0 },
+      tapAt: 0, tapId: "", pettedAt: 0,
+      petCool: { black: 0, white: 0 }, lastPet: { black: "", white: "" }, petStreak: { black: 0, white: 0 },
+      plats: [],
+    };
+    cacheSafe();
+    state.black.y = groundY();
+    state.white.y = groundY();
+    state.white.x = clampX(Math.max(mobile.matches ? 200 : 160, innerWidth * 0.48));
+
+    const bubbleShift = (id) => {
+      const bubble = cats[id].querySelector(".mascot-bubble");
+      const width = Math.min(220, innerWidth - 24);
+      let shift = 0;
+      if (state[id].x + width > innerWidth - 8) shift = innerWidth - 8 - width - state[id].x;
+      if (state[id].x + shift < 8) shift = 8 - state[id].x;
+      bubble.style.setProperty("--bx", shift + "px");
+    };
+    const paint = (id) => {
+      const el = cats[id];
+      const cat = state[id];
+      el.style.setProperty("--x", cat.x + "px");
+      el.style.setProperty("--y", cat.y + "px");
+      el.style.setProperty("--face", String(cat.face));
+      el.dataset.pose = cat.pose;
+      bubbleShift(id);
+    };
+    const setPose = (id, pose) => { state[id].pose = pose; cats[id].dataset.pose = pose; };
+    const stopGait = (id) => { clearInterval(state.step[id]); state.step[id] = 0; };
+    const stopHop = (id) => {
+      clearTimeout(state.hop[id]); clearTimeout(state.hopWait[id]); clearTimeout(state.arrive[id]);
+      state.hop[id] = state.hopWait[id] = state.arrive[id] = 0;
+      cats[id].classList.remove("is-leap", "is-land", "is-air");
+      cats[id].getAnimations().forEach((anim) => anim.cancel());
+    };
+    const idle = (id) => { state[id].walking = false; stopGait(id); stopHop(id); setPose(id, "idle"); };
+    const arriveLater = (id, ms) => {
+      clearTimeout(state.arrive[id]);
+      state.arrive[id] = setTimeout(() => { state.arrive[id] = 0; if (!state.hopWait[id]) idle(id); paint(id); }, ms);
+    };
+    const wait = (ms) => new Promise((resolve) => { state.wait = setTimeout(resolve, ms); });
+    const strollSpeed = () => rand(32, 44);
+
+    const platById = (id) => state.plats.find((plat) => plat.id === id) || state.plats[0];
+    const standY = (plat) => (plat.id === "ground" ? groundY() : Math.max(8, plat.top - size() + 6));
+    const clampOn = (plat, x) => Math.max(plat.left + 4, Math.min(plat.right - size() - 4, x));
+
+    const measureHome = () => {
+      cacheSafe();
+      const plats = [{ id: "ground", left: 8, right: innerWidth - 8, top: innerHeight - 8 - safeBottom(), kind: "ground" }];
+      if (state.garden) return;
+      const nodes = document.querySelectorAll(LEDGES);
+      let n = 0;
+      for (const node of nodes) {
+        const rect = node.getBoundingClientRect();
+        if (rect.width < size() + 16 || rect.height < 36) continue;
+        if (rect.bottom < 72 || rect.top > innerHeight - size() - 24) continue;
+        if (rect.top < 64 || rect.top - size() + 6 < 56) continue;
+        plats.push({
+          id: "card" + n++,
+          left: Math.max(8, rect.left),
+          right: Math.min(innerWidth - 8, rect.right),
+          top: rect.top,
+          kind: "card",
+        });
+      }
+      state.plats = plats;
+    };
+
+    const startGait = (id, speed) => {
+      stopGait(id); stopHop(id);
+      state[id].walking = true;
+      state[id].gait = 0;
+      const beat = speed >= 52 ? 140 : 190;
+      const tick = () => {
+        if (state.paused || state.asleep || !state[id].walking) return;
+        setPose(id, GAIT[state[id].gait % 4]);
+        state[id].gait += 1;
+      };
+      tick();
+      state.step[id] = setInterval(tick, beat);
+    };
+
+    const walkTo = (id, x, speed, y) => {
+      const plat = platById(state[id].plat);
+      const destX = clampOn(plat, x);
+      const destY = y == null ? standY(plat) : y;
+      const dist = Math.hypot(destX - state[id].x, destY - state[id].y);
+      if (dist < 2) { idle(id); paint(id); return 0; }
+      state[id].face = destX >= state[id].x ? 1 : -1;
+      state[id].x = destX;
+      state[id].y = destY;
+      const dur = Math.max(0.5, dist / speed);
+      cats[id].style.transitionDuration = dur + "s";
+      startGait(id, speed);
+      paint(id);
+      arriveLater(id, dur * 1000);
+      return dur * 1000;
+    };
+
+    const jumpTo = (id, x, y, platId) => {
+      const destX = clampX(x);
+      const destY = y;
+      if (Math.hypot(destX - state[id].x, destY - state[id].y) < 2) { idle(id); paint(id); return 0; }
+      stopGait(id); stopHop(id);
+      state[id].walking = false;
+      state[id].face = destX >= state[id].x ? 1 : -1;
+      const x0 = state[id].x, y0 = state[id].y;
+      state[id].x = destX;
+      state[id].y = destY;
+      if (platId) state[id].plat = platId;
+      setPose(id, "jump");
+      cats[id].classList.add("is-leap", "is-air");
+      const peak = Math.min(y0, destY) - (reduced.matches ? 28 : 56);
+      const midX = (x0 + destX) / 2;
+      const dur = reduced.matches ? 280 : 560;
+      cats[id].animate(
+        [
+          { transform: `translate3d(${x0}px, ${y0}px, 0)` },
+          { transform: `translate3d(${midX}px, ${peak}px, 0)` },
+          { transform: `translate3d(${destX}px, ${destY}px, 0)` },
+        ],
+        { duration: dur, easing: "cubic-bezier(.2,.7,.25,1)", fill: "forwards" }
+      ).finished.then(() => {
+        cats[id].classList.remove("is-leap", "is-air");
+        cats[id].classList.add("is-land");
+        paint(id);
+        cats[id].getAnimations().forEach((anim) => anim.cancel());
+        state.hop[id] = setTimeout(() => { cats[id].classList.remove("is-land"); state.hop[id] = 0; }, 120);
+      }).catch(() => {});
+      arriveLater(id, dur + 80);
+      return dur + 80;
+    };
+
+    const travel = (id, x, speed, hop) => {
+      const plat = platById(state[id].plat);
+      const dest = clampOn(plat, x);
+      const dist = Math.abs(dest - state[id].x);
+      if (dist < 2) { idle(id); paint(id); return 0; }
+      if (hop !== false && dist >= 48 && Math.random() < 0.22 && plat.id === "ground") {
+        const leap = Math.min(dist, rand(60, 110));
+        const mid = state[id].x + (dest >= state[id].x ? leap : -leap);
+        const hopMs = jumpTo(id, mid, standY(plat), plat.id);
+        const rest = Math.abs(dest - clampX(mid));
+        if (rest < 2) return hopMs;
+        const walkMs = Math.max(500, (rest / speed) * 1000);
+        clearTimeout(state.arrive[id]);
+        state.arrive[id] = 0;
+        state.hopWait[id] = setTimeout(() => {
+          state.hopWait[id] = 0;
+          if (!state.paused && !state.asleep) walkTo(id, dest, speed);
+        }, hopMs);
+        return hopMs + walkMs;
+      }
+      return walkTo(id, dest, speed);
+    };
+
+    const faceEachOther = () => {
+      const left = state.black.x <= state.white.x ? "black" : "white";
+      const right = other(left);
+      state[left].face = 1;
+      state[right].face = -1;
+      paint("black");
+      paint("white");
+    };
+    const mood = (id, icon, zzz) => {
+      const el = cats[id];
+      el.querySelector(".mascot-mood").textContent = icon;
+      el.classList.remove("is-mood", "is-zzz");
+      el.offsetWidth;
+      el.classList.add(zzz ? "is-zzz" : "is-mood");
+    };
+    const clearMood = () => {
+      for (const id of ["black", "white"]) {
+        cats[id].classList.remove("is-mood", "is-zzz", "is-heart");
+        cats[id].querySelector(".mascot-mood").textContent = "";
+      }
+    };
+    const applyCopy = () => {
+      cats.black.setAttribute("aria-label", t("black") + " · " + t("newsHint"));
+      cats.white.setAttribute("aria-label", t("white") + " · " + t("chatHint"));
+      cats.black.querySelector(".mascot-bubble").textContent = t("newsHint");
+      cats.white.querySelector(".mascot-bubble").textContent = t("chatHint");
+      sleepBtn.setAttribute("aria-label", state.asleep ? t("wake") : t("sleep"));
+      sleepBtn.textContent = state.asleep ? "☀" : "☾";
+      gardenBtn.setAttribute("aria-label", t("garden"));
+      gardenBtn.title = t("garden");
+      news.querySelector("h2").textContent = t("newsTitle");
+      chat.querySelector("h2").textContent = t("chatTitle");
+      news.querySelector(".mascot-close").setAttribute("aria-label", t("close"));
+      chat.querySelector(".mascot-close").setAttribute("aria-label", t("close"));
+      chat.querySelector("input").placeholder = t("placeholder");
+      chat.querySelector(".mascot-send").textContent = t("send");
+      chat.querySelector(".mascot-quick").replaceChildren(...["qGame", "qBlog", "qLine", "qMail"].map((key, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.quick = String(i);
+        btn.textContent = t(key);
+        return btn;
+      }));
+      bubbleShift("black");
+      bubbleShift("white");
+    };
+    const closePanels = () => { news.hidden = true; chat.hidden = true; };
+    const hideBubbles = () => {
+      cats.black.querySelector(".mascot-bubble").classList.remove("is-on");
+      cats.white.querySelector(".mascot-bubble").classList.remove("is-on");
+    };
+    const halt = () => {
+      clearTimeout(state.timer); clearTimeout(state.wait); clearTimeout(state.petTimer); clearTimeout(state.inviteTimer);
+      state.timer = state.wait = 0;
+      stopGait("black"); stopGait("white"); stopHop("black"); stopHop("white");
+      clearTimeout(state.arrive.black); clearTimeout(state.arrive.white);
+      state.arrive.black = state.arrive.white = 0;
+      state.black.walking = state.white.walking = false;
+      state.gen += 1;
+      state.busy = false;
+      state.petting = false;
+    };
+    const alive = (gen) => gen === state.gen && !state.paused && !state.asleep;
+    const settle = async (gen, ms) => {
+      if (ms) await wait(ms + 40);
+      if (!alive(gen)) return false;
+      idle("black"); idle("white");
+      return true;
+    };
+
+    const goPlat = async (id, plat, x) => {
+      const destX = clampOn(plat, x == null ? rand(plat.left + 8, plat.right - size() - 8) : x);
+      const destY = standY(plat);
+      if (state[id].plat === plat.id) return walkTo(id, destX, strollSpeed(), destY);
+      const from = platById(state[id].plat);
+      const edge = clampOn(from, destX);
+      const walkMs = Math.abs(edge - state[id].x) > 6 ? walkTo(id, edge, strollSpeed()) : 0;
+      if (walkMs) await wait(walkMs + 40);
+      return jumpTo(id, destX, destY, plat.id);
+    };
+
+    const dropIfGone = () => {
+      if (state.garden || state.asleep) return;
+      for (const id of ["black", "white"]) {
+        const plat = platById(state[id].plat);
+        const visible = plat && plat.id !== "ground" && plat.top > 56 && plat.top < innerHeight - size() - 16 && plat.right - plat.left > size() + 12;
+        if (state[id].plat !== "ground" && !visible) {
+          const ground = platById("ground");
+          jumpTo(id, clampOn(ground, state[id].x), standY(ground), "ground");
+        } else if (plat) {
+          state[id].x = clampOn(plat, state[id].x);
+          state[id].y = standY(plat);
+          cats[id].style.transitionDuration = "0.35s";
+          paint(id);
+        }
+      }
+    };
+
+    const onScrollEnd = () => {
+      measureHome();
+      dropIfGone();
+    };
+    const queueMeasure = () => {
+      clearTimeout(state.scrollTimer);
+      state.scrollTimer = setTimeout(onScrollEnd, 180);
+    };
+
+    const pet = (id) => {
+      const now = Date.now();
+      if (now < state.petCool[id]) return;
+      state.petCool[id] = now + 420;
+      state.pettedAt = now;
+      hideBubbles();
+      clearTimeout(state.clickTimer);
+      halt();
+      state.petting = true;
+      state.busy = true;
+      const last = state.lastPet[id];
+      const choices = PETS.filter((item) => item.pose !== last);
+      const next = pick(choices.length ? choices : PETS);
+      state.lastPet[id] = next.pose;
+      idle(id);
+      setPose(id, next.pose);
+      cats[id].querySelector(".mascot-heart").textContent = next.icons[0] === "♥" || next.icons[0] === "♡" ? next.icons[0] : "♥";
+      mood(id, pick(next.icons));
+      if (next.pose === "happy" || next.pose === "purr") {
+        cats[id].classList.remove("is-heart");
+        cats[id].offsetWidth;
+        cats[id].classList.add("is-heart");
+      }
+      state.petStreak[id] += 1;
+      state.petStreak[other(id)] = 0;
+      if (state.petStreak[id] >= 2) {
+        const pal = other(id);
+        const gap = size() * 0.92;
+        const dest = clampX(state[id].x + (state[pal].x <= state[id].x ? -gap : gap));
+        const pose = Math.random() < 0.5 ? "play" : "blep";
+        travel(pal, dest, strollSpeed());
+        state.inviteTimer = setTimeout(() => {
+          if (state.paused || state.asleep) return;
+          idle(pal);
+          state[pal].face = state[id].x >= state[pal].x ? 1 : -1;
+          paint(pal);
+          setPose(pal, pose);
+          mood(pal, pose === "play" ? "🐾" : "？");
+          state.inviteTimer = setTimeout(() => {
+            if (state[pal].pose === pose) idle(pal);
+            cats[pal].classList.remove("is-mood");
+          }, 1600);
+        }, 900);
+      }
+      state.petTimer = setTimeout(() => {
+        cats[id].classList.remove("is-heart", "is-mood");
+        if (state[id].pose === next.pose) idle(id);
+        state.petting = false;
+        state.busy = false;
+        loop();
+      }, 2000);
+    };
+
+    const setSleep = (asleep) => {
+      state.asleep = asleep;
+      store(localStorage, SLEEP_KEY, asleep ? "1" : "0");
+      cats.black.hidden = cats.white.hidden = asleep;
+      if (asleep) { closePanels(); halt(); }
+      applyCopy();
+      if (!asleep) loop();
+    };
+
+    const chatLog = () => {
+      try { return JSON.parse(store(sessionStorage, CHAT_KEY) || "[]"); } catch { return []; }
+    };
+    const renderLog = () => {
+      chat.querySelector(".mascot-log").replaceChildren(...chatLog().map((item) => {
+        const row = document.createElement("div");
+        row.className = "mascot-msg " + item.role;
+        row.textContent = item.content;
+        return row;
+      }));
+    };
+    const setQuota = (quota) => {
+      state.quota = quota || state.quota;
+      const el = chat.querySelector(".mascot-quota");
+      if (state.quota) {
+        el.hidden = false;
+        el.textContent = t("quota").replace("{n}", String(state.quota.remaining)).replace("{limit}", String(state.quota.limit));
+      } else el.hidden = true;
+    };
+    const pushChat = (role, content) => {
+      const log = chatLog();
+      log.push({ role, content });
+      store(sessionStorage, CHAT_KEY, JSON.stringify(log.slice(-4)));
+      renderLog();
+    };
+    const snapshot = () => {
+      const node = document.getElementById("portfolio-snapshot");
+      if (!node) return null;
+      try { return JSON.parse(node.textContent); } catch { return null; }
+    };
+    const quickReply = (index) => {
+      const data = snapshot();
+      const apps = (data && data.catalog && data.catalog.apps) || [];
+      if (index === 0) {
+        const app = apps.find((item) => item.id === "game") || apps.find((item) => item.category === "game") || apps[0];
+        const url = !app ? "https://0x6.ai/" : app.url === "{LINE}"
+          ? "https://store.line.me/stickershop/author/5344394/" + (lang() === "zh-Hant" ? "zh-Hant" : "en")
+          : (app.localizedUrl && (app.localizedUrl[lang()] || app.localizedUrl.en)) || app.url;
+        return t("aGame").replace("{name}", loc(app && app.name) || "0x6.ai").replace("{summary}", loc(app && app.summary) || "").replace("{url}", url);
+      }
+      if (index === 1) return t("aBlog");
+      if (index === 2) {
+        const sticker = data && data.stickers && data.stickers[0];
+        return t("aLine").replace("{url}", (sticker && sticker.href) || "https://store.line.me/stickershop/author/5344394/" + (lang() === "zh-Hant" ? "zh-Hant" : "en"));
+      }
+      return t("aMail");
+    };
+
+    const hopBurst = async (gen, id, icon) => {
+      const hops = Math.random() < 0.45 ? 2 : 1;
+      let ms = 0;
+      for (let i = 0; i < hops; i++) {
+        ms = jumpTo(id, clampX(state[id].x + state[id].face * rand(60, 110)), state[id].y, state[id].plat);
+        if (i < hops - 1) {
+          clearTimeout(state.arrive[id]);
+          state.arrive[id] = 0;
+          await wait(ms);
+          if (!alive(gen)) return 0;
+        }
+      }
+      if (icon) mood(id, icon);
+      return ms;
+    };
+
+    const visibleCards = () => state.plats.filter((plat) => plat.kind === "card" && plat.top > 64 && plat.top < groundY() - 12);
+
+    const act = async () => {
+      if (state.paused || state.asleep || state.busy || state.petting || state.garden) return;
+      const gen = state.gen;
+      const name = state.cycle === 0 ? "perch" : pick(ACTS.filter((item) => item !== state.lastAct));
+      state.busy = true;
+      state.cycle += 1;
+      state.lastAct = name;
+      clearMood();
+      party.classList.remove("is-on");
+      try {
+        if (name === "stroll") {
+          const id = Math.random() < 0.5 ? "black" : "white";
+          const plat = platById(state[id].plat);
+          const ms = travel(id, rand(plat.left + 8, plat.right - size() - 8), strollSpeed());
+          if (Math.random() < 0.45) travel(other(id), rand(8, maxX()), strollSpeed());
+          if (await settle(gen, ms)) {
+            state[id].face = -state[id].face;
+            paint(id);
+            await wait(420);
+            if (alive(gen)) { state[id].face = -state[id].face; paint(id); }
+          }
+        } else if (name === "pounce") {
+          const id = Math.random() < 0.5 ? "black" : "white";
+          idle(id); setPose(id, "play"); mood(id, Math.random() < 0.5 ? "🐾" : "！");
+          await wait(900);
+          if (!alive(gen)) return;
+          const ms = await hopBurst(gen, id, Math.random() < 0.5 ? "happy" : "");
+          if (await settle(gen, ms)) { setPose(id, Math.random() < 0.5 ? "happy" : "play"); await wait(700); if (alive(gen)) { idle(id); clearMood(); } }
+        } else if (name === "nap") {
+          const together = Math.random() < 0.5;
+          if (together) {
+            const leftFirst = state.black.x <= state.white.x;
+            const base = clampX(Math.min(state.black.x, state.white.x, maxX() - size() * 0.9));
+            const a = travel(leftFirst ? "black" : "white", base, strollSpeed());
+            const b = travel(leftFirst ? "white" : "black", base + size() * 0.86, strollSpeed());
+            if (!(await settle(gen, Math.max(a, b)))) return;
+            state.black.face = state.white.face = 1;
+            paint("black"); paint("white");
+          }
+          const nappers = together ? ["black", "white"] : [Math.random() < 0.5 ? "black" : "white"];
+          for (const id of nappers) { idle(id); setPose(id, "sleep"); mood(id, "zZz", true); }
+          await wait(rand(4000, 6000));
+          if (alive(gen)) { for (const id of nappers) idle(id); clearMood(); }
+        } else if (name === "meetup") {
+          const id = Math.random() < 0.5 ? "black" : "white";
+          const pal = other(id);
+          const gap = size() * 0.78;
+          const side = state[id].x <= state[pal].x ? -1 : 1;
+          let dest = clampX(state[pal].x + side * gap);
+          if (Math.abs(dest - state[pal].x) < gap * 0.6) dest = clampX(state[pal].x - side * gap);
+          const ms = travel(id, dest, strollSpeed());
+          if (!(await settle(gen, ms))) return;
+          faceEachOther();
+          const pose = Math.random() < 0.5 ? "happy" : "purr";
+          setPose("black", pose); setPose("white", pose);
+          mood("black", pose === "happy" ? "✨" : "♥");
+          mood("white", pose === "happy" ? "♥" : "✨");
+          party.style.setProperty("--x", (state.black.x + state.white.x) / 2 + size() / 2 + "px");
+          party.style.setProperty("--y", Math.min(state.black.y, state.white.y) - 8 + "px");
+          party.classList.remove("is-on"); party.offsetWidth; party.classList.add("is-on");
+          setTimeout(() => party.classList.remove("is-on"), 1300);
+          await wait(1800);
+          if (alive(gen)) { idle("black"); idle("white"); clearMood(); }
+        } else if (name === "chase") {
+          const id = Math.random() < 0.5 ? "black" : "white";
+          const pal = other(id);
+          idle(id); setPose(id, "play"); mood(id, "🐾");
+          await wait(520);
+          if (!alive(gen)) return;
+          const edge = Math.random() < 0.5 ? 8 : maxX();
+          const mid = state[id].x + (edge - state[id].x) * rand(0.42, 0.68);
+          let ms = Math.random() < 0.55 ? await hopBurst(gen, id) : travel(id, mid, rand(58, 74));
+          await wait(280);
+          if (!alive(gen)) return;
+          const follow = (Math.random() < 0.55 ? state[id].x : mid) + (state[id].face > 0 ? -size() * 0.78 : size() * 0.78);
+          const palMs = travel(pal, follow, strollSpeed());
+          if (!(await settle(gen, Math.max(ms - 280, palMs)))) return;
+          faceEachOther();
+          const pose = Math.random() < 0.5 ? "happy" : "blep";
+          setPose(id, pose); setPose(pal, pose);
+          mood(id, pose === "happy" ? "✨" : "♡");
+          mood(pal, pose === "happy" ? "♥" : "？");
+          await wait(1500);
+          if (alive(gen)) { idle("black"); idle("white"); clearMood(); }
+        } else if (name === "perch") {
+          measureHome();
+          const cards = visibleCards();
+          if (!cards.length) {
+            const id = Math.random() < 0.5 ? "black" : "white";
+            const ms = travel(id, rand(8, maxX()), strollSpeed());
+            await settle(gen, ms);
+          } else {
+            const card = pick(cards);
+            const id = Math.random() < 0.5 ? "black" : "white";
+            const ms = await goPlat(id, card);
+            if (!(await settle(gen, ms))) return;
+            if (Math.random() < 0.55) {
+              const walkMs = walkTo(id, rand(card.left + 8, card.right - size() - 8), strollSpeed());
+              if (!(await settle(gen, walkMs))) return;
+            }
+            if (Math.random() < 0.4) {
+              idle(id); setPose(id, "sleep"); mood(id, "zZz", true);
+              await wait(rand(2800, 4200));
+              if (alive(gen)) { idle(id); clearMood(); }
+            }
+            if (Math.random() < 0.5 && alive(gen)) {
+              const down = await goPlat(id, platById("ground"));
+              await settle(gen, down);
+            }
+          }
+        } else if (name === "firefly") {
+          const id = Math.random() < 0.5 ? "black" : "white";
+          const dest = clampX(innerWidth * (Math.random() < 0.5 ? 0.28 : 0.68));
+          idle(id); setPose(id, "blep"); mood(id, "✨");
+          await wait(500);
+          if (!alive(gen)) return;
+          const ms = travel(id, dest, strollSpeed());
+          if (await settle(gen, ms)) { setPose(id, "play"); await wait(800); if (alive(gen)) { idle(id); clearMood(); } }
+        } else {
+          const id = Math.random() < 0.5 ? "black" : "white";
+          idle("black"); idle("white"); faceEachOther();
+          setPose(id, "blep"); mood(id, Math.random() < 0.5 ? "♡" : "？");
+          await wait(1800);
+          if (alive(gen)) { idle(id); clearMood(); }
+        }
+      } finally {
+        if (gen === state.gen) state.busy = false;
+      }
+    };
+
+    const loop = () => {
+      clearTimeout(state.timer);
+      state.timer = 0;
+      if (state.paused || state.asleep || state.petting || state.garden) return;
+      const delay = state.cycle ? 2800 + 2e3 * Math.random() : 1100 + 300 * Math.random();
+      state.timer = setTimeout(async () => { await act(); loop(); }, delay);
+    };
+    const setPaused = (paused) => {
+      state.paused = paused;
+      root.classList.toggle("is-paused", paused);
+      if (paused) halt();
+      else loop();
+    };
+
+    const openNews = async () => {
+      closePanels();
+      news.hidden = false;
+      const body = news.querySelector(".mascot-body");
+      body.textContent = t("loading");
+      try {
+        const res = await fetch("https://mascot.0x6.ai/api/ai-news?lang=" + encodeURIComponent(lang()));
+        const data = await res.json();
+        if (!data.ok || !data.post) throw new Error("news");
+        const post = data.post;
+        const when = post.created_at ? new Date(post.created_at).toLocaleString(lang() === "zh-Hant" ? "zh-TW" : lang()) : "";
+        body.replaceChildren();
+        const summary = document.createElement("p");
+        summary.textContent = post.summary || post.text || "";
+        const meta = document.createElement("div");
+        meta.className = "mascot-meta";
+        meta.innerHTML = `<span>@${esc(post.username || "")}</span><span class="mascot-badge">♥ ${post.like_count ?? 0} ${t("likes")} · ↻ ${post.retweet_count ?? 0} ${t("reposts")}</span><span>${esc(when)}</span>`;
+        const link = document.createElement("a");
+        link.href = post.url || "#";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = t("openPost");
+        body.append(summary, meta, link);
+      } catch {
+        body.textContent = t("newsFail");
+      }
+    };
+    const openChat = () => {
+      closePanels();
+      chat.hidden = false;
+      renderLog();
+      setQuota(state.quota);
+      chat.querySelector("input").focus();
+    };
+    const onCatTap = (id) => {
+      const now = Date.now();
+      if (now - state.pettedAt < 520) return;
+      hideBubbles();
+      if (now - state.tapAt < 340 && state.tapId === id) {
+        clearTimeout(state.clickTimer);
+        state.tapAt = 0;
+        pet(id);
+        return;
+      }
+      state.tapAt = now;
+      state.tapId = id;
+      clearTimeout(state.clickTimer);
+      state.clickTimer = setTimeout(() => { id === "black" ? openNews() : openChat(); }, 280);
+    };
+
+    const loadGarden = () => new Promise((resolve, reject) => {
+      if (window.MascotGarden) return resolve(window.MascotGarden);
+      const script = document.createElement("script");
+      script.src = "/mascot-garden.js?v=mascot6";
+      script.onload = () => resolve(window.MascotGarden);
+      script.onerror = reject;
+      document.body.appendChild(script);
+    });
+
+    const host = {
+      root, cats, state, lang, t, size, groundY, safeBottom, clampX, paint, idle, setPose, mood, clearMood,
+      walkTo, jumpTo, goPlat, wait, halt, loop, measureHome, platById, standY, clampOn, reduced, mobile,
+      setGarden(on) {
+        state.garden = on;
+        root.classList.toggle("is-garden", on);
+        document.documentElement.style.overflow = on ? "hidden" : "";
+        if (on) halt();
+        else { measureHome(); loop(); }
+      },
+    };
+    window.__0x6Mascot = host;
+
+    const toggleGarden = async () => {
+      try {
+        const garden = await loadGarden();
+        if (state.garden) garden.close();
+        else garden.open(host);
+      } catch {}
+    };
+
+    root.addEventListener("click", (event) => {
+      if (event.target.closest(".mascot-toggle")) return setSleep(!state.asleep);
+      if (event.target.closest(".mascot-garden-btn")) return toggleGarden();
+      if (event.target.closest(".mascot-close")) return closePanels();
+      const quick = event.target.closest("[data-quick]");
+      if (quick) return pushChat("assistant", quickReply(Number(quick.dataset.quick)));
+      const cat = event.target.closest(".mascot-cat");
+      if (cat) onCatTap(cat.dataset.cat);
+    });
+    root.addEventListener("dblclick", (event) => {
+      const cat = event.target.closest(".mascot-cat");
+      if (!cat) return;
+      event.preventDefault();
+      clearTimeout(state.clickTimer);
+      state.tapAt = 0;
+      pet(cat.dataset.cat);
+    });
+
+    for (const id of ["black", "white"]) {
+      const el = cats[id];
+      let press = null;
+      let hold = 0;
+      const rub = { x: 0, dir: 0, flips: 0, dist: 0, cool: 0 };
+      const resetRub = () => { rub.x = 0; rub.dir = 0; rub.flips = 0; rub.dist = 0; };
+      el.addEventListener("pointerdown", (event) => {
+        press = { x: event.clientX, y: event.clientY, petted: false };
+        clearTimeout(hold);
+        hold = setTimeout(() => { if (press && !press.petted) { press.petted = true; pet(id); } }, 380);
+        try { el.setPointerCapture(event.pointerId); } catch {}
+      });
+      el.addEventListener("pointermove", (event) => {
+        if (press) {
+          const dx = event.clientX - press.x;
+          const dy = event.clientY - press.y;
+          if (Math.hypot(dx, dy) > 10) clearTimeout(hold);
+          if (!press.petted && Math.abs(dx) > 16 && Math.abs(dx) >= Math.abs(dy)) { press.petted = true; pet(id); }
+          return;
+        }
+        if (event.pointerType !== "mouse" || event.buttons) return;
+        const x = event.clientX;
+        if (!rub.x) { rub.x = x; return; }
+        const dx = x - rub.x;
+        if (Math.abs(dx) < 3) return;
+        const dir = dx > 0 ? 1 : -1;
+        if (rub.dir && dir !== rub.dir) rub.flips += 1;
+        rub.dir = dir;
+        rub.dist += Math.abs(dx);
+        rub.x = x;
+        const now = Date.now();
+        if (rub.flips >= 1 && rub.dist > 28 && now > rub.cool) { rub.cool = now + 780; resetRub(); pet(id); }
+      });
+      const endPress = () => { clearTimeout(hold); press = null; };
+      el.addEventListener("pointerup", endPress);
+      el.addEventListener("pointercancel", endPress);
+      el.addEventListener("pointerleave", () => { if (!press) resetRub(); });
+      el.addEventListener("pointerenter", (event) => {
+        if (hoverable.matches && event.pointerType === "mouse") {
+          bubbleShift(id);
+          el.querySelector(".mascot-bubble").classList.add("is-on");
+        }
+      });
+      el.addEventListener("pointerleave", () => {
+        if (store(sessionStorage, HELLO_KEY) === "1") el.querySelector(".mascot-bubble").classList.remove("is-on");
+      });
+    }
+
+    chat.querySelector("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = chat.querySelector("input").value;
+      if (value.length > 200) return pushChat("assistant", t("tooLong"));
+      (async (text) => {
+        const message = text.trim().slice(0, 200);
+        if (!message) return;
+        pushChat("user", message);
+        chat.querySelector("input").value = "";
+        try {
+          const res = await fetch("https://mascot.0x6.ai/api/chat", {
+            method: "POST",
+            credentials: "include",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ message, lang: lang(), history: chatLog().slice(0, -1).slice(-4) }),
+          });
+          const data = await res.json();
+          if (data.quota) setQuota(data.quota);
+          if (res.status === 429 || data.error === "quota_exceeded") return pushChat("assistant", t("quotaOut"));
+          if (!data.ok) throw new Error("chat");
+          pushChat("assistant", data.reply || "");
+        } catch {
+          pushChat("assistant", t("chatFail"));
+        }
+      })(value);
+    });
+
+    document.addEventListener("visibilitychange", () => setPaused(document.hidden));
+    addEventListener("scroll", queueMeasure, { passive: true });
+    addEventListener("resize", () => {
+      measureHome();
+      for (const id of ["black", "white"]) {
+        const plat = platById(state[id].plat) || platById("ground");
+        state[id].x = clampOn(plat, state[id].x);
+        state[id].y = standY(plat);
+        paint(id);
+      }
+      if (state.garden && window.MascotGarden) window.MascotGarden.resize();
+      else loop();
+    });
+    mobile.addEventListener("change", () => { paint("black"); paint("white"); });
+    reduced.addEventListener("change", loop);
+    if (coarse.matches) root.dataset.coarse = "1";
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (state.garden && window.MascotGarden) window.MascotGarden.close();
+      else closePanels();
+    });
+    if (window.I18n && I18n.onApply) I18n.onApply(applyCopy);
+
+    measureHome();
+    applyCopy();
+    paint("black");
+    paint("white");
+    setSleep(state.asleep);
+    if (state.paused) setPaused(true);
+    setTimeout(() => {
+      if (state.asleep || store(sessionStorage, HELLO_KEY) === "1") return;
+      bubbleShift("black");
+      bubbleShift("white");
+      cats.black.querySelector(".mascot-bubble").classList.add("is-on");
+      cats.white.querySelector(".mascot-bubble").classList.add("is-on");
+      store(sessionStorage, HELLO_KEY, "1");
+      clearTimeout(state.fadeTimer);
+      state.fadeTimer = setTimeout(hideBubbles, 6000);
+    }, 1200);
+  }
+
+  const start = () => {
+    (window.requestIdleCallback || ((fn) => setTimeout(fn, 1)))(() => {
+      for (const id of ["black", "white"]) {
+        for (const pose of POSES) {
+          const img = new Image();
+          img.decoding = "async";
+          img.src = "/assets/mascot/" + id + "-" + pose + ".webp";
+        }
+      }
+      if (document.querySelector('link[href^="/mascot.css"]')) return boot();
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "/mascot.css?v=mascot6";
+      link.onload = boot;
+      link.onerror = boot;
+      document.head.appendChild(link);
+    }, { timeout: 2000 });
+  };
+  if (document.readyState === "complete") start();
+  else addEventListener("load", start, { once: true });
+})();
