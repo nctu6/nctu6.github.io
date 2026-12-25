@@ -299,5 +299,8 @@
   <script src="/i18n.js?v=localized-links"></script>
   <script src="/apps.js?v=sites10"></script>
   <script src="/site.js?v=stable-home"></script>
+  <script>
+    (()=>{const boot=()=>{(window.requestIdleCallback||((fn)=>setTimeout(fn,1)))(()=>{const s=document.createElement("script");s.src="/mascot.js?v=mascot1";document.body.appendChild(s)},{timeout:2000})};if(document.readyState==="complete")boot();else addEventListener("load",boot,{once:true})})();
+  </script>
 </body>
 </html>
