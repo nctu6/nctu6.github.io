@@ -1,6 +1,5 @@
 (() => {
   const SLEEP_KEY = "0x6-mascot-sleep";
-  const HELLO_KEY = "0x6-mascot-hello";
   const CHAT_KEY = "0x6-mascot-chat";
   const POSES = ["idle", "walk1", "walk2", "walk3", "jump", "happy", "sleep", "play", "purr", "blep"];
   const GAIT = ["walk1", "walk2", "walk3", "walk2"];
@@ -10,12 +9,12 @@
     { pose: "play", icons: ["🐾", "！"] },
     { pose: "blep", icons: ["♡", "？"] },
   ];
-  const ACTS = ["stroll", "pounce", "nap", "meetup", "chase", "blep", "perch", "firefly"];
-  const LEDGES = ".popular-card, .works-grid:not(.is-list) .work-tile, .timebar, .moment-copy, .contact-panel, .maker";
+  const LEDGES = ".day, .moment-copy, .timebar, .popular-card, .work-tile, .tile-thumb, .section-head, .maker, .contact-panel, .site-footer";
+  const KEEP_CLEAR = ".site-header, main a, main button, main input, main select, main h2, main p, .eyeline, .tile-avatar, .tile-domain, .chip, .work-tile > .icon, .site-footer a";
   const I18N = {
     "zh-Hant": {
       black: "黑貓", white: "白貓", newsHint: "點我看最新 X AI 熱門新聞", chatHint: "問我 0x6.ai 作品的事！",
-      sleep: "讓貓咪休息", wake: "叫醒貓咪", garden: "後花園", newsTitle: "X AI 熱門新聞", chatTitle: "問問白貓",
+      sleep: "讓貓咪休息", wake: "叫醒貓咪", toss: "丟毛線球", hint: "點空白處叫貓過來，長按貓咪摸摸牠", newsTitle: "X AI 熱門新聞", chatTitle: "問問白貓",
       close: "關閉", openPost: "在 X 查看原文", loading: "載入中…", newsFail: "暫時無法取得新聞。",
       likes: "喜歡", reposts: "轉發", send: "送出", placeholder: "問一件 0x6.ai 的事…",
       quota: "今日剩餘 {n} / {limit} 次", quotaOut: "今天的提問次數用完了，明天再來找我吧。",
@@ -26,7 +25,7 @@
     },
     en: {
       black: "Black cat", white: "White cat", newsHint: "Tap for top X AI news", chatHint: "Ask me about 0x6.ai!",
-      sleep: "Let the cats rest", wake: "Wake the cats", garden: "Garden", newsTitle: "Top X AI news", chatTitle: "Ask the white cat",
+      sleep: "Let the cats rest", wake: "Wake the cats", toss: "Toss yarn", hint: "Tap an empty spot to call a cat. Press and hold to pet.", newsTitle: "Top X AI news", chatTitle: "Ask the white cat",
       close: "Close", openPost: "Open original post", loading: "Loading…", newsFail: "News is unavailable right now.",
       likes: "likes", reposts: "reposts", send: "Send", placeholder: "Ask about 0x6.ai…",
       quota: "{n} / {limit} questions left today", quotaOut: "That's all for today's questions. Come back tomorrow.",
@@ -37,7 +36,7 @@
     },
     ja: {
       black: "黒猫", white: "白猫", newsHint: "最新のX AI人気ニュース", chatHint: "0x6.aiの作品を聞いてね！",
-      sleep: "猫を休ませる", wake: "猫を起こす", garden: "お庭", newsTitle: "XのAI人気ニュース", chatTitle: "白猫に聞く",
+      sleep: "猫を休ませる", wake: "猫を起こす", toss: "毛糸玉を投げる", hint: "空いている場所をタップして猫を呼び、長押しでなでよう", newsTitle: "XのAI人気ニュース", chatTitle: "白猫に聞く",
       close: "閉じる", openPost: "元の投稿を開く", loading: "読み込み中…", newsFail: "ニュースを取得できません。",
       likes: "いいね", reposts: "リポスト", send: "送信", placeholder: "0x6.aiについて聞く…",
       quota: "本日の残り {n} / {limit} 回", quotaOut: "本日の質問回数を使い切りました。また明日どうぞ。",
@@ -58,7 +57,6 @@
   const t = (key) => I18N[lang()][key];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = matchMedia("(max-width: 639px)");
-  const coarse = matchMedia("(pointer: coarse)");
   const hoverable = matchMedia("(hover: hover)");
   const store = (storage, key, value) => {
     try { return value === undefined ? storage.getItem(key) : storage.setItem(key, value); } catch {}
@@ -76,9 +74,10 @@
     root.innerHTML = `<div class="mascot-stage">
 <div class="mascot-ambience" aria-hidden="true"><span class="mascot-tuft left"><i></i><i></i><i></i><i></i></span><span class="mascot-tuft right"><i></i><i></i><i></i><i></i></span><span class="mascot-fly"></span><span class="mascot-fly b"></span></div>
 <button class="mascot-toggle" type="button"></button>
-<button class="mascot-garden-btn" type="button">🌿</button>
+<button class="mascot-toss" type="button" aria-describedby="mascot-hint">🧶</button>
+<span class="sr-only" id="mascot-hint"></span>
+<span class="mascot-yarn" aria-hidden="true" hidden>🧶</span>
 ${catMarkup("black")}${catMarkup("white")}
-<div class="mascot-party" aria-hidden="true"><span>♥</span><span>✨</span><span>♥</span></div>
 <div class="mascot-safe" aria-hidden="true"></div>
 </div>
 <section class="mascot-panel" data-panel="news" hidden><header><h2></h2><button class="mascot-close" type="button">×</button></header><div class="mascot-body"></div></section>
@@ -87,46 +86,30 @@ ${catMarkup("black")}${catMarkup("white")}
 
     const cats = { black: root.querySelector('[data-cat="black"]'), white: root.querySelector('[data-cat="white"]') };
     const sleepBtn = root.querySelector(".mascot-toggle");
-    const gardenBtn = root.querySelector(".mascot-garden-btn");
-    const party = root.querySelector(".mascot-party");
+    const yarnBtn = root.querySelector(".mascot-toss");
+    const yarn = root.querySelector(".mascot-yarn");
     const news = root.querySelector('[data-panel="news"]');
     const chat = root.querySelector('[data-panel="chat"]');
+    const stage = root.querySelector(".mascot-stage");
     const safeEl = root.querySelector(".mascot-safe");
     const size = () => (mobile.matches ? 68 : 88);
-    const maxX = () => Math.max(8, innerWidth - size() - 8);
-    const clampX = (x) => Math.max(8, Math.min(maxX(), x));
-    let safePx = 0;
-    const cacheSafe = () => { safePx = safeEl.getBoundingClientRect().height || 0; };
-    const safeBottom = () => safePx;
-    const groundY = () => innerHeight - size() - 8 - safeBottom();
-
+    const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+    const ids = ["black", "white"];
+    const makeCat = (phase) => ({
+      phase, x: 0, y: 0, face: 1, step: 0, timer: 0, motion: null, lastPet: "", petCool: 0,
+    });
     const state = {
-      black: { x: 72, y: 0, face: 1, pose: "idle", walking: false, gait: 0, plat: "ground" },
-      white: { x: 240, y: 0, face: -1, pose: "idle", walking: false, gait: 0, plat: "ground" },
-      asleep: store(localStorage, SLEEP_KEY) === "1",
-      paused: document.hidden,
-      busy: false,
-      petting: false,
-      garden: false,
-      timer: 0, fadeTimer: 0, clickTimer: 0, wait: 0, petTimer: 0, inviteTimer: 0, scrollTimer: 0,
-      gen: 0, cycle: 0, lastAct: "", quota: null,
-      step: { black: 0, white: 0 }, hop: { black: 0, white: 0 }, hopWait: { black: 0, white: 0 }, arrive: { black: 0, white: 0 },
-      tapAt: 0, tapId: "", pettedAt: 0,
-      petCool: { black: 0, white: 0 }, lastPet: { black: "", white: "" }, petStreak: { black: 0, white: 0 },
-      plats: [],
+      black: makeCat(0), white: makeCat(2),
+      asleep: store(localStorage, SLEEP_KEY) === "1", paused: document.hidden,
+      clickTimer: 0, scrollTimer: 0, yarnTimer: 0, tapAt: 0, tapId: "", pettedAt: 0, quota: null,
     };
-    cacheSafe();
-    state.black.y = groundY();
-    state.white.y = groundY();
-    state.white.x = clampX(Math.max(mobile.matches ? 200 : 160, innerWidth * 0.48));
-
+    const active = () => !state.paused && !state.asleep;
+    let width, height, lanes;
     const bubbleShift = (id) => {
       const bubble = cats[id].querySelector(".mascot-bubble");
-      const width = Math.min(220, innerWidth - 24);
-      let shift = 0;
-      if (state[id].x + width > innerWidth - 8) shift = innerWidth - 8 - width - state[id].x;
-      if (state[id].x + shift < 8) shift = 8 - state[id].x;
-      bubble.style.setProperty("--bx", shift + "px");
+      const room = Math.min(220, width - 24);
+      bubble.style.setProperty("--bx", Math.min(0, width - 8 - room - state[id].x) + "px");
+      bubble.classList.toggle("below", state[id].y < 68);
     };
     const paint = (id) => {
       const el = cats[id];
@@ -134,159 +117,193 @@ ${catMarkup("black")}${catMarkup("white")}
       el.style.setProperty("--x", cat.x + "px");
       el.style.setProperty("--y", cat.y + "px");
       el.style.setProperty("--face", String(cat.face));
-      el.dataset.pose = cat.pose;
+      el.classList.toggle("on-branch", cat.lane.branch);
       bubbleShift(id);
     };
-    const setPose = (id, pose) => { state[id].pose = pose; cats[id].dataset.pose = pose; };
-    const stopGait = (id) => { clearInterval(state.step[id]); state.step[id] = 0; };
-    const stopHop = (id) => {
-      clearTimeout(state.hop[id]); clearTimeout(state.hopWait[id]); clearTimeout(state.arrive[id]);
-      state.hop[id] = state.hopWait[id] = state.arrive[id] = 0;
-      cats[id].classList.remove("is-leap", "is-land", "is-air");
-      cats[id].getAnimations().forEach((anim) => anim.cancel());
-    };
-    const idle = (id) => { state[id].walking = false; stopGait(id); stopHop(id); setPose(id, "idle"); };
-    const arriveLater = (id, ms) => {
-      clearTimeout(state.arrive[id]);
-      state.arrive[id] = setTimeout(() => { state.arrive[id] = 0; if (!state.hopWait[id]) idle(id); paint(id); }, ms);
-    };
-    const wait = (ms) => new Promise((resolve) => { state.wait = setTimeout(resolve, ms); });
-    const strollSpeed = () => rand(32, 44);
-
-    const platById = (id) => state.plats.find((plat) => plat.id === id) || state.plats[0];
-    const standY = (plat) => (plat.id === "ground" ? groundY() : Math.max(8, plat.top - size() + 6));
-    const clampOn = (plat, x) => Math.max(plat.left + 4, Math.min(plat.right - size() - 4, x));
-
-    const measureHome = () => {
-      cacheSafe();
-      const plats = [{ id: "ground", left: 8, right: innerWidth - 8, top: innerHeight - 8 - safeBottom(), kind: "ground" }];
-      if (state.garden) return;
-      const nodes = document.querySelectorAll(LEDGES);
-      let n = 0;
-      for (const node of nodes) {
-        const rect = node.getBoundingClientRect();
-        if (rect.width < size() + 16 || rect.height < 36) continue;
-        if (rect.bottom < 72 || rect.top > innerHeight - size() - 24) continue;
-        if (rect.top < 64 || rect.top - size() + 6 < 56) continue;
-        plats.push({
-          id: "card" + n++,
-          left: Math.max(8, rect.left),
-          right: Math.min(innerWidth - 8, rect.right),
-          top: rect.top,
-          kind: "card",
-        });
-      }
-      state.plats = plats;
-    };
-
-    const startGait = (id, speed) => {
-      stopGait(id); stopHop(id);
-      state[id].walking = true;
-      state[id].gait = 0;
-      const beat = speed >= 52 ? 140 : 190;
-      const tick = () => {
-        if (state.paused || state.asleep || !state[id].walking) return;
-        setPose(id, GAIT[state[id].gait % 4]);
-        state[id].gait += 1;
-      };
-      tick();
-      state.step[id] = setInterval(tick, beat);
-    };
-
-    const walkTo = (id, x, speed, y) => {
-      const plat = platById(state[id].plat);
-      const destX = clampOn(plat, x);
-      const destY = y == null ? standY(plat) : y;
-      const dist = Math.hypot(destX - state[id].x, destY - state[id].y);
-      if (dist < 2) { idle(id); paint(id); return 0; }
-      state[id].face = destX >= state[id].x ? 1 : -1;
-      state[id].x = destX;
-      state[id].y = destY;
-      const dur = Math.max(0.5, dist / speed);
-      cats[id].style.transitionDuration = dur + "s";
-      startGait(id, speed);
-      paint(id);
-      arriveLater(id, dur * 1000);
-      return dur * 1000;
-    };
-
-    const jumpTo = (id, x, y, platId) => {
-      const destX = clampX(x);
-      const destY = y;
-      if (Math.hypot(destX - state[id].x, destY - state[id].y) < 2) { idle(id); paint(id); return 0; }
-      stopGait(id); stopHop(id);
-      state[id].walking = false;
-      state[id].face = destX >= state[id].x ? 1 : -1;
-      const x0 = state[id].x, y0 = state[id].y;
-      state[id].x = destX;
-      state[id].y = destY;
-      if (platId) state[id].plat = platId;
-      setPose(id, "jump");
-      cats[id].classList.add("is-leap", "is-air");
-      const peak = Math.min(y0, destY) - (reduced.matches ? 28 : 56);
-      const midX = (x0 + destX) / 2;
-      const dur = reduced.matches ? 280 : 560;
-      cats[id].animate(
-        [
-          { transform: `translate3d(${x0}px, ${y0}px, 0)` },
-          { transform: `translate3d(${midX}px, ${peak}px, 0)` },
-          { transform: `translate3d(${destX}px, ${destY}px, 0)` },
-        ],
-        { duration: dur, easing: "cubic-bezier(.2,.7,.25,1)", fill: "forwards" }
-      ).finished.then(() => {
-        cats[id].classList.remove("is-leap", "is-air");
-        cats[id].classList.add("is-land");
-        paint(id);
-        cats[id].getAnimations().forEach((anim) => anim.cancel());
-        state.hop[id] = setTimeout(() => { cats[id].classList.remove("is-land"); state.hop[id] = 0; }, 120);
-      }).catch(() => {});
-      arriveLater(id, dur + 80);
-      return dur + 80;
-    };
-
-    const travel = (id, x, speed, hop) => {
-      const plat = platById(state[id].plat);
-      const dest = clampOn(plat, x);
-      const dist = Math.abs(dest - state[id].x);
-      if (dist < 2) { idle(id); paint(id); return 0; }
-      if (hop !== false && dist >= 48 && Math.random() < 0.22 && plat.id === "ground") {
-        const leap = Math.min(dist, rand(60, 110));
-        const mid = state[id].x + (dest >= state[id].x ? leap : -leap);
-        const hopMs = jumpTo(id, mid, standY(plat), plat.id);
-        const rest = Math.abs(dest - clampX(mid));
-        if (rest < 2) return hopMs;
-        const walkMs = Math.max(500, (rest / speed) * 1000);
-        clearTimeout(state.arrive[id]);
-        state.arrive[id] = 0;
-        state.hopWait[id] = setTimeout(() => {
-          state.hopWait[id] = 0;
-          if (!state.paused && !state.asleep) walkTo(id, dest, speed);
-        }, hopMs);
-        return hopMs + walkMs;
-      }
-      return walkTo(id, dest, speed);
-    };
-
-    const faceEachOther = () => {
-      const left = state.black.x <= state.white.x ? "black" : "white";
-      const right = other(left);
-      state[left].face = 1;
-      state[right].face = -1;
-      paint("black");
-      paint("white");
-    };
-    const mood = (id, icon, zzz) => {
+    const setPose = (id, pose) => { cats[id].dataset.pose = pose; };
+    const mood = (id, icon, zzz = false) => {
       const el = cats[id];
       el.querySelector(".mascot-mood").textContent = icon;
-      el.classList.remove("is-mood", "is-zzz");
-      el.offsetWidth;
       el.classList.add(zzz ? "is-zzz" : "is-mood");
     };
-    const clearMood = () => {
-      for (const id of ["black", "white"]) {
-        cats[id].classList.remove("is-mood", "is-zzz", "is-heart");
-        cats[id].querySelector(".mascot-mood").textContent = "";
+
+    // Cache horizontal runs where the whole cat fits. A lane stores the range
+    // of possible left edges, in the same viewport coordinates as the stage.
+    const measureHome = () => {
+      width = stage.clientWidth;
+      height = stage.clientHeight - safeEl.getBoundingClientRect().height;
+      const s = size();
+      const obstacles = [sleepBtn.getBoundingClientRect(), yarnBtn.getBoundingClientRect()];
+      for (const node of document.querySelectorAll(KEEP_CLEAR)) {
+        if (node.closest("[inert], [hidden], .mascot-root")) continue;
+        const rect = node.getBoundingClientRect();
+        if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= height) continue;
+        // A full-width heading can have enough empty room beside the text
+        // for a cat, especially on a narrow phone.
+        if (node.matches("h2, p, .eyeline, .tile-domain")) {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const line of range.getClientRects()) {
+            if (line.width && line.height) obstacles.push(line);
+          }
+        } else obstacles.push(rect);
       }
+      lanes = [];
+      const addLane = (left, right, y, branch) => {
+        if (y < 8 || y > height - s - 6) return;
+        let runs = [[Math.max(8, left), Math.min(width - s - 8, right - s)]];
+        for (const box of obstacles) {
+          if (box.bottom <= y + 5 || box.top >= y + s - 4) continue;
+          const next = [];
+          for (const [lo, hi] of runs) {
+            if (lo <= box.left - s) next.push([lo, Math.min(hi, box.left - s)]);
+            if (hi >= box.right) next.push([Math.max(lo, box.right), hi]);
+          }
+          runs = next;
+          if (!runs.length) break;
+        }
+        for (const [lo, hi] of runs) {
+          if (hi >= lo) lanes.push({ lo, hi, y, branch });
+        }
+      };
+      for (const node of document.querySelectorAll(LEDGES)) {
+        if (node.closest("[inert], [hidden]")) continue;
+        const rect = node.getBoundingClientRect();
+        if (rect.width < s || rect.bottom <= 0 || rect.top >= height + s) continue;
+        const edge = node.matches(".tile-thumb") ? rect.bottom : rect.top;
+        addLane(rect.left, rect.right, edge - s + 4, false);
+      }
+      // Fill the gaps between real edges, even in a single tall hero or list.
+      for (let y = 12; y < height - s - 8; y += s / 3) addLane(8, width - 8, y, true);
+      addLane(8, width - 8, height - s - 8, false);
+      if (!lanes.length) lanes.push({ lo: 8, hi: Math.max(8, width - s - 8), y: 12, branch: true });
+    };
+
+    const landing = (x, y, pal, pair = false) => {
+      const s = size();
+      let best, score = Infinity;
+      for (const lane of lanes) {
+        const hi = lane.hi - (pair ? s : 0);
+        if (hi < lane.lo) continue;
+        const near = pal && Math.abs(lane.y - pal.y) < s;
+        const xs = near ? [x, pal.x - s, pal.x + s] : [x];
+        for (const target of xs) {
+          const left = clamp(target, lane.lo, hi);
+          const overlap = near && Math.abs(left - pal.x) < s - 1;
+          const cost = Math.abs(left - x) * 0.32 + Math.abs(lane.y - y)
+            + (lane.branch ? s * 0.85 : 0) + (overlap ? width + height : 0);
+          if (cost < score) {
+            best = { x: left, y: lane.y, lane };
+            score = cost;
+          }
+        }
+      }
+      return best;
+    };
+    // Each cat follows its own alternating high / middle / low route. Horizontal
+    // detours and short rests cannot delay the next change of level indefinitely.
+    const destination = (id, first = false) => {
+      const phase = state[id].phase;
+      const level = [0.16, 0.48, 0.84, 0.51][phase % 4];
+      const side = [0.78, 0.33, 0.19, 0.73, 0.24, 0.64, 0.83, 0.28][phase % 8];
+      const x = (width - size()) * (side + rand(-0.08, 0.08));
+      const y = (height - size()) * level;
+      return landing(x, y, first ? null : state[other(id)]);
+    };
+
+    const stop = (id) => {
+      const cat = state[id];
+      const el = cats[id];
+      clearTimeout(cat.timer);
+      clearInterval(cat.step);
+      if (cat.motion) {
+        // Resume an interrupted flight or walk from its visible position.
+        const rect = el.getBoundingClientRect();
+        cat.x = rect.left;
+        cat.y = rect.top;
+        cat.motion.onfinish = null;
+        cat.motion.cancel();
+        cat.motion = null;
+        paint(id);
+      }
+      el.classList.remove("is-air", "is-land", "is-mood", "is-zzz", "is-heart");
+      setPose(id, "idle");
+    };
+    const translate = (x, y) => `translate3d(${x}px, ${y}px, 0)`;
+    const arc = (x0, y0, x1, y1) => {
+      // Constant horizontal speed, ballistic ascent and descent. Keep the
+      // apex in view, even when jumping up to the top of a short screen.
+      const apex = Math.max(8, Math.min(y0, y1) - (reduced.matches ? 18 : 64));
+      const rise = Math.sqrt(Math.max(0, y0 - apex));
+      const fall = Math.sqrt(Math.max(0, y1 - apex));
+      return Array.from({ length: 17 }, (_, i) => {
+        const t = i / 16;
+        const y = apex + (rise - (rise + fall) * t) ** 2;
+        return { transform: translate(x0 + (x1 - x0) * t, y) };
+      });
+    };
+
+    const move = (id, dest, done, walk = false) => {
+      stop(id);
+      const cat = state[id];
+      const el = cats[id];
+      const { x, y } = cat;
+      const dist = Math.hypot(dest.x - x, dest.y - y);
+      cat.face = dest.x >= x ? 1 : -1;
+      Object.assign(cat, dest);
+      paint(id);
+      if (dist < 1) return done();
+      walk = walk || (Math.abs(y - dest.y) < 1 && dist < 100 && !dest.lane.branch);
+      let frames, duration;
+      if (walk) {
+        let beat = 0;
+        const tick = () => setPose(id, GAIT[beat++ % GAIT.length]);
+        tick();
+        cat.step = setInterval(tick, 175);
+        frames = [{ transform: translate(x, y) }, { transform: translate(cat.x, cat.y) }];
+        duration = dist / 42 * 1000;
+      } else {
+        el.classList.add("is-air");
+        setPose(id, "jump");
+        frames = arc(x, y, cat.x, cat.y);
+        duration = clamp(330 + dist * 0.95, 440, 1320);
+        if (reduced.matches) duration *= 1.25;
+      }
+      cat.motion = el.animate(frames, { duration, easing: "linear" });
+      cat.motion.onfinish = () => {
+        cat.motion = null;
+        clearInterval(cat.step);
+        el.classList.remove("is-air");
+        if (!walk) el.classList.add("is-land");
+        setPose(id, "idle");
+        done();
+      };
+    };
+    const schedule = (id, ms) => {
+      clearTimeout(state[id].timer);
+      if (active()) state[id].timer = setTimeout(() => roam(id), reduced.matches ? ms + 2300 : ms);
+    };
+    const stroll = (id) => {
+      const cat = state[id];
+      const { lane, x, y } = cat;
+      const pal = state[other(id)];
+      const dir = lane.hi - x > x - lane.lo ? 1 : -1;
+      const end = clamp(x + dir * rand(38, 82), lane.lo, lane.hi);
+      if (Math.abs(x - end) < 22 || (Math.abs(y - pal.y) < size() && Math.abs(end - pal.x) < size())) return false;
+      move(id, { x: end, y, lane }, () => schedule(id, rand(700, 1300)), true);
+      return true;
+    };
+    const roam = (id) => {
+      if (!active()) return;
+      const cat = state[id];
+      cat.phase++;
+      move(id, destination(id), () => {
+        const pose = pick(["idle", "idle", "idle", "blep", "purr", "sleep", "play"]);
+        if (!reduced.matches && pose === "idle" && !cat.lane.branch && stroll(id)) return;
+        setPose(id, pose);
+        if (pose === "sleep") mood(id, "zZz", true);
+        schedule(id, pose === "sleep" ? 3800 : rand(1650, 2850));
+      });
     };
     const applyCopy = () => {
       cats.black.setAttribute("aria-label", t("black") + " · " + t("newsHint"));
@@ -295,8 +312,9 @@ ${catMarkup("black")}${catMarkup("white")}
       cats.white.querySelector(".mascot-bubble").textContent = t("chatHint");
       sleepBtn.setAttribute("aria-label", state.asleep ? t("wake") : t("sleep"));
       sleepBtn.textContent = state.asleep ? "☀" : "☾";
-      gardenBtn.setAttribute("aria-label", t("garden"));
-      gardenBtn.title = t("garden");
+      yarnBtn.setAttribute("aria-label", t("toss"));
+      yarnBtn.title = t("toss") + " · " + t("hint");
+      root.querySelector("#mascot-hint").textContent = t("hint");
       news.querySelector("h2").textContent = t("newsTitle");
       chat.querySelector("h2").textContent = t("chatTitle");
       news.querySelector(".mascot-close").setAttribute("aria-label", t("close"));
@@ -310,130 +328,129 @@ ${catMarkup("black")}${catMarkup("white")}
         btn.textContent = t(key);
         return btn;
       }));
-      bubbleShift("black");
-      bubbleShift("white");
     };
     const closePanels = () => { news.hidden = true; chat.hidden = true; };
     const hideBubbles = () => {
       cats.black.querySelector(".mascot-bubble").classList.remove("is-on");
       cats.white.querySelector(".mascot-bubble").classList.remove("is-on");
     };
+    const clearYarn = () => {
+      clearTimeout(state.yarnTimer);
+      yarn.getAnimations?.().forEach((animation) => animation.cancel());
+      yarn.hidden = true;
+    };
     const halt = () => {
-      clearTimeout(state.timer); clearTimeout(state.wait); clearTimeout(state.petTimer); clearTimeout(state.inviteTimer);
-      state.timer = state.wait = 0;
-      stopGait("black"); stopGait("white"); stopHop("black"); stopHop("white");
-      clearTimeout(state.arrive.black); clearTimeout(state.arrive.white);
-      state.arrive.black = state.arrive.white = 0;
-      state.black.walking = state.white.walking = false;
-      state.gen += 1;
-      state.busy = false;
-      state.petting = false;
+      clearYarn();
+      clearTimeout(state.clickTimer);
+      clearTimeout(state.scrollTimer);
+      for (const id of ids) stop(id);
     };
-    const alive = (gen) => gen === state.gen && !state.paused && !state.asleep;
-    const settle = async (gen, ms) => {
-      if (ms) await wait(ms + 40);
-      if (!alive(gen)) return false;
-      idle("black"); idle("white");
-      return true;
-    };
-
-    const goPlat = async (id, plat, x) => {
-      const destX = clampOn(plat, x == null ? rand(plat.left + 8, plat.right - size() - 8) : x);
-      const destY = standY(plat);
-      if (state[id].plat === plat.id) return walkTo(id, destX, strollSpeed(), destY);
-      const from = platById(state[id].plat);
-      const edge = clampOn(from, destX);
-      const walkMs = Math.abs(edge - state[id].x) > 6 ? walkTo(id, edge, strollSpeed()) : 0;
-      if (walkMs) await wait(walkMs + 40);
-      return jumpTo(id, destX, destY, plat.id);
-    };
-
-    const dropIfGone = () => {
-      if (state.garden || state.asleep) return;
-      for (const id of ["black", "white"]) {
-        const plat = platById(state[id].plat);
-        const visible = plat && plat.id !== "ground" && plat.top > 56 && plat.top < innerHeight - size() - 16 && plat.right - plat.left > size() + 12;
-        if (state[id].plat !== "ground" && !visible) {
-          const ground = platById("ground");
-          jumpTo(id, clampOn(ground, state[id].x), standY(ground), "ground");
-        } else if (plat) {
-          state[id].x = clampOn(plat, state[id].x);
-          state[id].y = standY(plat);
-          cats[id].style.transitionDuration = "0.35s";
+    const arrange = (initial = false) => {
+      if (!active()) return;
+      measureHome();
+      clearYarn();
+      for (const id of ids) {
+        const cat = state[id];
+        const dest = destination(id, initial && id === "black");
+        const delay = id === "black" ? 1250 : 2450;
+        if (initial || !cat.lane) {
+          stop(id);
+          Object.assign(cat, dest);
+          cat.face = cat.x > width / 2 ? -1 : 1;
           paint(id);
+          schedule(id, delay);
+        } else {
+          move(id, dest, () => schedule(id, delay));
         }
       }
     };
-
-    const onScrollEnd = () => {
-      measureHome();
-      dropIfGone();
-    };
     const queueMeasure = () => {
       clearTimeout(state.scrollTimer);
-      state.scrollTimer = setTimeout(onScrollEnd, 180);
+      if (active()) state.scrollTimer = setTimeout(() => arrange(), 180);
     };
 
     const pet = (id) => {
       const now = Date.now();
-      if (now < state.petCool[id]) return;
-      state.petCool[id] = now + 420;
+      const cat = state[id];
+      if (!active() || now < cat.petCool) return;
+      const invite = now - cat.petCool < 2000 && cat.petCool > 0;
+      cat.petCool = now + 420;
       state.pettedAt = now;
       hideBubbles();
       clearTimeout(state.clickTimer);
-      halt();
-      state.petting = true;
-      state.busy = true;
-      const last = state.lastPet[id];
-      const choices = PETS.filter((item) => item.pose !== last);
-      const next = pick(choices.length ? choices : PETS);
-      state.lastPet[id] = next.pose;
-      idle(id);
+      stop(id);
+      const next = pick(PETS.filter((item) => item.pose !== cat.lastPet));
+      cat.lastPet = next.pose;
       setPose(id, next.pose);
-      cats[id].querySelector(".mascot-heart").textContent = next.icons[0] === "♥" || next.icons[0] === "♡" ? next.icons[0] : "♥";
       mood(id, pick(next.icons));
-      if (next.pose === "happy" || next.pose === "purr") {
-        cats[id].classList.remove("is-heart");
-        cats[id].offsetWidth;
-        cats[id].classList.add("is-heart");
-      }
-      state.petStreak[id] += 1;
-      state.petStreak[other(id)] = 0;
-      if (state.petStreak[id] >= 2) {
+      if (next.pose === "happy" || next.pose === "purr") cats[id].classList.add("is-heart");
+      schedule(id, 2000);
+      if (invite) {
         const pal = other(id);
-        const gap = size() * 0.92;
-        const dest = clampX(state[id].x + (state[pal].x <= state[id].x ? -gap : gap));
-        const pose = Math.random() < 0.5 ? "play" : "blep";
-        travel(pal, dest, strollSpeed());
-        state.inviteTimer = setTimeout(() => {
-          if (state.paused || state.asleep) return;
-          idle(pal);
-          state[pal].face = state[id].x >= state[pal].x ? 1 : -1;
+        const side = state[pal].x < cat.x ? -1 : 1;
+        move(pal, landing(cat.x + side * size(), cat.y, cat), () => {
+          state[pal].face = cat.x > state[pal].x ? 1 : -1;
           paint(pal);
-          setPose(pal, pose);
-          mood(pal, pose === "play" ? "🐾" : "？");
-          state.inviteTimer = setTimeout(() => {
-            if (state[pal].pose === pose) idle(pal);
-            cats[pal].classList.remove("is-mood");
-          }, 1600);
-        }, 900);
+          setPose(pal, "purr");
+          mood(pal, "♥");
+          schedule(pal, 1800);
+        });
       }
-      state.petTimer = setTimeout(() => {
-        cats[id].classList.remove("is-heart", "is-mood");
-        if (state[id].pose === next.pose) idle(id);
-        state.petting = false;
-        state.busy = false;
-        loop();
-      }, 2000);
     };
-
+    const callCat = (event) => {
+      if (!active() || !lanes || event.defaultPrevented || !event.detail || event.button !== 0 ||
+          event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
+          event.target.closest(".mascot-root, a, button, input, select, label, textarea, [role=button], [contenteditable], .work-tile, .popular-card") ||
+          !window.getSelection().isCollapsed) return;
+      const x = event.clientX - size() / 2;
+      const y = event.clientY - size() * 0.9;
+      const distance = (cat) => Math.hypot(cat.x - x, cat.y - y);
+      const id = distance(state.black) <= distance(state.white) ? "black" : "white";
+      move(id, landing(x, y, state[other(id)]), () => {
+        setPose(id, "happy");
+        mood(id, "♥");
+        schedule(id, 2200);
+      });
+    };
+    const toss = () => {
+      if (!active()) return;
+      clearYarn();
+      hideBubbles();
+      const s = size();
+      const x = rand(width * 0.28, width * 0.72);
+      const y = rand(0.15, 0.76) * (height - s);
+      const pair = landing(x - s, y, null, true);
+      const left = pair || landing(x - s, y);
+      const right = pair ? { ...pair, x: pair.x + s } : landing(left.x + s, left.y, left);
+      const ballX = left.x + (right.x > left.x ? s : 0) - 14;
+      const ballY = left.y + s - 32;
+      yarn.style.transform = translate(ballX, ballY);
+      yarn.hidden = false;
+      yarn.animate(arc(yarnBtn.offsetLeft + 8, yarnBtn.offsetTop + 8, ballX, ballY), { duration: 650 });
+      const first = state.black.x < state.white.x ? "black" : "white";
+      for (const id of ids) {
+        stop(id);
+        setPose(id, "play");
+        const chase = () => move(id, id === first ? left : right, () => {
+          state[id].face = state[id].x + s / 2 < ballX + 14 ? 1 : -1;
+          paint(id);
+          setPose(id, "play");
+          mood(id, id === first ? "✨" : "♥");
+          schedule(id, 1900);
+        });
+        state[id].timer = setTimeout(chase, id === first ? 120 : 290);
+      }
+      state.yarnTimer = setTimeout(clearYarn, 2300);
+    };
     const setSleep = (asleep) => {
+      halt();
       state.asleep = asleep;
       store(localStorage, SLEEP_KEY, asleep ? "1" : "0");
-      cats.black.hidden = cats.white.hidden = asleep;
-      if (asleep) { closePanels(); halt(); }
+      cats.black.hidden = cats.white.hidden = yarnBtn.hidden = asleep;
+      root.classList.toggle("is-asleep", asleep);
+      if (asleep) closePanels();
+      else arrange(true);
       applyCopy();
-      if (!asleep) loop();
     };
 
     const chatLog = () => {
@@ -484,168 +501,6 @@ ${catMarkup("black")}${catMarkup("white")}
       return t("aMail");
     };
 
-    const hopBurst = async (gen, id, icon) => {
-      const hops = Math.random() < 0.45 ? 2 : 1;
-      let ms = 0;
-      for (let i = 0; i < hops; i++) {
-        ms = jumpTo(id, clampX(state[id].x + state[id].face * rand(60, 110)), state[id].y, state[id].plat);
-        if (i < hops - 1) {
-          clearTimeout(state.arrive[id]);
-          state.arrive[id] = 0;
-          await wait(ms);
-          if (!alive(gen)) return 0;
-        }
-      }
-      if (icon) mood(id, icon);
-      return ms;
-    };
-
-    const visibleCards = () => state.plats.filter((plat) => plat.kind === "card" && plat.top > 64 && plat.top < groundY() - 12);
-
-    const act = async () => {
-      if (state.paused || state.asleep || state.busy || state.petting || state.garden) return;
-      const gen = state.gen;
-      const name = state.cycle === 0 ? "perch" : pick(ACTS.filter((item) => item !== state.lastAct));
-      state.busy = true;
-      state.cycle += 1;
-      state.lastAct = name;
-      clearMood();
-      party.classList.remove("is-on");
-      try {
-        if (name === "stroll") {
-          const id = Math.random() < 0.5 ? "black" : "white";
-          const plat = platById(state[id].plat);
-          const ms = travel(id, rand(plat.left + 8, plat.right - size() - 8), strollSpeed());
-          if (Math.random() < 0.45) travel(other(id), rand(8, maxX()), strollSpeed());
-          if (await settle(gen, ms)) {
-            state[id].face = -state[id].face;
-            paint(id);
-            await wait(420);
-            if (alive(gen)) { state[id].face = -state[id].face; paint(id); }
-          }
-        } else if (name === "pounce") {
-          const id = Math.random() < 0.5 ? "black" : "white";
-          idle(id); setPose(id, "play"); mood(id, Math.random() < 0.5 ? "🐾" : "！");
-          await wait(900);
-          if (!alive(gen)) return;
-          const ms = await hopBurst(gen, id, Math.random() < 0.5 ? "happy" : "");
-          if (await settle(gen, ms)) { setPose(id, Math.random() < 0.5 ? "happy" : "play"); await wait(700); if (alive(gen)) { idle(id); clearMood(); } }
-        } else if (name === "nap") {
-          const together = Math.random() < 0.5;
-          if (together) {
-            const leftFirst = state.black.x <= state.white.x;
-            const base = clampX(Math.min(state.black.x, state.white.x, maxX() - size() * 0.9));
-            const a = travel(leftFirst ? "black" : "white", base, strollSpeed());
-            const b = travel(leftFirst ? "white" : "black", base + size() * 0.86, strollSpeed());
-            if (!(await settle(gen, Math.max(a, b)))) return;
-            state.black.face = state.white.face = 1;
-            paint("black"); paint("white");
-          }
-          const nappers = together ? ["black", "white"] : [Math.random() < 0.5 ? "black" : "white"];
-          for (const id of nappers) { idle(id); setPose(id, "sleep"); mood(id, "zZz", true); }
-          await wait(rand(4000, 6000));
-          if (alive(gen)) { for (const id of nappers) idle(id); clearMood(); }
-        } else if (name === "meetup") {
-          const id = Math.random() < 0.5 ? "black" : "white";
-          const pal = other(id);
-          const gap = size() * 0.78;
-          const side = state[id].x <= state[pal].x ? -1 : 1;
-          let dest = clampX(state[pal].x + side * gap);
-          if (Math.abs(dest - state[pal].x) < gap * 0.6) dest = clampX(state[pal].x - side * gap);
-          const ms = travel(id, dest, strollSpeed());
-          if (!(await settle(gen, ms))) return;
-          faceEachOther();
-          const pose = Math.random() < 0.5 ? "happy" : "purr";
-          setPose("black", pose); setPose("white", pose);
-          mood("black", pose === "happy" ? "✨" : "♥");
-          mood("white", pose === "happy" ? "♥" : "✨");
-          party.style.setProperty("--x", (state.black.x + state.white.x) / 2 + size() / 2 + "px");
-          party.style.setProperty("--y", Math.min(state.black.y, state.white.y) - 8 + "px");
-          party.classList.remove("is-on"); party.offsetWidth; party.classList.add("is-on");
-          setTimeout(() => party.classList.remove("is-on"), 1300);
-          await wait(1800);
-          if (alive(gen)) { idle("black"); idle("white"); clearMood(); }
-        } else if (name === "chase") {
-          const id = Math.random() < 0.5 ? "black" : "white";
-          const pal = other(id);
-          idle(id); setPose(id, "play"); mood(id, "🐾");
-          await wait(520);
-          if (!alive(gen)) return;
-          const edge = Math.random() < 0.5 ? 8 : maxX();
-          const mid = state[id].x + (edge - state[id].x) * rand(0.42, 0.68);
-          let ms = Math.random() < 0.55 ? await hopBurst(gen, id) : travel(id, mid, rand(58, 74));
-          await wait(280);
-          if (!alive(gen)) return;
-          const follow = (Math.random() < 0.55 ? state[id].x : mid) + (state[id].face > 0 ? -size() * 0.78 : size() * 0.78);
-          const palMs = travel(pal, follow, strollSpeed());
-          if (!(await settle(gen, Math.max(ms - 280, palMs)))) return;
-          faceEachOther();
-          const pose = Math.random() < 0.5 ? "happy" : "blep";
-          setPose(id, pose); setPose(pal, pose);
-          mood(id, pose === "happy" ? "✨" : "♡");
-          mood(pal, pose === "happy" ? "♥" : "？");
-          await wait(1500);
-          if (alive(gen)) { idle("black"); idle("white"); clearMood(); }
-        } else if (name === "perch") {
-          measureHome();
-          const cards = visibleCards();
-          if (!cards.length) {
-            const id = Math.random() < 0.5 ? "black" : "white";
-            const ms = travel(id, rand(8, maxX()), strollSpeed());
-            await settle(gen, ms);
-          } else {
-            const card = pick(cards);
-            const id = Math.random() < 0.5 ? "black" : "white";
-            const ms = await goPlat(id, card);
-            if (!(await settle(gen, ms))) return;
-            if (Math.random() < 0.55) {
-              const walkMs = walkTo(id, rand(card.left + 8, card.right - size() - 8), strollSpeed());
-              if (!(await settle(gen, walkMs))) return;
-            }
-            if (Math.random() < 0.4) {
-              idle(id); setPose(id, "sleep"); mood(id, "zZz", true);
-              await wait(rand(2800, 4200));
-              if (alive(gen)) { idle(id); clearMood(); }
-            }
-            if (Math.random() < 0.5 && alive(gen)) {
-              const down = await goPlat(id, platById("ground"));
-              await settle(gen, down);
-            }
-          }
-        } else if (name === "firefly") {
-          const id = Math.random() < 0.5 ? "black" : "white";
-          const dest = clampX(innerWidth * (Math.random() < 0.5 ? 0.28 : 0.68));
-          idle(id); setPose(id, "blep"); mood(id, "✨");
-          await wait(500);
-          if (!alive(gen)) return;
-          const ms = travel(id, dest, strollSpeed());
-          if (await settle(gen, ms)) { setPose(id, "play"); await wait(800); if (alive(gen)) { idle(id); clearMood(); } }
-        } else {
-          const id = Math.random() < 0.5 ? "black" : "white";
-          idle("black"); idle("white"); faceEachOther();
-          setPose(id, "blep"); mood(id, Math.random() < 0.5 ? "♡" : "？");
-          await wait(1800);
-          if (alive(gen)) { idle(id); clearMood(); }
-        }
-      } finally {
-        if (gen === state.gen) state.busy = false;
-      }
-    };
-
-    const loop = () => {
-      clearTimeout(state.timer);
-      state.timer = 0;
-      if (state.paused || state.asleep || state.petting || state.garden) return;
-      const delay = state.cycle ? 2800 + 2e3 * Math.random() : 1100 + 300 * Math.random();
-      state.timer = setTimeout(async () => { await act(); loop(); }, delay);
-    };
-    const setPaused = (paused) => {
-      state.paused = paused;
-      root.classList.toggle("is-paused", paused);
-      if (paused) halt();
-      else loop();
-    };
-
     const openNews = async () => {
       closePanels();
       news.hidden = false;
@@ -693,42 +548,12 @@ ${catMarkup("black")}${catMarkup("white")}
       state.tapAt = now;
       state.tapId = id;
       clearTimeout(state.clickTimer);
-      state.clickTimer = setTimeout(() => { id === "black" ? openNews() : openChat(); }, 280);
-    };
-
-    const loadGarden = () => new Promise((resolve, reject) => {
-      if (window.MascotGarden) return resolve(window.MascotGarden);
-      const script = document.createElement("script");
-      script.src = "/mascot-garden.js?v=mascot6";
-      script.onload = () => resolve(window.MascotGarden);
-      script.onerror = reject;
-      document.body.appendChild(script);
-    });
-
-    const host = {
-      root, cats, state, lang, t, size, groundY, safeBottom, clampX, paint, idle, setPose, mood, clearMood,
-      walkTo, jumpTo, goPlat, wait, halt, loop, measureHome, platById, standY, clampOn, reduced, mobile,
-      setGarden(on) {
-        state.garden = on;
-        root.classList.toggle("is-garden", on);
-        document.documentElement.style.overflow = on ? "hidden" : "";
-        if (on) halt();
-        else { measureHome(); loop(); }
-      },
-    };
-    window.__0x6Mascot = host;
-
-    const toggleGarden = async () => {
-      try {
-        const garden = await loadGarden();
-        if (state.garden) garden.close();
-        else garden.open(host);
-      } catch {}
+      state.clickTimer = setTimeout(() => { id === "black" ? openNews() : openChat(); }, 340);
     };
 
     root.addEventListener("click", (event) => {
       if (event.target.closest(".mascot-toggle")) return setSleep(!state.asleep);
-      if (event.target.closest(".mascot-garden-btn")) return toggleGarden();
+      if (event.target.closest(".mascot-toss")) return toss();
       if (event.target.closest(".mascot-close")) return closePanels();
       const quick = event.target.closest("[data-quick]");
       if (quick) return pushChat("assistant", quickReply(Number(quick.dataset.quick)));
@@ -788,7 +613,7 @@ ${catMarkup("black")}${catMarkup("white")}
         }
       });
       el.addEventListener("pointerleave", () => {
-        if (store(sessionStorage, HELLO_KEY) === "1") el.querySelector(".mascot-bubble").classList.remove("is-on");
+        el.querySelector(".mascot-bubble").classList.remove("is-on");
       });
     }
 
@@ -819,45 +644,30 @@ ${catMarkup("black")}${catMarkup("white")}
       })(value);
     });
 
-    document.addEventListener("visibilitychange", () => setPaused(document.hidden));
-    addEventListener("scroll", queueMeasure, { passive: true });
-    addEventListener("resize", () => {
-      measureHome();
-      for (const id of ["black", "white"]) {
-        const plat = platById(state[id].plat) || platById("ground");
-        state[id].x = clampOn(plat, state[id].x);
-        state[id].y = standY(plat);
-        paint(id);
-      }
-      if (state.garden && window.MascotGarden) window.MascotGarden.resize();
-      else loop();
+    document.addEventListener("visibilitychange", () => {
+      state.paused = document.hidden;
+      root.classList.toggle("is-paused", state.paused);
+      if (state.paused) halt();
+      else arrange();
     });
-    mobile.addEventListener("change", () => { paint("black"); paint("white"); });
-    reduced.addEventListener("change", loop);
-    if (coarse.matches) root.dataset.coarse = "1";
+    document.addEventListener("click", callCat);
+    addEventListener("scroll", queueMeasure, { passive: true });
+    addEventListener("resize", queueMeasure);
+    reduced.addEventListener("change", queueMeasure);
+    const observer = new MutationObserver(queueMeasure);
+    for (const list of document.querySelectorAll("#works-list, #popular-list")) {
+      observer.observe(list, { childList: true });
+    }
+    const day = document.querySelector(".day");
+    if (day) observer.observe(day, { attributeFilter: ["data-current"] });
     document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-      if (state.garden && window.MascotGarden) window.MascotGarden.close();
-      else closePanels();
+      if (event.key === "Escape") {
+        clearTimeout(state.clickTimer);
+        closePanels();
+      }
     });
     if (window.I18n && I18n.onApply) I18n.onApply(applyCopy);
-
-    measureHome();
-    applyCopy();
-    paint("black");
-    paint("white");
     setSleep(state.asleep);
-    if (state.paused) setPaused(true);
-    setTimeout(() => {
-      if (state.asleep || store(sessionStorage, HELLO_KEY) === "1") return;
-      bubbleShift("black");
-      bubbleShift("white");
-      cats.black.querySelector(".mascot-bubble").classList.add("is-on");
-      cats.white.querySelector(".mascot-bubble").classList.add("is-on");
-      store(sessionStorage, HELLO_KEY, "1");
-      clearTimeout(state.fadeTimer);
-      state.fadeTimer = setTimeout(hideBubbles, 6000);
-    }, 1200);
   }
 
   const start = () => {
@@ -872,7 +682,7 @@ ${catMarkup("black")}${catMarkup("white")}
       if (document.querySelector('link[href^="/mascot.css"]')) return boot();
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = "/mascot.css?v=mascot6";
+      link.href = "/mascot.css?v=mascot7";
       link.onload = boot;
       link.onerror = boot;
       document.head.appendChild(link);

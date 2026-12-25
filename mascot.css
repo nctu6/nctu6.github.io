@@ -1,40 +1,44 @@
 .mascot-root{position:fixed;inset:0;z-index:4;pointer-events:none;font:500 13px/1.4 var(--sans);color:var(--text);}
-.mascot-stage,.mascot-panel,.mascot-garden{contain:layout style paint;}
+.mascot-stage,.mascot-panel{contain:layout style paint;}
 .mascot-stage{position:absolute;inset:0;pointer-events:none;}
-.mascot-cat,.mascot-bubble,.mascot-toggle,.mascot-garden-btn,.mascot-panel,.mascot-panel button,.mascot-form input,.mascot-garden,.mascot-garden button{pointer-events:auto;touch-action:manipulation;}
-.mascot-cat{position:absolute;left:0;top:0;width:88px;height:88px;padding:0;border:0;background:none;cursor:pointer;user-select:none;transform:translate3d(var(--x,24px),var(--y,0px),0);transition:transform 1.8s linear;will-change:transform;z-index:3;}
-.mascot-cat.is-air{transition:none;}
+.mascot-cat,.mascot-toggle,.mascot-toss,.mascot-panel,.mascot-panel button,.mascot-form input{pointer-events:auto;touch-action:manipulation;}
+.mascot-cat{position:absolute;left:0;top:0;width:88px;height:88px;padding:0;border:0;background:none;cursor:pointer;user-select:none;transform:translate3d(var(--x,24px),var(--y,0px),0);will-change:transform;z-index:3;}
+.site-header[data-menu-open] ~ .mascot-root{visibility:hidden;}
+.mascot-cat.is-air{pointer-events:none;}
+.mascot-root.is-asleep .mascot-ambience{display:none;}
+.mascot-cat.black .mascot-art{filter:drop-shadow(0 0 1px #d0dbfcaa);}
+.mascot-cat::before,.mascot-cat.on-branch::after{content:"";position:absolute;pointer-events:none;}
+.mascot-cat::before{inset:auto 16% 1%;height:6%;border-radius:50%;background:#04091266;}
+.mascot-cat.on-branch::before{inset:auto 2% -3%;height:9%;border-radius:60% 40% 48% 44%;background:linear-gradient(#98d9b4 0 25%,#4d907e 26% 52%,#2f504d 54%);box-shadow:0 3px 6px #0003;}
+.mascot-cat.on-branch::after{bottom:4%;left:3%;width:10%;height:12%;border-radius:0 100% 0 100%;background:#a4e7bd;box-shadow:7px 2px 0 -1px #6aba96;transform:rotate(-12deg);}
+.mascot-cat.is-air::before,.mascot-cat.is-air::after{visibility:hidden;}
+.mascot-yarn{position:absolute;left:0;top:0;font:24px/28px system-ui;z-index:4;pointer-events:none;}
 .mascot-cat:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:16px;}
 .mascot-art{display:block;position:relative;width:88px;height:88px;transform:scaleX(var(--face,1));transform-origin:50% 90%;}
 .mascot-sprite{position:absolute;inset:0;width:88px;height:88px;object-fit:contain;opacity:0;pointer-events:none;-webkit-user-drag:none;}
 .mascot-cat[data-pose=idle] .mascot-sprite[data-pose=idle],.mascot-cat[data-pose=walk1] .mascot-sprite[data-pose=walk1],.mascot-cat[data-pose=walk2] .mascot-sprite[data-pose=walk2],.mascot-cat[data-pose=walk3] .mascot-sprite[data-pose=walk3],.mascot-cat[data-pose=jump] .mascot-sprite[data-pose=jump],.mascot-cat[data-pose=happy] .mascot-sprite[data-pose=happy],.mascot-cat[data-pose=sleep] .mascot-sprite[data-pose=sleep],.mascot-cat[data-pose=play] .mascot-sprite[data-pose=play],.mascot-cat[data-pose=purr] .mascot-sprite[data-pose=purr],.mascot-cat[data-pose=blep] .mascot-sprite[data-pose=blep]{opacity:1;}
 .mascot-cat[hidden]{display:none;}
 .mascot-cat[data-pose=walk2] .mascot-art{transform:scaleX(var(--face,1)) translate3d(0,-2.5px,0) rotate(1.5deg);}
-.mascot-cat[data-pose=jump] .mascot-art{transform:scaleX(var(--face,1)) scale(1.16);}
-.mascot-cat.is-leap .mascot-art{animation:mascot-leap .52s ease-in-out;}
+.mascot-cat[data-pose=jump] .mascot-art{transform:scaleX(var(--face,1)) scale(1.06);}
 .mascot-cat.is-land .mascot-art{animation:mascot-land .12s ease-out;}
 .mascot-cat[data-pose=happy] .mascot-art{animation:mascot-bounce .42s ease-in-out 3;}
 .mascot-cat[data-pose=play] .mascot-art{animation:mascot-hop .5s ease-in-out 2;}
 .mascot-cat[data-pose=purr] .mascot-art,.mascot-cat[data-pose=blep] .mascot-art{animation:mascot-purr 1.1s ease-in-out 2;}
-.mascot-heart,.mascot-mood,.mascot-party span{position:absolute;pointer-events:none;opacity:0;}
+.mascot-heart,.mascot-mood{position:absolute;pointer-events:none;opacity:0;}
 .mascot-heart{left:34px;top:-4px;font-size:18px;}
 .mascot-mood{left:28px;top:-12px;font-size:14px;color:var(--quiet);}
 .mascot-cat.is-heart .mascot-heart{animation:mascot-float 1.15s ease-out forwards;}
 .mascot-cat.is-mood .mascot-mood{animation:mascot-mood 2.4s ease-out forwards;}
 .mascot-cat.is-zzz .mascot-mood{animation:mascot-zzz 5s ease-out forwards;}
-.mascot-party{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;transform:translate3d(var(--x,50%),var(--y,50%),0);z-index:3;}
-.mascot-party span{left:-10px;font-size:16px;}
-.mascot-party span:nth-child(2){left:8px;top:-8px;}
-.mascot-party span:nth-child(3){left:22px;}
-.mascot-party.is-on span{animation:mascot-float 1.2s ease-out forwards;}
-.mascot-party.is-on span:nth-child(2){animation-delay:.08s;}
-.mascot-party.is-on span:nth-child(3){animation-delay:.16s;}
-.mascot-bubble{position:absolute;left:0;bottom:94px;width:max-content;max-width:min(220px,calc(100vw - 24px));padding:8px 10px;border:1px solid var(--line);border-radius:12px 12px 12px 4px;background:var(--surface);color:var(--text);box-shadow:0 8px 24px #0006;transform:translate3d(var(--bx,0px),8px,0);opacity:0;transition:opacity .25s,transform .25s;text-align:left;cursor:pointer;}
-.mascot-bubble.is-on{opacity:1;transform:translate3d(var(--bx,0px),0,0);}
-.mascot-toggle,.mascot-garden-btn{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--quiet);font-size:16px;z-index:5;}
+.mascot-bubble{pointer-events:none;position:absolute;left:0;bottom:94px;width:max-content;max-width:min(220px,calc(100vw - 24px));padding:8px 10px;border:1px solid var(--line);border-radius:12px 12px 12px 4px;background:var(--surface);color:var(--text);box-shadow:0 8px 24px #0006;transform:translate3d(var(--bx,0px),8px,0);opacity:0;transition:opacity .25s,transform .25s;text-align:left;}
+.mascot-bubble.below{bottom:auto;top:calc(100% + 9px);}
+.mascot-bubble.is-on,.mascot-cat:focus-visible .mascot-bubble{opacity:1;transform:translate3d(var(--bx,0px),0,0);}
+.mascot-toggle,.mascot-toss{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--quiet);font-size:16px;z-index:5;}
 .mascot-toggle{left:12px;}
-.mascot-garden-btn{left:64px;}
-.mascot-toggle:hover,.mascot-garden-btn:hover{color:var(--accent);border-color:var(--quiet);}
+.mascot-toggle,.mascot-toss{cursor:pointer;}
+.mascot-toss{left:64px;}
+@media (min-width:880px){.mascot-toss{left:12px;bottom:calc(62px + env(safe-area-inset-bottom,0px));}}
+.mascot-toggle:hover,.mascot-toss:hover{color:var(--accent);border-color:var(--quiet);}
 .mascot-panel{position:absolute;right:12px;bottom:calc(108px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px));max-height:min(62vh,480px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--raised);box-shadow:0 16px 40px #0008;overflow:hidden;z-index:6;}
 .mascot-panel[hidden]{display:none!important;}
 .mascot-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);}
@@ -64,10 +68,8 @@
 .mascot-fly{position:absolute;width:7px;height:7px;border-radius:50%;background:#f4e7a8;box-shadow:0 0 8px #f4e7a8aa;opacity:.85;animation:mascot-drift 11s ease-in-out infinite;}
 .mascot-fly.b{width:9px;height:6px;border-radius:60% 40%;background:#e8c4ff;box-shadow:0 0 7px #d7b6ff88;animation-duration:14s;animation-delay:-4s;}
 .mascot-safe{position:absolute;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);pointer-events:none;}
-.mascot-root.is-garden .mascot-ambience{opacity:0;}
-.mascot-root.is-paused .mascot-cat,.mascot-root.is-paused .mascot-art,.mascot-root.is-paused .mascot-heart,.mascot-root.is-paused .mascot-mood,.mascot-root.is-paused .mascot-party span,.mascot-root.is-paused .mascot-fly{animation-play-state:paused!important;transition:none!important;}
-@keyframes mascot-leap{0%{transform:scaleX(var(--face,1)) scale(1.16) translate3d(0,0,0);}50%{transform:scaleX(var(--face,1)) scale(1.16) translate3d(0,-28px,0);}100%{transform:scaleX(var(--face,1)) scale(1.16) translate3d(0,0,0);}}
-@keyframes mascot-land{0%{transform:scaleX(var(--face,1)) scale(1.16);}100%{transform:scaleX(var(--face,1)) scaleY(0.92);}}
+.mascot-root.is-paused .mascot-cat,.mascot-root.is-paused .mascot-art,.mascot-root.is-paused .mascot-heart,.mascot-root.is-paused .mascot-mood,.mascot-root.is-paused .mascot-fly{animation-play-state:paused!important;transition:none!important;}
+@keyframes mascot-land{0%{transform:scaleX(var(--face,1)) scale(1.06);}100%{transform:scaleX(var(--face,1)) scaleY(0.92);}}
 @keyframes mascot-bounce{50%{transform:scaleX(var(--face,1)) translate3d(0,-10px,0);}}
 @keyframes mascot-hop{40%{transform:scaleX(var(--face,1)) translate3d(0,-12px,0);}}
 @keyframes mascot-purr{50%{transform:scaleX(var(--face,1)) translate3d(0,-3px,0);}}
@@ -80,18 +82,17 @@
 .mascot-heart{left:24px;}
 .mascot-mood{left:22px;}
 .mascot-bubble{bottom:74px;background:#111622;box-shadow:none;}
-.black .mascot-bubble{bottom:118px;}
 .mascot-panel{left:12px;right:12px;width:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));background:#181e2c;}
-.mascot-toggle,.mascot-garden-btn{background:#111622;}
-.mascot-garden-btn{left:62px;}
+.mascot-toggle,.mascot-toss{background:#111622;}
+.mascot-toss{left:62px;}
 }
 @media (max-width:639px),(pointer:coarse){
 .mascot-bubble{background:#111622;box-shadow:none;}
 .mascot-panel{background:#181e2c;}
-.mascot-toggle,.mascot-garden-btn{background:#111622;}
+.mascot-toggle,.mascot-toss{background:#111622;}
 }
 @media (prefers-reduced-motion:reduce){
-.mascot-art,.mascot-heart,.mascot-mood,.mascot-party span,.mascot-bubble,.mascot-fly{animation:none!important;transition:none!important;}
+.mascot-art,.mascot-heart,.mascot-mood,.mascot-bubble,.mascot-fly{animation:none!important;transition:none!important;}
 .mascot-cat[data-pose=walk2] .mascot-art{transform:scaleX(var(--face,1));}
 .mascot-fly{transform:translate3d(28vw,58vh,0);}
 .mascot-fly.b{transform:translate3d(68vw,52vh,0);}
