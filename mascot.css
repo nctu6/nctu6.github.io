@@ -65,10 +65,8 @@
 .mascot-tuft i:nth-child(2){left:10px;height:18px;background:#8aab6c;}
 .mascot-tuft i:nth-child(3){left:18px;transform:rotate(16deg);height:13px;background:#73945c;}
 .mascot-tuft i:nth-child(4){left:24px;transform:rotate(28deg);height:11px;background:#5f7d4c;}
-.mascot-fly{position:absolute;width:7px;height:7px;border-radius:50%;background:#f4e7a8;box-shadow:0 0 8px #f4e7a8aa;opacity:.85;animation:mascot-drift 11s ease-in-out infinite;}
-.mascot-fly.b{width:9px;height:6px;border-radius:60% 40%;background:#e8c4ff;box-shadow:0 0 7px #d7b6ff88;animation-duration:14s;animation-delay:-4s;}
 .mascot-safe{position:absolute;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);pointer-events:none;}
-.mascot-root.is-paused .mascot-cat,.mascot-root.is-paused .mascot-art,.mascot-root.is-paused .mascot-heart,.mascot-root.is-paused .mascot-mood,.mascot-root.is-paused .mascot-fly{animation-play-state:paused!important;transition:none!important;}
+.mascot-root.is-paused .mascot-cat,.mascot-root.is-paused .mascot-art,.mascot-root.is-paused .mascot-heart,.mascot-root.is-paused .mascot-mood{animation-play-state:paused!important;transition:none!important;}
 @keyframes mascot-land{0%{transform:scaleX(var(--face,1)) scale(1.06);}100%{transform:scaleX(var(--face,1)) scaleY(0.92);}}
 @keyframes mascot-bounce{50%{transform:scaleX(var(--face,1)) translate3d(0,-10px,0);}}
 @keyframes mascot-hop{40%{transform:scaleX(var(--face,1)) translate3d(0,-12px,0);}}
@@ -76,7 +74,6 @@
 @keyframes mascot-float{0%{opacity:0;transform:translate3d(0,6px,0);}30%{opacity:1;}100%{opacity:0;transform:translate3d(0,-20px,0);}}
 @keyframes mascot-mood{0%{opacity:0;}20%{opacity:1;}80%{opacity:1;}100%{opacity:0;}}
 @keyframes mascot-zzz{0%{opacity:0;}12%{opacity:1;}82%{opacity:1;}100%{opacity:0;}}
-@keyframes mascot-drift{0%{transform:translate3d(12vw,62vh,0);}25%{transform:translate3d(38vw,48vh,0);}50%{transform:translate3d(71vw,57vh,0);}75%{transform:translate3d(46vw,70vh,0);}100%{transform:translate3d(12vw,62vh,0);}}
 @media (max-width:639px){
 .mascot-cat,.mascot-art,.mascot-sprite{width:68px;height:68px;}
 .mascot-heart{left:24px;}
@@ -92,8 +89,6 @@
 .mascot-toggle,.mascot-toss{background:#111622;}
 }
 @media (prefers-reduced-motion:reduce){
-.mascot-art,.mascot-heart,.mascot-mood,.mascot-bubble,.mascot-fly{animation:none!important;transition:none!important;}
+.mascot-art,.mascot-heart,.mascot-mood,.mascot-bubble{animation:none!important;transition:none!important;}
 .mascot-cat[data-pose=walk2] .mascot-art{transform:scaleX(var(--face,1));}
-.mascot-fly{transform:translate3d(28vw,58vh,0);}
-.mascot-fly.b{transform:translate3d(68vw,52vh,0);}
 }

@@ -72,7 +72,7 @@
     const root = document.createElement("div");
     root.className = "mascot-root";
     root.innerHTML = `<div class="mascot-stage">
-<div class="mascot-ambience" aria-hidden="true"><span class="mascot-tuft left"><i></i><i></i><i></i><i></i></span><span class="mascot-tuft right"><i></i><i></i><i></i><i></i></span><span class="mascot-fly"></span><span class="mascot-fly b"></span></div>
+<div class="mascot-ambience" aria-hidden="true"><span class="mascot-tuft left"><i></i><i></i><i></i><i></i></span><span class="mascot-tuft right"><i></i><i></i><i></i><i></i></span></div>
 <button class="mascot-toggle" type="button"></button>
 <button class="mascot-toss" type="button" aria-describedby="mascot-hint">🧶</button>
 <span class="sr-only" id="mascot-hint"></span>
@@ -682,7 +682,7 @@ ${catMarkup("black")}${catMarkup("white")}
       if (document.querySelector('link[href^="/mascot.css"]')) return boot();
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = "/mascot.css?v=mascot7";
+      link.href = "/mascot.css?v=mascot8";
       link.onload = boot;
       link.onerror = boot;
       document.head.appendChild(link);
