@@ -1,15 +1,26 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync, statSync, existsSync } from "node:fs";
 import { parseHTML } from "linkedom";
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const size = (path) => statSync(new URL("../" + path, import.meta.url)).size;
+const SPRITES = [
+  "black-idle.webp", "black-walk.webp", "black-happy.webp",
+  "white-idle.webp", "white-walk.webp", "white-happy.webp",
+];
 
-test("mascot assets stay under the 25KB budget and avoid layout animation", () => {
+test("mascot assets stay under budget and avoid layout animation", () => {
   const js = read("mascot.js");
   const css = read("mascot.css");
   assert.ok(size("mascot.js") + size("mascot.css") < 25 * 1024, "mascot.js + mascot.css must stay under 25KB");
+  let webp = 0;
+  for (const name of SPRITES) {
+    const path = "assets/mascot/" + name;
+    assert.equal(existsSync(new URL("../" + path, import.meta.url)), true, path + " must exist");
+    webp += size(path);
+  }
+  assert.ok(webp < 80 * 1024, "mascot WebP sprites must stay under 80KB");
   assert.match(js, /requestIdleCallback/);
   assert.match(js, /credentials:\s*"include"/);
   assert.match(js, /https:\/\/mascot\.0x6\.ai\/api\/ai-news/);
@@ -25,10 +36,16 @@ test("mascot assets stay under the 25KB budget and avoid layout animation", () =
   assert.match(js, /localStorage/);
   assert.match(js, /visibilitychange/);
   assert.match(js, /prefers-reduced-motion/);
+  assert.match(js, /decoding="async"/);
+  assert.match(js, /draggable="false"/);
+  assert.match(js, /\/assets\/mascot\//);
+  assert.match(js, /\.webp/);
   assert.doesNotMatch(js, /requestAnimationFrame/);
+  assert.doesNotMatch(js, /<svg /);
   assert.doesNotMatch(css, /transition:[^;}]*\b(left|top|width|height)\b/);
   assert.doesNotMatch(css, /animation:[^;}]*\b(left|top|width|height)\b/);
   assert.match(css, /translate3d/);
+  assert.match(css, /scaleX/);
   assert.match(css, /pointer-events:\s*none/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /max-width:\s*639px/);
@@ -36,23 +53,22 @@ test("mascot assets stay under the 25KB budget and avoid layout animation", () =
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(css, /contain:\s*layout style paint/);
   assert.match(css, /touch-action:\s*manipulation/);
-  assert.match(css, /width:44px;height:44px/);
+  assert.match(css, /width:88px;height:88px/);
+  assert.match(css, /width:68px;height:68px/);
   assert.match(css, /width:max-content/);
   assert.match(css, /user-select:none/);
   assert.doesNotMatch(css, /backdrop-filter/);
   assert.match(js, /pointer: coarse/);
-  assert.match(css, /\.black \.fur/);
-  assert.match(css, /\.white \.fur/);
 });
 
 test("homepages lazy-load the mascot after window.load", () => {
-  for (const path of ["index.html", "en/index.html"]) {
+  for (const path of ["index.html", "en/index.html", "ja/index.html"]) {
     const html = read(path);
     const { document } = parseHTML(html);
     assert.equal(document.body.dataset.page, "index");
     assert.match(html, /requestIdleCallback/);
-    assert.match(html, /\/mascot\.js\?v=mascot1/);
-    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot1"]'), null);
+    assert.match(html, /\/mascot\.js\?v=mascot2/);
+    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot2"]'), null);
     assert.ok(document.getElementById("portfolio-snapshot"));
   }
 });
