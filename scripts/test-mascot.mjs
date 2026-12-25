@@ -1,0 +1,71 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, statSync } from "node:fs";
+import { parseHTML } from "linkedom";
+
+const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const size = (path) => statSync(new URL("../" + path, import.meta.url)).size;
+
+test("mascot assets stay under the 25KB budget and avoid layout animation", () => {
+  const js = read("mascot.js");
+  const css = read("mascot.css");
+  assert.ok(size("mascot.js") + size("mascot.css") < 25 * 1024, "mascot.js + mascot.css must stay under 25KB");
+  assert.match(js, /requestIdleCallback/);
+  assert.match(js, /credentials:\s*"include"/);
+  assert.match(js, /https:\/\/mascot\.0x6\.ai\/api\/ai-news/);
+  assert.match(js, /https:\/\/mascot\.0x6\.ai\/api\/chat/);
+  assert.match(js, /zh-Hant/);
+  assert.match(js, /點我看最新 X AI 熱門新聞/);
+  assert.match(js, /Tap for top X AI news/);
+  assert.match(js, /最新のX AI人気ニュース/);
+  assert.match(js, /問我 0x6\.ai 作品的事！/);
+  assert.match(js, /Ask me about 0x6\.ai!/);
+  assert.match(js, /0x6\.aiの作品を聞いてね！/);
+  assert.match(js, /sessionStorage/);
+  assert.match(js, /localStorage/);
+  assert.match(js, /visibilitychange/);
+  assert.match(js, /prefers-reduced-motion/);
+  assert.doesNotMatch(js, /requestAnimationFrame/);
+  assert.doesNotMatch(css, /transition:[^;}]*\b(left|top|width|height)\b/);
+  assert.doesNotMatch(css, /animation:[^;}]*\b(left|top|width|height)\b/);
+  assert.match(css, /translate3d/);
+  assert.match(css, /pointer-events:\s*none/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /max-width:\s*639px/);
+  assert.match(css, /pointer:\s*coarse/);
+  assert.match(css, /safe-area-inset-bottom/);
+  assert.match(css, /contain:\s*layout style paint/);
+  assert.match(css, /touch-action:\s*manipulation/);
+  assert.match(css, /width:44px;height:44px/);
+  assert.match(css, /width:max-content/);
+  assert.match(css, /user-select:none/);
+  assert.doesNotMatch(css, /backdrop-filter/);
+  assert.match(js, /pointer: coarse/);
+  assert.match(css, /\.black \.fur/);
+  assert.match(css, /\.white \.fur/);
+});
+
+test("homepages lazy-load the mascot after window.load", () => {
+  for (const path of ["index.html", "en/index.html"]) {
+    const html = read(path);
+    const { document } = parseHTML(html);
+    assert.equal(document.body.dataset.page, "index");
+    assert.match(html, /requestIdleCallback/);
+    assert.match(html, /\/mascot\.js\?v=mascot1/);
+    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot1"]'), null);
+    assert.ok(document.getElementById("portfolio-snapshot"));
+  }
+});
+
+test("mascot.js parses and exposes both cats plus local quick actions", () => {
+  const js = read("mascot.js");
+  assert.doesNotThrow(() => new Function(js));
+  assert.match(js, /data-cat="black"/);
+  assert.match(js, /data-cat="white"/);
+  assert.match(js, /qGame/);
+  assert.match(js, /qBlog/);
+  assert.match(js, /qLine/);
+  assert.match(js, /qMail/);
+  assert.match(js, /maxlength="200"/);
+  assert.match(js, /quota_exceeded/);
+});
