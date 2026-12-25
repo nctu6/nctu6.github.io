@@ -6,15 +6,18 @@
 .mascot-cat:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:16px;}
 .mascot-art{display:block;position:relative;width:88px;height:88px;transform:scaleX(var(--face,1));transform-origin:50% 90%;}
 .mascot-sprite{position:absolute;inset:0;width:88px;height:88px;object-fit:contain;opacity:0;pointer-events:none;-webkit-user-drag:none;}
-.mascot-cat[data-pose=idle] .mascot-sprite[data-pose=idle],.mascot-cat[data-pose=walk] .mascot-sprite[data-pose=walk],.mascot-cat[data-pose=happy] .mascot-sprite[data-pose=happy]{opacity:1;}
+.mascot-cat[data-pose=idle] .mascot-sprite[data-pose=idle],.mascot-cat[data-pose=walk] .mascot-sprite[data-pose=walk],.mascot-cat[data-pose=happy] .mascot-sprite[data-pose=happy],.mascot-cat[data-pose=sleep] .mascot-sprite[data-pose=sleep],.mascot-cat[data-pose=play] .mascot-sprite[data-pose=play],.mascot-cat[data-pose=purr] .mascot-sprite[data-pose=purr],.mascot-cat[data-pose=blep] .mascot-sprite[data-pose=blep]{opacity:1;}
 .mascot-cat[hidden]{display:none;}
-.mascot-cat[data-pose=walk] .mascot-art{animation:mascot-trot .26s ease-in-out infinite;}
+.mascot-cat[data-pose=walk] .mascot-art{animation:mascot-trot .36s ease-in-out infinite;}
 .mascot-cat[data-pose=happy] .mascot-art{animation:mascot-bounce .42s ease-in-out 3;}
+.mascot-cat[data-pose=play] .mascot-art{animation:mascot-hop .5s ease-in-out 2;}
+.mascot-cat[data-pose=purr] .mascot-art,.mascot-cat[data-pose=blep] .mascot-art{animation:mascot-purr 1.1s ease-in-out 2;}
 .mascot-heart,.mascot-mood,.mascot-party span{position:absolute;pointer-events:none;opacity:0;}
 .mascot-heart{left:34px;top:-4px;font-size:18px;}
 .mascot-mood{left:28px;top:-12px;font-size:14px;color:var(--quiet);}
 .mascot-cat.is-heart .mascot-heart{animation:mascot-float 1.15s ease-out forwards;}
 .mascot-cat.is-mood .mascot-mood{animation:mascot-mood 2.4s ease-out forwards;}
+.mascot-cat.is-zzz .mascot-mood{animation:mascot-zzz 5s ease-out forwards;}
 .mascot-party{position:absolute;left:0;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:0;height:0;pointer-events:none;transform:translate3d(var(--x,50%),0,0);}
 .mascot-party span{left:-10px;font-size:16px;}
 .mascot-party span:nth-child(2){left:8px;top:-8px;}
@@ -44,10 +47,13 @@
 .mascot-form input{flex:1;min-width:0;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--canvas);color:var(--text);font-size:16px;}
 .mascot-quota{padding:0 14px 10px;color:var(--quiet);font-size:12px;}
 .mascot-root.is-paused .mascot-cat,.mascot-root.is-paused .mascot-art,.mascot-root.is-paused .mascot-heart,.mascot-root.is-paused .mascot-mood,.mascot-root.is-paused .mascot-party span{animation-play-state:paused!important;transition:none!important;}
-@keyframes mascot-trot{50%{transform:scaleX(var(--face,1)) translate3d(0,-5px,0);}}
+@keyframes mascot-trot{50%{transform:scaleX(var(--face,1)) translate3d(0,-4px,0);}}
 @keyframes mascot-bounce{50%{transform:scaleX(var(--face,1)) translate3d(0,-10px,0);}}
+@keyframes mascot-hop{40%{transform:scaleX(var(--face,1)) translate3d(0,-12px,0);}}
+@keyframes mascot-purr{50%{transform:scaleX(var(--face,1)) translate3d(0,-3px,0);}}
 @keyframes mascot-float{0%{opacity:0;transform:translate3d(0,6px,0);}30%{opacity:1;}100%{opacity:0;transform:translate3d(0,-20px,0);}}
 @keyframes mascot-mood{0%{opacity:0;}20%{opacity:1;}80%{opacity:1;}100%{opacity:0;}}
+@keyframes mascot-zzz{0%{opacity:0;}12%{opacity:1;}82%{opacity:1;}100%{opacity:0;}}
 @media (max-width:639px){
 .mascot-cat,.mascot-art,.mascot-sprite{width:68px;height:68px;}
 .mascot-heart{left:24px;}
