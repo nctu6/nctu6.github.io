@@ -39,7 +39,7 @@
   --on-accent: #111633;
   --accent-soft: #242b4a;
   --mint: #a4e7d3;
-  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
   --mono: "Portfolio Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --gutter: clamp(24px, 7.222vw, 104px);
   --content: 1232px;
@@ -47,6 +47,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+:lang(ja) { --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans TC", system-ui, sans-serif; }
 body { margin: 0; color: var(--text); background: var(--canvas); font: 400 15px/26px var(--sans); }
 body[data-page="index"] { --sans: "Portfolio Home", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
 h1, h2, h3, p, dl, dd { margin: 0; }

@@ -19,7 +19,7 @@ test("MeiYun uses the same public origin for both languages and the popularity f
   assert.equal(app.domain,"offer.cards");
   assert.equal(app.url,"https://offer.cards/");
   assert.equal(app.popularityApi,app.url+"popularity.json");
-  for (const prefix of ["","en/"]) {
+  for (const prefix of ["","en/","ja/"]) {
     const home = parseHTML(read(prefix+"index.html")).document;
     const tour = parseHTML(read(prefix+"experience/index.html")).document;
     const sites = parseHTML(read(prefix+"sites/index.html")).document;
@@ -31,7 +31,7 @@ test("MeiYun uses the same public origin for both languages and the popularity f
 });
 
 test("website history requires a real launch date, valid links and complete translations",()=>{
-  const make = (date,kind) => ({date,kind,title:{en:"News","zh-Hant":"消息"},detail:{en:"Text","zh-Hant":"內文"}});
+  const make = (date,kind) => ({date,kind,title:{en:"News","zh-Hant":"消息",ja:"知らせ"},detail:{en:"Text","zh-Hant":"內文",ja:"本文"}});
   const launch = make("2026-12-12","launch");
   const update = make("2026-12-18");
   const site = {id:"example",siteUpdates:[launch,update]};
@@ -82,8 +82,11 @@ test("Reduced motion starts still and supports direct links, swipes and explicit
   assert.equal(document.querySelector(".clock").textContent,"01:08 / 01:08");
 });
 
-for (const lang of ["zh-Hant","en"]) {
-  const prefix = lang === "en" ? "en/" : "";
+for (const lang of ["zh-Hant","en","ja"]) {
+  const prefix = lang === "zh-Hant" ? "" : lang + "/";
+  const en = lang === "en";
+  const ja = lang === "ja";
+  const copy = (zh, english, japanese) => en ? english : ja ? japanese : zh;
   const home = read(prefix+"index.html");
   const tour = read(prefix+"experience/index.html");
   function filter(search, view="grid", snapshot) {
@@ -127,7 +130,8 @@ for (const lang of ["zh-Hant","en"]) {
       if (isTour) {
         assert.equal(document.querySelectorAll(".day-exits a").length,2);
         assert.equal(document.querySelector(".sound").getAttribute("aria-pressed"),"false");
-        assert.equal(document.querySelector(".tour-language").href,lang==="en"?"/experience/":"/en/experience/");
+        assert.deepEqual([...document.querySelectorAll(".tour-language")].map(link=>link.getAttribute("href")).sort(),
+          ["/experience/","/en/experience/","/ja/experience/"].filter(href=>href!=="/"+prefix+"experience/").sort());
       } else {
         assert.equal(document.querySelector(".tour-link").href,"/"+prefix+"experience/");
         assert.ok(document.querySelector(".maker a"));
@@ -175,7 +179,7 @@ for (const lang of ["zh-Hant","en"]) {
     for (let i=5;i<=10;i++) {
       const id = "site-"+i;
       group.members.push(id);
-      apps.push({...sample,id,name:{"zh-Hant":id,en:id},url:"https://"+id+".example/"});
+      apps.push({...sample,id,name:{"zh-Hant":id,en:id,ja:id},url:"https://"+id+".example/"});
     }
     const order = [...group.members];
     const doc = filter("?category=web","grid",snapshot);
@@ -183,7 +187,7 @@ for (const lang of ["zh-Hant","en"]) {
     assert.deepEqual([...doc.querySelectorAll("#indie-sites .sites-strip a")].map(a=>a.href),
       preview.map(site=>site.localizedUrl?.[lang] || site.url));
     assert.equal(doc.querySelector("#indie-sites .tile-summary").textContent,
-      preview.map(site=>site.name[lang]).join(prefix ? ", " : "、"));
+      preview.map(site=>site.name[lang]).join(en ? ", " : "、"));
     assert.deepEqual(group.members,order);
   });
   test(lang+" · indie sites share one home tile with localized website and guide links on the board",()=>{
@@ -195,8 +199,9 @@ for (const lang of ["zh-Hant","en"]) {
     assert.equal(site.querySelector("link[rel=canonical]").href,target);
     assert.equal(site.querySelector('link[hreflang="'+lang+'"]').href,target);
     assert.ok(sitemap.includes("<loc>"+target+"</loc>"));
-    assert.equal(site.querySelector(".locale").href,prefix?"/sites/":"/en/sites/");
-    assert.match(site.querySelector(".hero img").alt,prefix ? /hiker.*red flag/i : /登山者.*紅旗/);
+    assert.deepEqual([...site.querySelectorAll(".locale")].map(link=>link.getAttribute("href")).sort(),
+      ["/sites/","/en/sites/","/ja/sites/"].filter(href=>href!=="/"+prefix+"sites/").sort());
+    assert.match(site.querySelector(".hero img").alt, en ? /hiker.*red flag/i : ja ? /登山者.*赤い旗/ : /登山者.*紅旗/);
     assert.equal(site.querySelector(".brand img").getAttribute("alt"),"");
     assert.equal(group.goal,101);
     assert.deepEqual(group.members.slice(0,4),["amex-web","newyear-gifts","pixshort","camai"]);
@@ -259,9 +264,9 @@ for (const lang of ["zh-Hant","en"]) {
         assert.equal(icon.target,"_blank");
         assert.equal(icon.rel,"noopener");
       }
-      const names = newest.map(app=>app.name[lang]).join(prefix ? ", " : "、");
+      const names = newest.map(app=>app.name[lang]).join(en ? ", " : "、");
       assert.equal(tile.querySelector(".tile-summary").textContent,names);
-      assert.equal(tile.querySelector(".tile-desc").textContent,progress+(prefix ? " live · " : " 已上線 · ")+names);
+      assert.equal(tile.querySelector(".tile-desc").textContent,progress+copy(" 已上線 · "," live · "," 公開中 · ")+names);
       if (doc.querySelector(".works-grid.is-list")) assert.ok(tile.querySelector(".tile-category").textContent.includes(progress));
     }
     for (const q of ["?tag=new-year","?tag=pixel-art","?tag=webcams","?tag=card-offers"]) {
@@ -314,7 +319,7 @@ for (const lang of ["zh-Hant","en"]) {
     for (let i=group.members.length+1;i<=group.goal;i++) {
       const id = "example-"+i;
       group.members.push(id);
-      apps.unshift({id,listed:true,kind:"web",name:{"zh-Hant":id,en:id},domain:id+".example",url:"https://"+id+".example/"});
+      apps.unshift({id,listed:true,kind:"web",name:{"zh-Hant":id,en:id,ja:id},domain:id+".example",url:"https://"+id+".example/"});
     }
     for (const i of [1,10,100,101]) {
       const doc = filter("?q="+i,"grid",snapshot);
@@ -339,7 +344,7 @@ for (const lang of ["zh-Hant","en"]) {
     const sections = [...document.querySelectorAll(".sheet > [id]")];
     assert.deepEqual(links.map(a=>a.href),sections.map(s=>"#"+s.id));
     assert.equal(toggle.getAttribute("aria-controls"),"site-links");
-    assert.equal(toggle.textContent.trim(),prefix ? "Jump to a site" : "跳到作品");
+    assert.equal(toggle.textContent.trim(),copy("跳到作品","Jump to a site","作品へ移動"));
     assert.ok(toggle.hidden);
     assert.deepEqual([...document.querySelectorAll("script[defer]")].map(el=>el.src.split("?")[0]),["/star-sphere.js","/sites.js"]);
     for (const [i,section] of sections.entries()) {
@@ -477,7 +482,7 @@ for (const lang of ["zh-Hant","en"]) {
   }
   test(lang+" · spherical drag keeps the grabbed star under the pointer and does not follow dragged links",()=>{
     const {chart,viewport,home,star,hero,point,send,delta,document} = skyFixture();
-    assert.equal(home.getAttribute("aria-label"),prefix ? "Recenter map" : "回到中心");
+    assert.equal(home.getAttribute("aria-label"),copy("回到中心","Recenter map","中心に戻す"));
     assert.ok(chart.contains(document.querySelector(".star-lines")));
     assert.ok(chart.contains(chart.querySelector(".moon")));
     assert.equal(chart.contains(home),false);
@@ -673,7 +678,7 @@ for (const lang of ["zh-Hant","en"]) {
     assert.deepEqual(find(""),all);
     toggle.click();
     assert.deepEqual(find("102"),[]);
-    assert.match(status.textContent,prefix ? /No sites/ : /找不到/);
+    assert.match(status.textContent, en ? /No sites/ : ja ? /見つかりません/ : /找不到/);
     key("Enter");
     assert.equal(toggle.getAttribute("aria-expanded"),"true");
     key("Escape");
@@ -692,18 +697,18 @@ for (const lang of ["zh-Hant","en"]) {
   });
   test(lang+" · the portfolio includes the project and a localized, illustrated build note before JavaScript",()=>{
     const site = parseHTML(read(prefix+"sites/index.html")).document;
-    const aboutPath = prefix ? "/en/about/" : "/about.html";
-    const title = prefix ? "101 Indie Websites – An Indie Developer’s Portfolio | 0x6.ai" : "101 個獨立網站計畫｜開發者作品集・0x6.ai";
+    const aboutPath = lang === "zh-Hant" ? "/about.html" : "/"+prefix+"about/";
+    const title = copy("101 個獨立網站計畫｜開發者作品集・0x6.ai","101 Indie Websites – An Indie Developer’s Portfolio | 0x6.ai","101 の個人サイト計画｜開発者ポートフォリオ・0x6.ai");
     assert.equal(site.title,title);
     assert.equal(site.querySelector('meta[property="og:title"]').content,title);
     assert.equal(site.querySelectorAll("h1").length,1);
-    assert.equal(site.querySelector("h1").textContent,prefix ? "Building 101 Indie Websites" : "101 個獨立網站計畫");
+    assert.equal(site.querySelector("h1").textContent,copy("101 個獨立網站計畫","Building 101 Indie Websites","101 の個人サイト計画"));
     assert.equal(site.querySelector(".plan a").href,aboutPath);
-    assert.match(site.querySelector(".plan").textContent,prefix ? /language versions share/ : /語言版本共用/);
+    assert.match(site.querySelector(".plan").textContent, en ? /language versions share/ : ja ? /言語版は同じ枠/ : /語言版本共用/);
     const note = site.querySelector(site.querySelector("#newyear-gifts .notes-link").href);
     assert.equal(note.id,"notes-newyear-gifts");
     assert.match(note.querySelector(".byline").textContent,/ 02 · /);
-    assert.match(note.textContent,prefix ? /Taipei.*Tokyo/s : /台北.*東京/s);
+    assert.match(note.textContent, en ? /Taipei.*Tokyo/s : /台北.*東京/s);
     assert.match(note.textContent,/19:59:59.*20:00:00/);
     const images = [...note.querySelectorAll("figure img")];
     assert.deepEqual(images.map(img=>img.src),["/images/newyear-sealed.webp","/images/newyear-opened.webp"]);
@@ -711,23 +716,23 @@ for (const lang of ["zh-Hant","en"]) {
       assert.ok(existsSync(new URL(".."+img.src,import.meta.url)));
       assert.equal(img.parentElement.href,img.src);
       assert.equal(img.getAttribute("loading"),"lazy");
-      assert.match(img.alt,prefix ? /Traditional Chinese/ : /範例賀卡/);
+      assert.match(img.alt, en ? /Traditional Chinese/ : ja ? /繁体字中国語/ : /範例賀卡/);
       assert.ok(img.closest("figure").querySelector("figcaption").textContent.trim());
     }
     const schema = JSON.parse(site.querySelector('script[type="application/ld+json"]').textContent);
     assert.equal(schema.name,title);
     assert.equal(schema.mainEntity.numberOfItems,site.querySelectorAll(".board a").length);
-    const about = parseHTML(read(prefix ? "en/about/index.html" : "about.html")).document;
+    const about = parseHTML(read(lang === "zh-Hant" ? "about.html" : prefix+"about/index.html")).document;
     const links = about.querySelectorAll('main a[href="/'+prefix+'sites/"]');
     assert.equal(links.length,1);
-    assert.equal(links[0].textContent,prefix ? "101 Indie Websites" : "101 個獨立網站計畫");
+    assert.equal(links[0].textContent,copy("101 個獨立網站計畫","101 Indie Websites","101 の個人サイト計画"));
   });
   test(lang+" · site updates are dated, localized and independent of the launch count",()=>{
     const {apps,websiteCollection:group} = JSON.parse(read("apps.json"));
     const doc = parseHTML(read(prefix+"sites/index.html")).document;
     assert.equal(doc.querySelector(".updates-link").href,"#updates");
     const log = doc.querySelector("#updates");
-    assert.equal(log.querySelector("h2").textContent,prefix ? "Site updates" : "作品更新紀錄");
+    assert.equal(log.querySelector("h2").textContent,copy("作品更新紀錄","Site updates","作品の更新履歴"));
     assert.equal(log.querySelectorAll(".update-group").length,group.members.length);
     for(const [i,id] of group.members.entries()){
       const app = apps.find(a=>a.id===id);
@@ -745,7 +750,7 @@ for (const lang of ["zh-Hant","en"]) {
     for (const a of log.querySelectorAll("a")) assert.ok(doc.querySelector(a.href),a.href);
     const first = log.querySelector("#updates-newyear-gifts").parentElement;
     assert.ok(first.querySelector('a[href="#notes-newyear-gifts"]'));
-    assert.equal(first.querySelector('time[datetime="2026-12-12"]').textContent,prefix?"December 12, 2026":"2026年12月12日");
+    assert.equal(first.querySelector('time[datetime="2026-12-12"]').textContent,en?"December 12, 2026":"2026年12月12日");
     assert.equal(doc.querySelector(".board-heading span").textContent,group.members.length+" / "+group.goal);
   });
   test(lang+" · Taiwan stories link to the playlist on the AI channel, with the retired channel unlisted",()=>{
@@ -755,7 +760,7 @@ for (const lang of ["zh-Hant","en"]) {
       const category = filter("?category=youtube&sort=newest",view);
       assert.deepEqual(ids(category),["danbing-ai"]);
       assert.deepEqual(ids(filter("?q=0x6taiwan",view)),[]);
-      const stories = filter("?q="+encodeURIComponent(prefix ? "Taiwan stories" : "台灣故事"),view);
+      const stories = filter("?q="+encodeURIComponent(copy("台灣故事","Taiwan stories","台湾の物語")),view);
       assert.ok(ids(stories).includes("danbing-ai"));
       docs.push(category,stories,filter("",view));
     }
@@ -764,11 +769,11 @@ for (const lang of ["zh-Hant","en"]) {
       const work = doc.querySelector("#danbing-ai");
       assert.equal(work.querySelector(".tile-link").textContent,"蛋餅看 AI");
       assert.equal(work.querySelector(".tile-link").href,"https://www.youtube.com/@0x6ai");
-      assert.match(work.querySelector(".tile-summary").textContent,prefix ? /stories from Taiwan/ : /台灣故事/);
-      assert.match(work.querySelector(".tile-desc").textContent,prefix ? /Taiwan playlist/ : /台灣故事/);
+      assert.match(work.querySelector(".tile-summary").textContent, en ? /stories from Taiwan/ : ja ? /台湾の物語/ : /台灣故事/);
+      assert.match(work.querySelector(".tile-desc").textContent, en ? /Taiwan playlist/ : ja ? /Taiwan/ : /台灣故事/);
       assert.ok(work.querySelector('a.tile-extra[href="https://www.youtube.com/shorts/wsYsjTwhZfw"]'));
       const playlist = work.querySelector('a.tile-extra[href="https://www.youtube.com/playlist?list=PLcmoNEKtezW8"]');
-      assert.match(playlist.textContent,prefix ? /Taiwan playlist/ : /「Taiwan」播放清單/);
+      assert.match(playlist.textContent, en ? /Taiwan playlist/ : ja ? /Taiwan の再生リスト/ : /「Taiwan」播放清單/);
       const banner = work.querySelector(".tile-thumb img");
       assert.equal(banner.getAttribute("src"),"/images/danbing-ai.webp?v=42e7f45c");
       const avatar = work.querySelector(".tile-info > img.tile-avatar");
@@ -796,10 +801,10 @@ for (const lang of ["zh-Hant","en"]) {
       }
       assert.equal(doc.querySelector("#game .tile-extra").href,"https://game.0x6.ai/games/moon-magnet/");
     }
-    const about = parseHTML(read(prefix ? "en/about/index.html" : "about.html")).document;
+    const about = parseHTML(read(lang === "zh-Hant" ? "about.html" : prefix+"about/index.html")).document;
     const paths = [...about.querySelectorAll("main .work-paths dd a")];
     const hosts = ["history","atc","tallybud","sfr","shuhai","keep","x","galaxy","blog","game","connect6"];
-    const expected = hosts.map(host=>"https://"+host+".0x6.ai/"+(prefix && ["keep","sfr","tallybud"].includes(host)?"en/":""));
+    const expected = hosts.map(host=>"https://"+host+".0x6.ai/"+(lang !== "zh-Hant" && ["keep","sfr","tallybud"].includes(host)?lang+"/":""));
     expected.push("/"+prefix+"sites/", "https://offer.cards/", "https://offer.cards/assets/info/guide.html#airport-lounges");
     assert.deepEqual(paths.map(a=>a.href).sort(), expected.sort());
     for (const link of paths) {

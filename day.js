@@ -2,7 +2,12 @@
 (() => {
   const root = document.querySelector(".day");
   const tour = document.body.classList.contains("tour");
-  const en = document.documentElement.lang === "en";
+  const lang = document.documentElement.lang;
+  const copy = {
+    en: { pause:"Pause", replay:"Replay", play:"Play", soundOff:"Sound off", soundOn:"Sound on", noAudio:"No audio" },
+    ja: { pause:"一時停止", replay:"もう一度", play:"再生", soundOff:"音楽オフ", soundOn:"音楽オン", noAudio:"再生できません" },
+    "zh-Hant": { pause:"暫停", replay:"重播", play:"播放", soundOff:"音樂關", soundOn:"音樂開", noAudio:"無法播放" }
+  }[lang] || { pause:"暫停", replay:"重播", play:"播放", soundOff:"音樂關", soundOn:"音樂開", noAudio:"無法播放" };
   const slides = [...root.querySelectorAll(".moment")];
   const buttons = [...root.querySelectorAll(".chapter")];
   const screen = root.querySelector(".screen");
@@ -10,7 +15,7 @@
   const canvas = root.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const small = matchMedia("(max-width: 740px)");
-  const langLink = document.querySelector(".tour-language");
+  const langLinks = [...document.querySelectorAll(".tour-language")];
   const play = document.querySelector(".play");
   const progress = document.querySelector(".track progress");
   const clock = document.querySelector(".clock");
@@ -29,7 +34,7 @@
     if (tour) {
       const hash = "#" + slide.dataset.key;
       if (announce) history.replaceState(null, "", hash);
-      langLink.hash = hash;
+      langLinks.forEach((link) => { link.hash = hash; });
     }
     if (announce) root.querySelector(".day-status").textContent =
       buttons[active].querySelector("time").textContent + " " + slide.querySelector("h2").textContent;
@@ -90,8 +95,8 @@
     const sec = Math.floor(elapsed);
     clock.textContent = "0"+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+" / 01:08";
     play.setAttribute("aria-pressed",String(running));
-    play.textContent = running ? (en?"Pause":"暫停") :
-      elapsed >= total ? (en?"Replay":"重播") : (en?"Play":"播放");
+    play.textContent = running ? copy.pause :
+      elapsed >= total ? copy.replay : copy.play;
   }
   function stop() {
     running = false;
@@ -195,7 +200,7 @@
     setTimeout(()=>closing.close().catch(()=>{}),160);
     audio=null;
     sound.setAttribute("aria-pressed","false");
-    sound.textContent=en?"Sound off":"音樂關";
+    sound.textContent=copy.soundOff;
   }
   function chime() {
     const rootNote=[50,55,52,48,53,45,50][active];
@@ -219,12 +224,12 @@
       await current.resume();
       if (audio!==current) return;
       sound.setAttribute("aria-pressed","true");
-      sound.textContent=en?"Sound on":"音樂開";
+      sound.textContent=copy.soundOn;
       chime();
       soundTimer=setInterval(chime,4200);
     } catch {
       silence();
-      sound.textContent=en?"No audio":"無法播放";
+      sound.textContent=copy.noAudio;
     }
   };
   window.addEventListener("pagehide",silence);

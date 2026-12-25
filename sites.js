@@ -16,7 +16,9 @@
     text: normalize(link.dataset.names + " " + link.dataset.domain)
   }));
   const extras = links.filter(link => !link.dataset.domain);
-  const en = document.documentElement.lang === "en";
+  const lang = document.documentElement.lang;
+  const en = lang === "en";
+  const ja = lang === "ja";
   const views = document.querySelector(".view-switch");
   const atlas = document.querySelector(".atlas");
   const field = document.querySelector(".star-field");
@@ -51,8 +53,8 @@
   }
 
   function message(count) {
-    if (count) return en ? count + (count === 1 ? " site" : " sites") : "找到 " + count + " 個作品";
-    return en ? "No sites found. Try another search." : "找不到作品，請換個關鍵字。";
+    if (count) return en ? count + (count === 1 ? " site" : " sites") : ja ? count + " 件見つかりました" : "找到 " + count + " 個作品";
+    return en ? "No sites found. Try another search." : ja ? "作品が見つかりません。別のキーワードを試してください。" : "找不到作品，請換個關鍵字。";
   }
 
   function filterSites() {

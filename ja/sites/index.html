@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>101 の個人サイト計画｜開発者ポートフォリオ・0x6.ai</title>
+  <meta name="description" content="0x6.ai が 101 の個人サイトをつくる計画です。これまでに 4 件が公開されています。美運優惠：近くのカード優待マップ、新年メッセージ袋、PixShort を開き、公開日、更新履歴、制作ノートを確認できます。">
+  <link rel="canonical" href="https://0x6.ai/ja/sites/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://0x6.ai/sites/">
+  <link rel="alternate" hreflang="en" href="https://0x6.ai/en/sites/">
+  <link rel="alternate" hreflang="ja" href="https://0x6.ai/ja/sites/">
+  <link rel="alternate" hreflang="x-default" href="https://0x6.ai/sites/">
+  <meta property="og:title" content="101 の個人サイト計画｜開発者ポートフォリオ・0x6.ai">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://0x6.ai/ja/sites/">
+  <meta property="og:description" content="0x6.ai が 101 の個人サイトをつくる計画です。これまでに 4 件が公開されています。美運優惠：近くのカード優待マップ、新年メッセージ袋、PixShort を開き、公開日、更新履歴、制作ノートを確認できます。">
+  <meta property="og:image" content="https://0x6.ai/images/indie-sites.webp">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sites.css?v=11">
+  <script defer src="/star-sphere.js?v=1"></script>
+  <script defer src="/sites.js?v=6"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"101 の個人サイト計画｜開発者ポートフォリオ・0x6.ai","url":"https://0x6.ai/ja/sites/","inLanguage":"ja","isPartOf":{"@id":"https://0x6.ai/#website"},"mainEntity":{"@type":"ItemList","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"name":"美運優惠：近くのカード優待マップ","url":"https://offer.cards/"},{"@type":"ListItem","position":2,"name":"新年メッセージ袋","url":"https://newyear.gifts/?lang=ja"},{"@type":"ListItem","position":3,"name":"PixShort","url":"https://pixshort.mov/?lang=ja"},{"@type":"ListItem","position":4,"name":"CAMai","url":"https://camai.cc/ja/"}]}}</script>
+</head>
+<body>
+  <div class="sky-background" aria-hidden="true"><canvas class="night"></canvas></div>
+  <header>
+    <nav aria-label="ナビゲーション">
+      <a class="brand" href="/ja/"><img src="/assets/portfolio/mark.svg" width="30" height="30" alt="">0x6.ai</a>
+      <div class="view-switch" role="group" aria-label="目録の表示" hidden>
+        <a href="#stars"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m4 17 4-12 8 5 4-6m-4 6 3 10"/><g fill="currentColor"><circle cx="4" cy="17" r="1.7"/><circle cx="8" cy="5" r="1.7"/><circle cx="16" cy="10" r="1.7"/><circle cx="20" cy="4" r="1.3"/><circle cx="19" cy="20" r="1.3"/></g></svg> 星座の目録</a>
+        <a href="#directory"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h.5M3 10h.5M3 15h.5M8 5h9M8 10h9M8 15h9"/></svg> 作品目録</a>
+      </div>
+      <a href="/ja/#works">← すべての作品</a>
+      <a class="locale" hreflang="zh-Hant" lang="zh-Hant" href="/sites/">繁中</a>
+      <a class="locale" hreflang="en" lang="en" href="/en/sites/">EN</a>
+    </nav>
+  </header>
+  <main id="directory">
+    <div class="atlas" id="stars">
+    <div class="sky-window">
+    <div class="sky-map">
+    <canvas class="star-lines" aria-hidden="true"></canvas>
+    <div class="hero">
+      <img src="/images/indie-sites.webp" alt="オレンジのリュックを背負った登山者が、雪の山頂の赤い旗を見ている" loading="lazy">
+      <div class="headline">
+        <div class="moon" aria-hidden="true"></div>
+        <h1><strong>101</strong> の個人サイト計画</h1>
+        <p><b>4</b> 件公開済み <span>·</span> 97 件が未完成</p>
+        <progress value="4" max="101" aria-label="公開の進捗">4 / 101</progress>
+      </div>
+    </div>
+    <section class="sky" tabindex="0" aria-label="星座の目録" aria-describedby="sky-help">
+      <div class="star-field" id="star-field"></div>
+    </section>
+    </div>
+    <button class="back-sky" type="button" hidden>← すべての星座</button>
+    </div>
+    <div class="sky-bar">
+      <a href="#progress">進捗 <span aria-hidden="true">↘</span></a>
+      <div class="sky-actions">
+        <label class="star-search">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4.5 4.5"/></svg>
+          <input type="search" aria-label="番号、サイト名、ドメインで作品を検索" placeholder="番号、名前、ドメイン" aria-controls="star-field" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+        </label>
+        <button class="recenter" type="button" title="中心に戻す" aria-label="中心に戻す" aria-controls="star-field">
+          <span class="zoom-level" aria-hidden="true" hidden>100%</span>
+          <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>
+        </button>
+      </div>
+      <a href="#updates">作品の更新履歴 <span aria-hidden="true">↘</span></a>
+      <p role="status"></p>
+      <span id="sky-help" hidden>ドラッグまたは矢印キーで星空を回転します。ピンチ、スクロール、または + と − で拡大縮小します。Home キーで視点と倍率を戻します。</span>
+    </div>
+    </div>
+    <div class="portfolio">
+      <nav class="directory" aria-label="このページの目次">
+        <button type="button" hidden aria-expanded="false" aria-controls="site-links">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h.5M3 10h.5M3 15h.5M8 5h9M8 10h9M8 15h9"/></svg> 作品へ移動<small aria-hidden="true"></small>
+        </button>
+        <h2><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h.5M3 10h.5M3 15h.5M8 5h9M8 10h9M8 15h9"/></svg> このページの目次</h2>
+        <div id="site-links">
+          <label class="site-search" hidden>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4.5 4.5"/></svg>
+            <input type="search" aria-label="番号、サイト名、ドメインで作品を検索" placeholder="番号、名前、ドメイン" aria-controls="site-results" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+          </label>
+          <p role="status"></p>
+          <div id="site-results">
+            <a href="#camai" data-domain="camai.cc" data-names="CAMai"><span>04</span> CAMai</a>
+            <a href="#pixshort" data-domain="pixshort.mov" data-names="PixShort"><span>03</span> PixShort</a>
+            <a href="#newyear-gifts" data-domain="newyear.gifts" data-names="新年祝福袋 New Year Wishes 新年メッセージ袋"><span>02</span> 新年メッセージ袋</a>
+            <a href="#amex-web" data-domain="offer.cards" data-names="美運優惠：附近刷卡優惠地圖 美運優惠 MeiYun: Card Offers Map 美運優惠：近くのカード優待マップ"><span>01</span> 美運優惠：近くのカード優待マップ</a>
+            <a class="board-link" href="#progress">作品の進捗</a>
+            <a href="#notes-newyear-gifts">制作ノート · 新年メッセージ袋</a>
+            <a href="#updates">作品の更新履歴</a>
+          </div>
+        </div>
+      </nav>
+      <div class="sheet">
+    <article class="release" id="camai" tabindex="-1">
+      <a class="cover" href="https://camai.cc/ja/" target="_blank" rel="noopener" aria-label="CAMai">
+        <img width="760" height="635" src="/images/camai.svg" alt="カメラ枠の中の雪山と、湖に映るオレンジの朝日">
+        <span>04</span>
+      </a>
+      <div class="copy">
+        <h2><a href="https://camai.cc/ja/" target="_blank" rel="noopener">CAMai</a></h2>
+        <p class="domain">camai.cc</p>
+        <p>渋谷の交差点を見ることも、北海道の雪を確かめることもできます。地名で世界のウェブカメラを探し、日本の山の写真と AI の判定を見比べて、山頂が雲に隠れていないかを確認できます。</p>
+        <div class="release-links"><a class="guide" href="https://camai.cc/ja/mountains/hokkaido" target="_blank" rel="noopener">北海道の山を見る <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <a class="visit" href="https://camai.cc/ja/" target="_blank" rel="noopener">サイトを開く <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="release" id="pixshort" tabindex="-1">
+      <a class="cover" href="https://pixshort.mov/?lang=ja" target="_blank" rel="noopener" aria-label="PixShort">
+        <img width="760" height="635" src="/images/pixshort.svg" alt="夕暮れのドット絵の街の上で笑う、オレンジのカチンコ">
+        <span>03</span>
+      </a>
+      <div class="copy">
+        <h2><a href="https://pixshort.mov/?lang=ja" target="_blank" rel="noopener">PixShort</a></h2>
+        <p class="domain">pixshort.mov</p>
+        <p>記事か公開 URL を貼り、繁体字中国語、英語、日本語のナレーションを選びます。声を試聴し、絵コンテを確認してから、字幕つきの縦型ドット絵動画をダウンロードできます。</p>
+        <div class="release-links"><a class="guide" href="https://pixshort.mov/?lang=ja#demo" target="_blank" rel="noopener">サンプル動画を見る <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <a class="visit" href="https://pixshort.mov/?lang=ja" target="_blank" rel="noopener">サイトを開く <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="release" id="newyear-gifts" tabindex="-1">
+      <a class="cover" href="https://newyear.gifts/?lang=ja" target="_blank" rel="noopener" aria-label="新年メッセージ袋">
+        <img width="760" height="635" src="/images/newyear-gifts.webp" alt="花火の下の新年の贈り物と封筒">
+        <span>02</span>
+      </a>
+      <div class="copy">
+        <h2><a href="https://newyear.gifts/?lang=ja" target="_blank" rel="noopener">新年メッセージ袋</a></h2>
+        <p class="domain">newyear.gifts</p>
+        <p>無料のカウントダウンカードを送れます。開封時刻は送り主のタイムゾーンです。受け取る側は無料で、アカウントも不要です。個別の AI 動画は別料金です。</p>
+        <div class="release-links"><a class="guide" href="https://newyear.gifts/?lang=ja#photo-demo" target="_blank" rel="noopener">無料の動画サンプルを見る <span aria-hidden="true">↗</span></a>
+          <a class="guide notes-link" href="#notes-newyear-gifts">制作ノートを読む <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <a class="visit" href="https://newyear.gifts/?lang=ja" target="_blank" rel="noopener">サイトを開く <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="release" id="amex-web" tabindex="-1">
+      <a class="cover" href="https://offer.cards/" target="_blank" rel="noopener" aria-label="美運優惠：近くのカード優待マップ">
+        <img width="760" height="635" src="/images/offer-cards.svg" alt="近くのアメリカン・エキスプレス優待がある店を示す、地図上の色つきピン">
+        <span>01</span>
+      </a>
+      <div class="copy">
+        <h2><a href="https://offer.cards/" target="_blank" rel="noopener">美運優惠：近くのカード優待マップ</a></h2>
+        <p class="domain">offer.cards</p>
+        <p>Apple Watch で、持っているカードに使える近くのアメリカン・エキスプレス優待と詳細を確認できます。ウェブ版や iPhone アプリで位置情報を許可すると、地図でも近くの優待を探せます。</p>
+        <div class="release-links"><a class="guide" href="https://apps.apple.com/tw/app/6821340794" target="_blank" rel="noopener">App Storeでダウンロード（台湾） <span aria-hidden="true">↗</span></a>
+<a class="guide" href="https://apps.apple.com/jp/app/6821340794" target="_blank" rel="noopener">App Storeでダウンロード（日本） <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <a class="visit" href="https://offer.cards/" target="_blank" rel="noopener">サイトを開く <span aria-hidden="true">↗</span></a>
+    </article>
+      <section id="progress" tabindex="-1" aria-labelledby="board-title">
+        <div class="board-heading">
+          <h2 id="board-title">作品の進捗</h2>
+          <span>4 / 101</span>
+        </div>
+        <p class="plan">私は <a href="/ja/about/">0x6.ai の個人開発者</a>です。季節のカードから日常の道具まで、ブラウザですぐ使える小さなサイトを 101 つつくるのが目標です。公開したサイトには番号がつき、言語版は同じ枠を共有します。 <a class="updates-link" href="#updates">作品の更新履歴 <span aria-hidden="true">↓</span></a></p>
+        <ol class="board">
+      <li><a href="https://offer.cards/" target="_blank" rel="noopener" aria-label="01 · 美運優惠：近くのカード優待マップ" title="美運優惠：近くのカード優待マップ">
+        <img src="/images/offer-cards.svg" width="80" height="80" alt="美運優惠：近くのカード優待マップ" loading="lazy"><span>01</span></a></li>
+      <li><a href="https://newyear.gifts/?lang=ja" target="_blank" rel="noopener" aria-label="02 · 新年メッセージ袋" title="新年メッセージ袋">
+        <img src="/images/newyear-gifts.webp" width="80" height="80" alt="新年メッセージ袋" loading="lazy"><span>02</span></a></li>
+      <li><a href="https://pixshort.mov/?lang=ja" target="_blank" rel="noopener" aria-label="03 · PixShort" title="PixShort">
+        <img src="/images/pixshort.svg" width="80" height="80" alt="PixShort" loading="lazy"><span>03</span></a></li>
+      <li><a href="https://camai.cc/ja/" target="_blank" rel="noopener" aria-label="04 · CAMai" title="CAMai">
+        <img src="/images/camai.svg" width="80" height="80" alt="CAMai" loading="lazy"><span>04</span></a></li>
+      <li aria-hidden="true"><span>05</span>+</li>
+      <li aria-hidden="true"><span>06</span>+</li>
+      <li aria-hidden="true"><span>07</span>+</li>
+      <li aria-hidden="true"><span>08</span>+</li>
+      <li aria-hidden="true"><span>09</span>+</li>
+      <li aria-hidden="true"><span>10</span>+</li>
+      <li aria-hidden="true"><span>11</span>+</li>
+      <li aria-hidden="true"><span>12</span>+</li>
+      <li aria-hidden="true"><span>13</span>+</li>
+      <li aria-hidden="true"><span>14</span>+</li>
+      <li aria-hidden="true"><span>15</span>+</li>
+      <li aria-hidden="true"><span>16</span>+</li>
+      <li aria-hidden="true"><span>17</span>+</li>
+      <li aria-hidden="true"><span>18</span>+</li>
+      <li aria-hidden="true"><span>19</span>+</li>
+      <li aria-hidden="true"><span>20</span>+</li>
+      <li aria-hidden="true"><span>21</span>+</li>
+      <li aria-hidden="true"><span>22</span>+</li>
+      <li aria-hidden="true"><span>23</span>+</li>
+      <li aria-hidden="true"><span>24</span>+</li>
+      <li aria-hidden="true"><span>25</span>+</li>
+      <li aria-hidden="true"><span>26</span>+</li>
+      <li aria-hidden="true"><span>27</span>+</li>
+      <li aria-hidden="true"><span>28</span>+</li>
+      <li aria-hidden="true"><span>29</span>+</li>
+      <li aria-hidden="true"><span>30</span>+</li>
+      <li aria-hidden="true"><span>31</span>+</li>
+      <li aria-hidden="true"><span>32</span>+</li>
+      <li aria-hidden="true"><span>33</span>+</li>
+      <li aria-hidden="true"><span>34</span>+</li>
+      <li aria-hidden="true"><span>35</span>+</li>
+      <li aria-hidden="true"><span>36</span>+</li>
+      <li aria-hidden="true"><span>37</span>+</li>
+      <li aria-hidden="true"><span>38</span>+</li>
+      <li aria-hidden="true"><span>39</span>+</li>
+      <li aria-hidden="true"><span>40</span>+</li>
+      <li aria-hidden="true"><span>41</span>+</li>
+      <li aria-hidden="true"><span>42</span>+</li>
+      <li aria-hidden="true"><span>43</span>+</li>
+      <li aria-hidden="true"><span>44</span>+</li>
+      <li aria-hidden="true"><span>45</span>+</li>
+      <li aria-hidden="true"><span>46</span>+</li>
+      <li aria-hidden="true"><span>47</span>+</li>
+      <li aria-hidden="true"><span>48</span>+</li>
+      <li aria-hidden="true"><span>49</span>+</li>
+      <li aria-hidden="true"><span>50</span>+</li>
+      <li aria-hidden="true"><span>51</span>+</li>
+      <li aria-hidden="true"><span>52</span>+</li>
+      <li aria-hidden="true"><span>53</span>+</li>
+      <li aria-hidden="true"><span>54</span>+</li>
+      <li aria-hidden="true"><span>55</span>+</li>
+      <li aria-hidden="true"><span>56</span>+</li>
+      <li aria-hidden="true"><span>57</span>+</li>
+      <li aria-hidden="true"><span>58</span>+</li>
+      <li aria-hidden="true"><span>59</span>+</li>
+      <li aria-hidden="true"><span>60</span>+</li>
+      <li aria-hidden="true"><span>61</span>+</li>
+      <li aria-hidden="true"><span>62</span>+</li>
+      <li aria-hidden="true"><span>63</span>+</li>
+      <li aria-hidden="true"><span>64</span>+</li>
+      <li aria-hidden="true"><span>65</span>+</li>
+      <li aria-hidden="true"><span>66</span>+</li>
+      <li aria-hidden="true"><span>67</span>+</li>
+      <li aria-hidden="true"><span>68</span>+</li>
+      <li aria-hidden="true"><span>69</span>+</li>
+      <li aria-hidden="true"><span>70</span>+</li>
+      <li aria-hidden="true"><span>71</span>+</li>
+      <li aria-hidden="true"><span>72</span>+</li>
+      <li aria-hidden="true"><span>73</span>+</li>
+      <li aria-hidden="true"><span>74</span>+</li>
+      <li aria-hidden="true"><span>75</span>+</li>
+      <li aria-hidden="true"><span>76</span>+</li>
+      <li aria-hidden="true"><span>77</span>+</li>
+      <li aria-hidden="true"><span>78</span>+</li>
+      <li aria-hidden="true"><span>79</span>+</li>
+      <li aria-hidden="true"><span>80</span>+</li>
+      <li aria-hidden="true"><span>81</span>+</li>
+      <li aria-hidden="true"><span>82</span>+</li>
+      <li aria-hidden="true"><span>83</span>+</li>
+      <li aria-hidden="true"><span>84</span>+</li>
+      <li aria-hidden="true"><span>85</span>+</li>
+      <li aria-hidden="true"><span>86</span>+</li>
+      <li aria-hidden="true"><span>87</span>+</li>
+      <li aria-hidden="true"><span>88</span>+</li>
+      <li aria-hidden="true"><span>89</span>+</li>
+      <li aria-hidden="true"><span>90</span>+</li>
+      <li aria-hidden="true"><span>91</span>+</li>
+      <li aria-hidden="true"><span>92</span>+</li>
+      <li aria-hidden="true"><span>93</span>+</li>
+      <li aria-hidden="true"><span>94</span>+</li>
+      <li aria-hidden="true"><span>95</span>+</li>
+      <li aria-hidden="true"><span>96</span>+</li>
+      <li aria-hidden="true"><span>97</span>+</li>
+      <li aria-hidden="true"><span>98</span>+</li>
+      <li aria-hidden="true"><span>99</span>+</li>
+      <li aria-hidden="true"><span>100</span>+</li>
+      <li aria-hidden="true"><span>101</span><i></i></li>
+        </ol>
+      </section>
+
+      <article class="study" id="notes-newyear-gifts" aria-labelledby="notes-newyear-gifts-title" tabindex="-1">
+        <div>
+          <p class="byline">制作ノート 02 · 新年メッセージ袋</p>
+          <h2 id="notes-newyear-gifts-title">旧暦の大晦日、誰の午後8時を使う？</h2>
+          <p>台北で年越しの料理をしているとします。食卓につくころ、東京の家族にメッセージを読んでほしい。コンロを見ながら時計を気にしなくていいよう、送ることと開くことを分けました。旧暦の大晦日を選んでリンクを先に送ると、家族にはカウントダウンが見え、同じリンクでカードを読めます。</p>
+          <p>送り主のタイムゾーンが、全員の開封時刻を決めます。台北の午後8時は、東京ではすでに午後9時です。それぞれの端末が現地の午後8時を待つと、東京の家族は一時間早くサプライズを受け取ります。</p>
+          <h3>開封の一秒前に、メッセージは読める？</h3>
+          <p>同じサンプルカードを、2027年2月5日に合わせた時計で手元で試しました。台北時間 19:59:59 では、サーバーは封をした状態と時刻だけを返しました。20:00:00 になると、「好きなぜんざいの分までお腹を空けておいて！」という文が応答に入りました。</p>
+        </div>
+        <div class="screens">
+          <figure>
+            <a href="/images/newyear-sealed.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/images/newyear-sealed.webp" width="716" height="868" alt="2月5日午後8時に開く、封をしたピンクの封筒を示す繁体字中国語のカウントダウン"></a>
+            <figcaption>開封前 · 残り 10 分 10 秒</figcaption>
+          </figure>
+          <figure>
+            <a href="/images/newyear-opened.webp" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/images/newyear-opened.webp" width="716" height="760" alt="家族の料理担当から届いた、夕食とぜんざいを約束する繁体字中国語の開封済みカード"></a>
+            <figcaption>開封後 · 同じリンク</figcaption>
+          </figure>
+        </div>
+      </article>
+
+
+      <section class="updates" id="updates" aria-labelledby="updates-title" tabindex="-1">
+        <h2 id="updates-title">作品の更新履歴</h2>
+        <section class="update-group" aria-labelledby="updates-camai">
+          <h3 id="updates-camai"><a href="#camai">04 · CAMai <span aria-hidden="true">↑</span></a></h3>
+          <ol>
+            <li>
+              <time datetime="2026-12-21">2026年12月21日</time>
+              <div>
+                <h4>日本、台湾、北海道の山の案内を追加</h4>
+                <p>日本と台湾は地域ごとにカメラを探せます。北海道のページでは大雪山を二つの角度から見比べ、稜線と雲の位置を確認できます。</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-20">2026年12月20日</time>
+              <div>
+                <h4>CAMai を公開</h4>
+                <p>世界の一覧からカメラを選び、現地時刻と映像を確認できます。日本の山のページには、視界と積雪についての AI メモもあります。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+        <section class="update-group" aria-labelledby="updates-pixshort">
+          <h3 id="updates-pixshort"><a href="#pixshort">03 · PixShort <span aria-hidden="true">↑</span></a></h3>
+          <ol>
+            <li>
+              <time datetime="2026-12-20">2026年12月20日</time>
+              <div>
+                <h4>PixShort を公開</h4>
+                <p>サンプル記事で動画を試し、場面ごとに原稿と画面を確認できます。自分の文章や公開リンクも使えます。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+        <section class="update-group" aria-labelledby="updates-newyear-gifts">
+          <h3 id="updates-newyear-gifts"><a href="#newyear-gifts">02 · 新年メッセージ袋 <span aria-hidden="true">↑</span></a></h3>
+          <ol>
+            <li>
+              <time datetime="2026-12-20">2026年12月20日</time>
+              <div>
+                <h4><a href="#notes-newyear-gifts">時差をまたいでカードを開く制作ノート <span aria-hidden="true">↑</span></a></h4>
+                <p>最初の制作ノートでは、台北と東京で同じカードが同じ瞬間に開く様子を、画面写真と開封一秒前の試験結果とともに紹介しています。</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-19">2026年12月19日</time>
+              <div>
+                <h4>動画のダウンロードが止まっても再試行</h4>
+                <p>購入した動画の読み込みが止まっても、同じページで再試行できます。選んだ版のままダウンロードします。</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-17">2026年12月17日</time>
+              <div>
+                <h4>三言語で72のあいさつ</h4>
+                <p>繁体字中国語、英語、日本語に、元日向けと旧正月向けのあいさつが各12あります。一つ選ぶと、対応する祝日が入った下書きが始まります。</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-15">2026年12月15日</time>
+              <div>
+                <h4>自分の言葉で祝福を試写</h4>
+                <p>同じタブを再読み込みすると、書きかけの下書きを続けられます。「自分の祝福で試写」を選ぶと、サンプル動画の最後に文章が入ります。</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-12">2026年12月12日</time>
+              <div>
+                <h4>新年メッセージ袋を公開</h4>
+                <p>カードを先に送れます。元日か旧暦の大晦日を選び、カウントダウンとカードを兼ねるリンクを共有します。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+        <section class="update-group" aria-labelledby="updates-amex-web">
+          <h3 id="updates-amex-web"><a href="#amex-web">01 · 美運優惠：近くのカード優待マップ <span aria-hidden="true">↑</span></a></h3>
+          <ol>
+            <li>
+              <time datetime="2026-12-23">2026年12月23日</time>
+              <div>
+                <h4>美運優惠を offer.cards で公開</h4>
+                <p>台湾または日本発行のアメリカン・エキスプレスカードを選び、近くの優待を探すか、空港コードを入れてラウンジを調べられます。</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </section>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <a href="/ja/#works">← すべての作品へ戻る</a>
+    <a href="/privacy.html?lang=ja">プライバシー</a>
+    <a href="mailto:support@0x6.ai">お問い合わせ</a>
+  </footer>
+</body>
+</html>

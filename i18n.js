@@ -12,13 +12,17 @@
   const SUPPORTED = (document.body.dataset.langs || "zh-Hant en").split(/\s+/).filter((code) => ALL.includes(code));
   const fixedLang = document.body.dataset.fixedLang;
   const alternate = document.querySelector("[data-language-alternate]");
-  if (fixedLang === "zh-Hant" && alternate && urlLang() === "en") {
-    const legacy = new URL(location.href);
-    const destination = new URL(alternate.href);
-    legacy.searchParams.delete("lang");
-    destination.search = legacy.search;
-    destination.hash = legacy.hash;
-    location.replace(destination);
+  const requested = urlLang();
+  if (fixedLang === "zh-Hant" && (requested === "en" || requested === "ja")) {
+    const match = document.querySelector(`[data-language-alternate][hreflang="${requested}"]`) || alternate;
+    if (match) {
+      const legacy = new URL(location.href);
+      const destination = new URL(match.href);
+      legacy.searchParams.delete("lang");
+      destination.search = legacy.search;
+      destination.hash = legacy.hash;
+      location.replace(destination);
+    }
   }
   let dict = null;
   let lang = detectLang();
@@ -37,7 +41,7 @@
   }
 
   function detectLang() {
-    if (SUPPORTED.includes(fixedLang)) return fixedLang;
+    if (ALL.includes(fixedLang)) return fixedLang;
     const fromUrl = urlLang();
     if (SUPPORTED.includes(fromUrl)) return fromUrl;
     try {
@@ -67,7 +71,7 @@
   }
 
   function lineUrl() {
-    return LINE_STORE_BASE + (lang === "zh-Hant" ? "zh-Hant" : "en");
+    return LINE_STORE_BASE + (lang === "zh-Hant" ? "zh-Hant" : lang === "ja" ? "ja" : "en");
   }
 
   function setPressed() {

@@ -20,12 +20,12 @@ const art = {
   </g>${pin(250,212,1.2,"#fe7644")}<g transform="translate(150 174)">
     <path d="M-21 66-5 0H5L21 66" fill="#f67931"/><path d="M-12 26H12L16 43H-16Z" fill="white"/>
     <rect x="-30" y="63" width="60" height="9" rx="3" fill="#ff9150"/></g>`,
-  lunch: (en) => `<g transform="rotate(7 220 140)">
+  lunch: (lang) => `<g transform="rotate(7 220 140)">
     <path d="M95 17H323V291${repeat(12,()=> "l-9.5 -8 -9.5 8")}Z" fill="#fffbec"/>
     <g font-family="monospace" fill="#21443f" font-size="19"><text x="209" y="55" text-anchor="middle" font-weight="700">0x6 MARKET</text>
     <path d="M120 75H298M120 169H298" stroke="#66837c" stroke-width="2" stroke-dasharray="4 4"/>
-    <text x="120" y="112">${en?"Bento":"便當"}</text><text x="120" y="146">${en?"Detergent":"洗衣精"}</text>
-    <text x="120" y="204">${en?"Total":"合計"}</text>
+    <text x="120" y="112">${lang==="en"?"Bento":lang==="ja"?"弁当":"便當"}</text><text x="120" y="146">${lang==="en"?"Detergent":lang==="ja"?"洗剤":"洗衣精"}</text>
+    <text x="120" y="204">${lang==="en"?"Total":"合計"}</text>
     <g text-anchor="end"><text x="298" y="112">¥430</text><text x="298" y="146">¥550</text><text x="298" y="204" font-size="25" font-weight="700">¥980</text></g>
     ${repeat(42,i=>`<rect x="${128+i*4}" y="226" width="${1+i*i%3}" height="30"/>`)}</g>
     <path class="scan" d="M84 34H334" stroke="#3be398" stroke-width="4"/>
@@ -70,6 +70,6 @@ const art = {
     <ellipse cx="210" cy="159" rx="213" ry="38" transform="rotate(-16 210 159)" stroke="#f6c6fb" stroke-width="2" fill="none"/>
     <circle cx="375" cy="86" r="9" fill="#ffe4a7"/></g>`
 };
-export function foreground(key,en) {
-  return `<svg class="day-object" viewBox="0 0 420 320" aria-hidden="true" focusable="false">${art[key](en)}</svg>`;
+export function foreground(key,lang) {
+  return `<svg class="day-object" viewBox="0 0 420 320" aria-hidden="true" focusable="false">${art[key](lang)}</svg>`;
 }

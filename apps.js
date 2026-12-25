@@ -31,7 +31,7 @@
   };
   const L = (v) => pickLang(v, lang());
   const ui = (k) => (UI[lang()] || UI["zh-Hant"])[k] ?? UI["zh-Hant"][k];
-  const lineUrl = () => LINE_STORE_BASE + (lang() === "zh-Hant" ? "zh-Hant" : "en");
+  const lineUrl = () => LINE_STORE_BASE + (lang() === "zh-Hant" ? "zh-Hant" : lang() === "ja" ? "ja" : "en");
   const urlOf = (app) => (app.url === "{LINE}" ? lineUrl() : L(app.localizedUrl) || app.url);
 
   function el(tag, attrs = {}, ...children) {
@@ -78,7 +78,7 @@
         el("img", { src: app.image, alt: "", loading: "lazy", decoding: "async" }),
         el("div", { class: "sites-count", "aria-hidden": "true" },
           el("strong", { text: count }), " / " + app.goal,
-          el("small", { text: lang() === "en" ? "Sites live" : "已上線網站" })),
+          el("small", { text: lang() === "en" ? "Sites live" : lang() === "ja" ? "公開中のサイト" : "已上線網站" })),
         el("div", { class: "sites-strip" }, preview));
     }
     if (app.visual === "x") {
@@ -195,11 +195,13 @@
     const preview = sites.slice(0, SITE_PREVIEW_LIMIT);
     const summary = {
       "zh-Hant": preview.map(site => site.name["zh-Hant"]).join("、"),
-      en: preview.map(site => site.name.en).join(", ")
+      en: preview.map(site => site.name.en).join(", "),
+      ja: preview.map(site => site.name.ja || site.name.en).join("、")
     };
     const description = {
       "zh-Hant": progress + " 已上線 · " + summary["zh-Hant"],
-      en: progress + " live · " + summary.en
+      en: progress + " live · " + summary.en,
+      ja: progress + " 公開中 · " + summary.ja
     };
     return listed.filter(a => a === first || !sites.includes(a)).map(a =>
       a === first ? { ...group, sites, summary, description } : a);
