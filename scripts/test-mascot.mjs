@@ -59,6 +59,15 @@ test("mascot assets stay under budget and avoid layout animation", () => {
   assert.match(css, /user-select:none/);
   assert.doesNotMatch(css, /backdrop-filter/);
   assert.match(js, /pointer: coarse/);
+  assert.match(js, /hover: hover/);
+  assert.match(js, /pointerType/);
+  assert.match(js, /1200\+300\*Math\.random\(\)/);
+  assert.match(js, /2e3\+1800\*Math\.random\(\)/);
+  assert.match(js, /\/mascot\.css\?v=mascot3/);
+  assert.doesNotMatch(js, /classList\.contains\("is-on"\)/);
+  assert.doesNotMatch(js, /l\.matches\?0/);
+  assert.doesNotMatch(css, /prefers-reduced-motion:reduce\)\{\s*\.mascot-cat/);
+  assert.match(css, /prefers-reduced-motion:reduce\)\{\s*\.mascot-art/);
 });
 
 test("homepages lazy-load the mascot after window.load", () => {
@@ -67,8 +76,8 @@ test("homepages lazy-load the mascot after window.load", () => {
     const { document } = parseHTML(html);
     assert.equal(document.body.dataset.page, "index");
     assert.match(html, /requestIdleCallback/);
-    assert.match(html, /\/mascot\.js\?v=mascot2/);
-    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot2"]'), null);
+    assert.match(html, /\/mascot\.js\?v=mascot3/);
+    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot3"]'), null);
     assert.ok(document.getElementById("portfolio-snapshot"));
   }
 });
