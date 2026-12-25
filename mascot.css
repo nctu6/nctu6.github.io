@@ -64,5 +64,5 @@
 .mascot-toggle{background:#111622;}
 }
 @media (prefers-reduced-motion:reduce){
-.mascot-cat,.mascot-art,.mascot-heart,.mascot-mood,.mascot-party span,.mascot-bubble{animation:none!important;transition:none!important;}
+.mascot-art,.mascot-heart,.mascot-mood,.mascot-party span,.mascot-bubble{animation:none!important;transition:none!important;}
 }
