@@ -62,6 +62,11 @@
     { "pattern": "https://tallybud.0x6.ai/ja/*", "zone_name": "0x6.ai" },
     { "pattern": "https://tallybud.0x6.ai/guide*", "zone_name": "0x6.ai" },
     { "pattern": "https://tallybud.0x6.ai/support*", "zone_name": "0x6.ai" },
-    { "pattern": "https://tallybud.0x6.ai/privacy*", "zone_name": "0x6.ai" }
+    { "pattern": "https://tallybud.0x6.ai/privacy*", "zone_name": "0x6.ai" },
+    { "pattern": "https://camai.cc/*", "zone_name": "camai.cc" },
+    { "pattern": "https://sfr.0x6.ai/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://keep.0x6.ai/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://atc.0x6.ai/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://tallybud.0x6.ai/*", "zone_name": "0x6.ai" }
   ]
 }

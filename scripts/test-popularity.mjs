@@ -37,6 +37,66 @@ test("count only successful HTML navigations and ignore automated requests", () 
   assert.equal(navigation(req(),new Response("",{status:404,headers:{"content-type":"text/html"}})),false);
 });
 
+test("query-bearing homepages count once, omit parameters from D1 and normalize only AtC's origin request", async t => {
+  const {routes} = JSON.parse(read("worker/popularity/wrangler.jsonc"));
+  const bypass = JSON.parse(read("worker/popularity/bypass.json"));
+  const robots = JSON.parse(read("worker/robots/wrangler.jsonc")).routes;
+  const writes=[], pending=[], forwarded=[];
+  const origin = async req => {
+    forwarded.push(req);
+    if (req.url.includes("?lang=en")) return Response.redirect("https://camai.cc/en/",301);
+    return html();
+  };
+  t.mock.method(globalThis, "fetch", origin);
+  const env={KEEP:{fetch:origin}, DB:{prepare:()=>({bind:(...args)=>({run:()=>writes.push(args)})})}};
+  const ctx={waitUntil:p=>pending.push(p),passThroughOnException(){}};
+  for (const [host,[id]] of sites) {
+    const base="https://"+host+"/";
+    assert.ok(routes.some(r=>r.pattern===base+"*"),host);
+    assert.ok(!bypass[host]?.includes("*"));
+    if (host.endsWith(".0x6.ai") && host!=="keep.0x6.ai") {
+      assert.ok(robots.some(r=>r.pattern===base+"robots.txt"),host);
+    }
+    const target=base+"?utm_source=0x6.ai&utm_campaign=a%2Fb&ref=one&ref=two";
+    const start=writes.length;
+    for (const req of [
+      new Request(target,{headers}),
+      new Request(target,{headers,method:"HEAD"}),
+      new Request(target,{headers:{...headers,"user-agent":"Mozilla/5.0 Googlebot"}}),
+      new Request(target,{headers:{...headers,"sec-purpose":"prefetch"}}),
+      new Request(base+"other?utm_source=0x6.ai",{headers}),
+    ]) {
+      assert.equal((await worker.fetch(req,env,ctx)).status,200);
+      const upstream=forwarded.at(-1);
+      assert.equal(upstream.url,host==="atc.0x6.ai" && req.url===target ? base : req.url);
+      assert.equal(upstream.method,req.method);
+      assert.equal(upstream.headers.get("accept"),req.headers.get("accept"));
+      assert.equal(new URL(req.url).searchParams.get("utm_source"),"0x6.ai");
+    }
+    await Promise.all(pending);
+    assert.equal(writes.length,start+1,host);
+    assert.equal(writes[start][0],id);
+    assert.equal(writes[start].length,2);
+    assert.match(writes[start][1],/^\d{4}-\d\d-\d\d$/);
+  }
+  const redirect=await worker.fetch(new Request("https://camai.cc/?lang=en&utm_source=0x6.ai",{headers}),env,ctx);
+  assert.equal(redirect.status,301);
+  await Promise.all(pending);
+  assert.equal(writes.length,sites.size);
+});
+
+test("non-page services stay on their own origins",()=>{
+  const bypass=JSON.parse(read("worker/popularity/bypass.json"));
+  for (const [host,paths] of Object.entries({
+    "camai.cc":["api/views","internal/refresh","image/12345/example.jpg"],
+    "atc.0x6.ai":["api/v1/taiwan/coverage","health"],
+    "tallybud.0x6.ai":["auth/apple/callback","auth/google?x=1","backup","session","account","health"],
+    "sfr.0x6.ai":["assets/example.png","site.css?v=2"]
+  })) {
+    for (const p of paths) assert.ok(bypass[host].some(entry=>entry.endsWith("*") && p.startsWith(entry.slice(0,-1))),host+"/"+p);
+  }
+});
+
 test("keep responses pass through unchanged, private routes and assets never count",async()=>{
   const calls=[], pending=[];
   const response=html();

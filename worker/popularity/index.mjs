@@ -79,7 +79,12 @@ export default {
     // Keep uses a Worker Route, the other six use Worker Custom Domains.
     const keep = url.hostname === "keep.0x6.ai";
     if (!keep) ctx.passThroughOnException();
-    const response = await (keep ? env.KEEP.fetch(request) : fetch(request));
+    // AtC rejects query strings even on its static homepage. Preserve the
+    // visitor's URL, but request the plain document from this origin only.
+    const plainHome = url.hostname === "atc.0x6.ai" && url.pathname === "/" &&
+      url.search && (request.method === "GET" || request.method === "HEAD");
+    const upstream = plainHome ? new Request(url.origin + "/", request) : request;
+    const response = await (keep ? env.KEEP.fetch(upstream) : fetch(upstream));
     if (paths.includes(url.pathname) && navigation(request, response)) {
       ctx.waitUntil(count(env.DB, id, new Date()));
     }

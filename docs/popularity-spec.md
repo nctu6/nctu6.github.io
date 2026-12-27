@@ -54,12 +54,22 @@ Taipei date and daily count. A read of the feed freezes the total for the preced
 No historical traffic is inferred. A database failure returns 503 so the collector keeps the prior value.
 
 For a new installation apply `worker/popularity/schema.sql` to the configured D1 database.
-Before publishing the routes, check the no-script route exceptions in `worker/popularity/bypass.json`
-on PixShort and New Year Gifts. They keep APIs, private pages and rendering paths on their original
-custom domains. These two sites need a root wildcard for language query strings. Other sites use
-scoped routes. Exact routes exclude URLs with query strings. Keep uses a service binding to its
-existing Worker. All other public responses pass through from the custom-domain origin.
-AtC's existing path allowlist must include `/popularity.json` for GET and HEAD without a query.
+All seven HTTPS hosts need a trailing `/*` route because [Cloudflare route matching](https://developers.cloudflare.com/workers/configuration/routing/routes/)
+includes the query string. The Worker checks the pathname against the site's public list.
+Bare and tagged homepages increment the same counter. Redirects, assets and non-page traffic
+do not count. No query parameter enters D1.
+
+Before publishing a wildcard, install each suffix listed in `worker/popularity/bypass.json`
+as a no-script route under `https://<host>/`. These exceptions keep API, authentication,
+media and private traffic on their original custom domains. Keep uses the existing
+`keep-site` binding. Preserve the exact robots.txt routes for SFR, AtC and Tallybud
+in `worker/robots/wrangler.jsonc` and Keep's exact route to `keep-site`.
+
+AtC's path allowlist permits GET and HEAD with a query only for the HTTPS root.
+Keep the empty-query restriction for other paths, including `/popularity.json`.
+The AtC origin rejects queries on its static homepage, so the Worker strips them only
+from this upstream request. The browser keeps its original URL. Pass other sites'
+queries through unchanged, including CAMai's language redirects.
 Verify each feed with the collector's user agent and compare each homepage snapshot with the aggregate.
 
 ## Concurrent refreshes

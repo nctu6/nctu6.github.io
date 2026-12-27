@@ -1,4 +1,32 @@
 {
+  "camai.cc": [
+    "api/*",
+    "internal/*",
+    "image/*",
+    "assets/*",
+    "style.css*",
+    "robots.txt",
+    "sitemap.xml"
+  ],
+  "sfr.0x6.ai": [
+    "assets/*",
+    "site.css*",
+    "sitemap.xml"
+  ],
+  "atc.0x6.ai": [
+    "api/*",
+    "health*",
+    "site-assets/*"
+  ],
+  "tallybud.0x6.ai": [
+    "api/*",
+    "auth/*",
+    "session*",
+    "account*",
+    "backup*",
+    "health*",
+    "site-assets/*"
+  ],
   "pixshort.mov": [
     "api/*",
     "internal/*",
