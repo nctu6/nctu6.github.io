@@ -1,0 +1,72 @@
+/* Original scenes, typography and foreground props remain in place. */
+.festival-sky,.festival-weather,.festival-toy {
+  position:absolute; pointer-events:none; user-select:none; color:#ffecae;
+}
+.festival-sky {
+  inset:0 0 0 38%; overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 15%);
+  background:radial-gradient(ellipse at 52% 0%,color-mix(in srgb,var(--glow) 24%,transparent),transparent 75%);
+}
+.festival-sky > svg {
+  width:100%; height:100%; display:block;
+  filter:drop-shadow(0 3px 5px #24143338);
+}
+.festival-sky[data-festival=spring],.festival-weather[data-festival=spring] {color:#ffb7a8}
+.festival-weather {
+  inset:0; overflow:hidden; contain:strict; z-index:2;
+  background:radial-gradient(ellipse 16% 60% at 0 26%,color-mix(in srgb,var(--glow) 14%,transparent),transparent),
+    radial-gradient(ellipse 15% 72% at 100% 79%,color-mix(in srgb,var(--glow) 16%,transparent),transparent);
+}
+.festival-drift,.festival-toy > * {position:absolute; display:block}
+.festival-drift {top:-32px}
+.festival-drift:nth-child(n+4) {max-width:18px}
+.festival-drift svg,.festival-toy i svg {display:block;width:100%}
+.festival-toy {width:0;height:0}
+.festival-toy > svg {
+  width:34px; height:34px; left:-17px; top:-17px;
+  filter:drop-shadow(0 2px 3px #14102180);
+}
+.festival-toy i {width:15px;left:-7px;top:-7px}
+.festival-toy i:nth-child(2n),.festival-drift:nth-child(3n) {color:#ffc4d8}
+.festival-toy i:nth-child(3n),.festival-drift:nth-child(3n+1) {color:#a3f3ff}
+@media(max-width:740px) {
+  .festival-sky {left:0;mask-image:none}
+  .festival-drift {max-width:14px}
+  .festival-drift:nth-child(n+4) {--alpha:.2!important}
+  .festival-drift:nth-child(n+8) {display:none}
+  .festival-toy > svg {width:28px;height:28px;left:-14px;top:-14px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .festival-bloom {animation:festival-bloom 6s ease-out -1.8s infinite}
+  .festival-bloom.late {animation-delay:-4.3s}
+  .festival-sway {animation:festival-sway 5s ease-in-out infinite alternate}
+  .festival-drift {animation:festival-fall var(--period) var(--delay) linear infinite}
+  .festival-drift svg {animation:festival-rock 3.2s var(--delay) ease-in-out infinite alternate}
+  [data-festival=lantern] .festival-drift,[data-festival=hearts] .festival-drift {animation-direction:reverse}
+  [data-festival=halloween] .festival-drift {animation-name:festival-flit}
+  .festival-toy:not([data-strike]) > svg {animation:festival-arrive .46s ease-out both}
+}
+@keyframes festival-bloom {
+  0% {transform:scale(.14);opacity:0}
+  14% {transform:scale(.94);opacity:1}
+  58% {transform:scale(1.04);opacity:.9}
+  88%,100% {transform:translateY(14px) scale(1.1);opacity:0}
+}
+@keyframes festival-sway {to {transform:translateY(-20px) rotate(6deg)}}
+@keyframes festival-rock {from {transform:translateX(-12px) rotate(-26deg)} to {transform:translateX(12px) rotate(28deg)}}
+@keyframes festival-fall {
+  0%,100% {opacity:0}
+  15%,84% {opacity:var(--alpha)}
+  to {transform:translate3d(0,calc(100vh + 70px),0)}
+}
+@keyframes festival-flit {
+  0% {opacity:0;transform:translate(-42px,100vh)}
+  30% {opacity:var(--alpha);transform:translate(35px,65vh)}
+  67% {opacity:var(--alpha);transform:translate(-60px,44vh)}
+  100% {opacity:0;transform:translate(40px,0)}
+}
+@keyframes festival-arrive {
+  from {transform:translateY(-60px) rotate(-22deg) scale(.6);opacity:0}
+  65% {transform:translateY(4px) rotate(9deg);opacity:1}
+  to {transform:translateY(0)}
+}

@@ -96,7 +96,7 @@ ${catMarkup("black")}${catMarkup("white")}
     const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
     const ids = ["black", "white"];
     const makeCat = (phase) => ({
-      phase, x: 0, y: 0, face: 1, step: 0, timer: 0, motion: null, lastPet: "", petCool: 0,
+      phase, trips: 0, x: 0, y: 0, face: 1, step: 0, timer: 0, motion: null, lastPet: "", petCool: 0,
     });
     const state = {
       black: makeCat(0), white: makeCat(2),
@@ -104,7 +104,7 @@ ${catMarkup("black")}${catMarkup("white")}
       clickTimer: 0, scrollTimer: 0, yarnTimer: 0, tapAt: 0, tapId: "", pettedAt: 0, quota: null,
     };
     const active = () => !state.paused && !state.asleep;
-    let width, height, lanes;
+    let width, height, lanes, festivals;
     const bubbleShift = (id) => {
       const bubble = cats[id].querySelector(".mascot-bubble");
       const room = Math.min(220, width - 24);
@@ -211,7 +211,8 @@ ${catMarkup("black")}${catMarkup("white")}
       return landing(x, y, first ? null : state[other(id)]);
     };
 
-    const stop = (id) => {
+    const stop = (id, keepToy = false) => {
+      if (!keepToy) festivals?.cancel(id);
       const cat = state[id];
       const el = cats[id];
       clearTimeout(cat.timer);
@@ -243,8 +244,8 @@ ${catMarkup("black")}${catMarkup("white")}
       });
     };
 
-    const move = (id, dest, done, walk = false) => {
-      stop(id);
+    const move = (id, dest, done, walk = false, chasing = false) => {
+      stop(id, chasing);
       const cat = state[id];
       const el = cats[id];
       const { x, y } = cat;
@@ -253,7 +254,7 @@ ${catMarkup("black")}${catMarkup("white")}
       Object.assign(cat, dest);
       paint(id);
       if (dist < 1) return done();
-      walk = walk || (Math.abs(y - dest.y) < 1 && dist < 100 && !dest.lane.branch);
+      walk = walk || (!chasing && Math.abs(y - dest.y) < 1 && dist < 100 && !dest.lane.branch);
       let frames, duration;
       if (walk) {
         let beat = 0;
@@ -293,11 +294,29 @@ ${catMarkup("black")}${catMarkup("white")}
       move(id, { x: end, y, lane }, () => schedule(id, rand(700, 1300)), true);
       return true;
     };
+    // A toy arrives just ahead of the cat. Use the same safe landings, flight
+    // and interruptible timer as ordinary jumps, including on a tap to call.
+    const pounce = (id, dest, called = false) => {
+      if (!festivals?.ready() || !yarn.hidden || !news.hidden || !chat.hidden) return false;
+      stop(id);
+      const cat = state[id];
+      cat.face = dest.x >= cat.x ? 1 : -1;
+      paint(id);
+      const strike = festivals.offer(id, dest, size(), cat.face, width);
+      cat.timer = setTimeout(() => move(id, dest, () => {
+        setPose(id, strike() || "idle");
+        if (called) mood(id, "♥");
+        schedule(id, 1950);
+      }, false, true), called ? 100 : 380);
+      return true;
+    };
     const roam = (id) => {
       if (!active()) return;
       const cat = state[id];
       cat.phase++;
-      move(id, destination(id), () => {
+      const dest = destination(id);
+      if (cat.trips++ % 3 === 0 && pounce(id, dest)) return;
+      move(id, dest, () => {
         const pose = pick(["idle", "idle", "idle", "blep", "purr", "sleep", "play"]);
         if (!reduced.matches && pose === "idle" && !cat.lane.branch && stroll(id)) return;
         setPose(id, pose);
@@ -406,7 +425,9 @@ ${catMarkup("black")}${catMarkup("white")}
       const y = event.clientY - size() * 0.9;
       const distance = (cat) => Math.hypot(cat.x - x, cat.y - y);
       const id = distance(state.black) <= distance(state.white) ? "black" : "white";
-      move(id, landing(x, y, state[other(id)]), () => {
+      const dest = landing(x, y, state[other(id)]);
+      if (pounce(id, dest, true)) return;
+      move(id, dest, () => {
         setPose(id, "happy");
         mood(id, "♥");
         schedule(id, 2200);
@@ -448,6 +469,7 @@ ${catMarkup("black")}${catMarkup("white")}
       store(localStorage, SLEEP_KEY, asleep ? "1" : "0");
       cats.black.hidden = cats.white.hidden = yarnBtn.hidden = asleep;
       root.classList.toggle("is-asleep", asleep);
+      festivals?.sync();
       if (asleep) closePanels();
       else arrange(true);
       applyCopy();
@@ -646,6 +668,7 @@ ${catMarkup("black")}${catMarkup("white")}
 
     document.addEventListener("visibilitychange", () => {
       state.paused = document.hidden;
+      festivals?.sync();
       root.classList.toggle("is-paused", state.paused);
       if (state.paused) halt();
       else arrange();
@@ -653,13 +676,19 @@ ${catMarkup("black")}${catMarkup("white")}
     document.addEventListener("click", callCat);
     addEventListener("scroll", queueMeasure, { passive: true });
     addEventListener("resize", queueMeasure);
-    reduced.addEventListener("change", queueMeasure);
+    reduced.addEventListener("change", () => { festivals?.sync(); queueMeasure(); });
     const observer = new MutationObserver(queueMeasure);
     for (const list of document.querySelectorAll("#works-list, #popular-list")) {
       observer.observe(list, { childList: true });
     }
     const day = document.querySelector(".day");
-    if (day) observer.observe(day, { attributeFilter: ["data-current"] });
+    if (day) {
+      observer.observe(day, { attributeFilter: ["data-current"] });
+      import("/festivals.js?v=1").then(({ installFestivals }) => {
+        festivals = installFestivals({ stage, day, active, reduced });
+        festivals.sync();
+      }).catch(() => { /* The cats can still play without seasonal art. */ });
+    }
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         clearTimeout(state.clickTimer);
@@ -682,7 +711,7 @@ ${catMarkup("black")}${catMarkup("white")}
       if (document.querySelector('link[href^="/mascot.css"]')) return boot();
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = "/mascot.css?v=mascot8";
+      link.href = "/mascot.css?v=mascot9";
       link.onload = boot;
       link.onerror = boot;
       document.head.appendChild(link);

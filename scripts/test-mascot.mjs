@@ -102,7 +102,7 @@ test("mascot assets stay under budget and avoid layout animation", () => {
   assert.doesNotMatch(css, /backdrop-filter/);
   assert.match(js, /hover: hover/);
   assert.match(js, /pointerType/);
-  assert.match(js, /\/mascot\.css\?v=mascot8/);
+  assert.match(js, /\/mascot\.css\?v=mascot9/);
   assert.doesNotMatch(js, /classList\.contains\("is-on"\)/);
   assert.doesNotMatch(js, /matches\?0/);
   assert.doesNotMatch(css, /prefers-reduced-motion:reduce\)\{\s*\.mascot-cat/);
@@ -115,8 +115,8 @@ test("homepages lazy-load the mascot after window.load", () => {
     const { document } = parseHTML(html);
     assert.equal(document.body.dataset.page, "index");
     assert.match(html, /requestIdleCallback/);
-    assert.match(html, /\/mascot\.js\?v=mascot8/);
-    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot8"]'), null);
+    assert.match(html, /\/mascot\.js\?v=mascot9/);
+    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot9"]'), null);
     assert.ok(document.getElementById("portfolio-snapshot"));
     assert.ok(document.querySelector(".popular-card"));
     assert.ok(document.querySelector(".work-tile"));
