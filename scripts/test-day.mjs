@@ -101,6 +101,39 @@ for (const lang of ["zh-Hant","en","ja"]) {
     });
     return document;
   }
+  test(lang+" · the studio opens at night and changes only on a deliberate choice",()=>{
+    const { document, window } = parseHTML(home);
+    const studio = document.querySelector(".studio");
+    const buttons = [...studio.querySelectorAll(".chapter")];
+    const selected = name => {
+      assert.equal(studio.dataset.current,name);
+      assert.deepEqual(buttons.filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.dataset.scene),[name]);
+      assert.deepEqual([...studio.querySelectorAll(".moment:not([inert])")].map(m=>m.dataset.key),[name]);
+    };
+    selected("train");
+    assert.match(studio.querySelector(".studio-intro").textContent,/TAIDE/);
+    assert.deepEqual([...studio.querySelectorAll("[data-seat]")].map(n=>n.dataset.seat),["black","white"]);
+    assert.equal(studio.querySelector(".studio-city").getAttribute("src"),"/assets/window/city.svg");
+    assert.ok(studio.querySelector(".studio-yarn button[aria-label]"));
+    const notifications = [];
+    studio.addEventListener("studiochange",()=>notifications.push(studio.dataset.current));
+    runInNewContext(read("studio.js"),{document,Event:window.Event});
+    buttons[2].click();
+    buttons[0].click();
+    selected("morning");
+    buttons[0].dispatchEvent(Object.assign(new window.Event("keydown"),{key:"ArrowRight"}));
+    selected("lunch");
+    const touch = (type, x, y) => studio.dispatchEvent(Object.assign(new window.Event(type),{
+      [type==="touchstart"?"touches":"changedTouches"]:[{clientX:x,clientY:y}]
+    }));
+    touch("touchstart",180,90);
+    touch("touchend",90,260);
+    selected("lunch");
+    touch("touchstart",180,90);
+    touch("touchend",80,85);
+    selected("train");
+    assert.deepEqual(notifications,["morning","lunch","train"]);
+  });
   test(lang+" · static links and scene artwork",()=>{
     for (const [source,isTour] of [[home,false],[tour,true]]) {
       const { document } = parseHTML(source);

@@ -127,7 +127,7 @@ export function decorate(day, stage, type, still) {
   if (type === "christmas" || type === "spring") sky.firstElementChild.setAttribute("preserveAspectRatio", "xMidYMin slice");
   if (type === "dragon") sky.firstElementChild.setAttribute("preserveAspectRatio", "xMidYMax slice");
   const place = () => {
-    const art = day.querySelector(".moment:not([inert]) .day-object");
+    const art = day.querySelector(".studio-city, .moment:not([inert]) .day-object");
     if (art) art.before(sky);
   };
   place();

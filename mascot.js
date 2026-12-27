@@ -10,7 +10,7 @@
     { pose: "blep", icons: ["♡", "？"] },
   ];
   const LEDGES = ".day, .moment-copy, .timebar, .popular-card, .work-tile, .tile-thumb, .section-head, .maker, .contact-panel, .site-footer";
-  const KEEP_CLEAR = ".site-header, main a, main button, main input, main select, main h2, main p, .eyeline, .tile-avatar, .tile-domain, .chip, .work-tile > .icon, .site-footer a";
+  const KEEP_CLEAR = ".site-header, main a, main button, main input, main select, main h1, main h2, main p, .eyeline, .tile-avatar, .tile-domain, .chip, .work-tile > .icon, .site-footer a";
   const I18N = {
     "zh-Hant": {
       black: "黑貓", white: "白貓", newsHint: "點我看最新 X AI 熱門新聞", chatHint: "問我 0x6.ai 作品的事！",
@@ -106,7 +106,9 @@ ${catMarkup("black")}${catMarkup("white")}
       clickTimer: 0, scrollTimer: 0, yarnTimer: 0, tapAt: 0, tapId: "", pettedAt: 0, quota: null,
     };
     const active = () => !state.paused && !state.asleep;
-    let width, height, lanes, festivals, obstacles;
+    let width, height, lanes, festivals, obstacles, guideTimer;
+    const sillBall = document.querySelector(".studio-yarn button");
+    const seats = [...document.querySelectorAll("[data-seat]")];
     const bubbleShift = (id) => {
       const bubble = cats[id].querySelector(".mascot-bubble");
       const room = Math.min(220, width - 24);
@@ -134,6 +136,12 @@ ${catMarkup("black")}${catMarkup("white")}
       width = stage.clientWidth;
       height = stage.clientHeight - safeEl.getBoundingClientRect().height;
       const s = size();
+      if (sillBall) {
+        // Dock the controls above the paper edge while the sill is in view.
+        const ball = sillBall.getBoundingClientRect();
+        const rise = height - ball.top - ball.height / 2 - 32;
+        root.style.setProperty("--rise", (rise > 0 && rise < 205 ? rise : 0) + "px");
+      }
       obstacles = [sleepBtn.getBoundingClientRect(), yarnBtn.getBoundingClientRect()];
       for (const node of document.querySelectorAll(KEEP_CLEAR)) {
         if (node.closest("[inert], [hidden], .mascot-root")) continue;
@@ -141,7 +149,7 @@ ${catMarkup("black")}${catMarkup("white")}
         if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= height) continue;
         // A full-width heading can have enough empty room beside the text
         // for a cat, especially on a narrow phone.
-        if (node.matches("h2, p, .eyeline, .tile-domain")) {
+        if (node.matches("h1, h2, p, .eyeline, .tile-domain")) {
           const range = document.createRange();
           range.selectNodeContents(node);
           for (const line of range.getClientRects()) {
@@ -167,6 +175,14 @@ ${catMarkup("black")}${catMarkup("white")}
           if (hi >= lo) lanes.push({ lo, hi, y, branch });
         }
       };
+      // Use the same skyline anchors at every breakpoint, including after a scroll.
+      for (const seat of seats) {
+        const point = seat.getBoundingClientRect();
+        const cat = state[seat.dataset.seat];
+        const x = point.left - s / 2, y = point.top - s * .92;
+        cat.seat = y >= 8 && y + s <= height - 8 ? { x, y } : null;
+        if (cat.seat) addLane(8, width - 8, y, false);
+      }
       for (const node of document.querySelectorAll(LEDGES)) {
         if (node.closest("[inert], [hidden]")) continue;
         const rect = node.getBoundingClientRect();
@@ -201,6 +217,16 @@ ${catMarkup("black")}${catMarkup("white")}
       }
       return best;
     };
+    const windowSeat = id => {
+      const spot = state[id].seat;
+      if (!spot) return;
+      const dest = landing(spot.x, spot.y, state[other(id)]);
+      if (Math.hypot(dest.x - spot.x, dest.y - spot.y) < size() * .24) return dest;
+    };
+    const watch = id => {
+      cats[id].classList.add("is-seated");
+      schedule(id, id === "black" ? 2250 : 3100);
+    };
     // Occasional longer walks between regions keep both cats exploring.
     const destination = (id, first = false) => {
       const phase = state[id].phase;
@@ -232,7 +258,7 @@ ${catMarkup("black")}${catMarkup("white")}
         cat.motion = null;
         paint(id);
       }
-      el.classList.remove("is-crossing", "is-striding", "is-mood", "is-zzz", "is-heart");
+      el.classList.remove("is-seated", "is-crossing", "is-striding", "is-mood", "is-zzz", "is-heart");
       delete el.dataset.view;
       setPose(id, "idle");
     };
@@ -350,6 +376,10 @@ ${catMarkup("black")}${catMarkup("white")}
         schedule(id, pose === "sleep" ? rand(5500, 8500) : rand(2300, 4000));
       };
       cat.trips++;
+      if (cat.trips % 6 === 0) {
+        const seat = windowSeat(id);
+        if (seat) return move(id, seat, () => watch(id));
+      }
       const toy = cat.trips % 3 === 1 && festivals?.ready();
       let dest;
       if (cat.trips % 3 === 0) {
@@ -400,6 +430,8 @@ ${catMarkup("black")}${catMarkup("white")}
       clearYarn();
       clearTimeout(state.clickTimer);
       clearTimeout(state.scrollTimer);
+      clearTimeout(guideTimer);
+      state.scrollTimer = 0;
       for (const id of ids) stop(id);
     };
     const arrange = (initial = false) => {
@@ -410,14 +442,25 @@ ${catMarkup("black")}${catMarkup("white")}
         const cat = state[id];
         const delay = id === "black" ? 950 : 1850;
         if (initial || !cat.lane) {
-          const dest = destination(id, id === "black");
+          const seat = windowSeat(id);
+          const dest = seat || destination(id, id === "black");
           stop(id);
           Object.assign(cat, dest);
           cat.trips = 0;
           cat.face = cat.x > width / 2 ? -1 : 1;
           paint(id);
-          schedule(id, delay);
+          if (seat) watch(id);
+          else schedule(id, delay);
         } else {
+          if (cats[id].classList.contains("is-seated")) {
+            const seat = windowSeat(id);
+            if (seat && seat.y === cat.y && seat.x === cat.x) continue;
+            if (seat) {
+              move(id, seat, () => watch(id), false, true);
+              continue;
+            }
+            cats[id].classList.remove("is-seated");
+          }
           // Stay put after a scroll if the current spot is still safe.
           const dest = landing(cat.x, cat.y, state[other(id)]);
           if (dest.x === cat.x && dest.y === cat.y && (cat.motion || cat.timer)) {
@@ -429,7 +472,10 @@ ${catMarkup("black")}${catMarkup("white")}
     };
     const queueMeasure = () => {
       clearTimeout(state.scrollTimer);
-      if (active()) state.scrollTimer = setTimeout(() => arrange(), 180);
+      if (active()) state.scrollTimer = setTimeout(() => {
+        state.scrollTimer = 0;
+        arrange();
+      }, 180);
     };
 
     const pet = (id) => {
@@ -477,7 +523,7 @@ ${catMarkup("black")}${catMarkup("white")}
         schedule(id, 2200);
       }, false, true);
     };
-    const toss = () => {
+    const toss = (from = yarnBtn) => {
       if (!active()) return;
       clearYarn();
       hideBubbles();
@@ -491,7 +537,8 @@ ${catMarkup("black")}${catMarkup("white")}
       const ballY = left.y + s - 32;
       yarn.style.transform = translate(ballX, ballY);
       yarn.hidden = false;
-      yarn.animate(yarnArc(yarnBtn.offsetLeft + 8, yarnBtn.offsetTop + 8, ballX, ballY), { duration: 650 });
+      const origin = from.getBoundingClientRect();
+      yarn.animate(yarnArc(origin.left + origin.width / 2 - 14, origin.top + origin.height / 2 - 14, ballX, ballY), { duration: 650 });
       const first = state.black.x < state.white.x ? "black" : "white";
       for (const id of ids) {
         stop(id);
@@ -512,6 +559,7 @@ ${catMarkup("black")}${catMarkup("white")}
       state.asleep = asleep;
       store(localStorage, SLEEP_KEY, asleep ? "1" : "0");
       cats.black.hidden = cats.white.hidden = yarnBtn.hidden = asleep;
+      if (sillBall) sillBall.hidden = asleep;
       root.classList.toggle("is-asleep", asleep);
       festivals?.sync();
       if (asleep) closePanels();
@@ -727,10 +775,67 @@ ${catMarkup("black")}${catMarkup("white")}
     }
     const day = document.querySelector(".day");
     if (day) {
+      sillBall?.addEventListener("click", () => toss(sillBall));
+      // Let the nearest available cat point out the chosen work. Never interrupt
+      // a toy chase or move under the cursor while someone is using a link.
+      const free = id => !state[id].motion && !stage.querySelector('[data-for-cat="' + id + '"]');
+      const guide = (node, scene) => {
+        if (!active() || reduced.matches || !news.hidden || !chat.hidden || !yarn.hidden ||
+            !node.isConnected || state.scrollTimer) return;
+        const box = node.getBoundingClientRect();
+        if (box.top >= height || box.bottom <= 0) return;
+        const s = size(), x = box.left + (box.width - s) / 2;
+        const y = box.top >= s + 10 ? box.top - s : box.bottom;
+        const distance = id => Math.hypot(state[id].x - x, state[id].y - y);
+        const id = ids.filter(free).sort((a,b) => distance(a) - distance(b))[0];
+        if (!id) return;
+        const seat = scene && windowSeat(id);
+        const dest = seat || landing(x, y, state[other(id)]);
+        move(id, dest, () => {
+          if (seat) {
+            watch(id);
+            const tilt = day.dataset.current === "morning" ? -9 : 8;
+            cats[id].querySelector(".mascot-art").animate([
+              {rotate:"0deg"}, {rotate:tilt + "deg"}, {rotate:"0deg"}
+            ], { duration: 850, easing:"ease-in-out" });
+            return;
+          }
+          state[id].face = x > dest.x ? 1 : -1;
+          paint(id);
+          setPose(id, "happy");
+          schedule(id, 2300);
+        }, false, true);
+      };
+      day.addEventListener("studiochange", () => {
+        clearTimeout(guideTimer);
+        guideTimer = setTimeout(() => guide(day, true), 270);
+      });
+      const previewWork = event => {
+        if (event.type === "pointerover" && event.pointerType !== "mouse") return;
+        const tile = event.target.closest(".popular-card, .work-tile, .moment .primary");
+        if (!tile || tile.contains(event.relatedTarget)) return;
+        clearTimeout(guideTimer);
+        guideTimer = setTimeout(() => {
+          if (tile.matches(":hover,:focus-within") && !tile.closest("[inert]")) guide(tile, false);
+        }, 620);
+      };
+      document.addEventListener("pointerover", previewWork);
+      document.addEventListener("focusin", previewWork);
+      document.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse" || !active() || reduced.matches) return;
+        for (const id of ids) {
+          const cat = state[id], dx = event.clientX - cat.x - size() / 2;
+          if (!cat.motion && cats[id].dataset.pose === "idle" && Math.abs(dx) > 26 &&
+              Math.hypot(dx, event.clientY - cat.y) < 280 && cat.face !== Math.sign(dx)) {
+            cat.face = Math.sign(dx);
+            cats[id].style.setProperty("--face", cat.face);
+          }
+        }
+      }, {passive:true});
       import("/mascot-walk.js?v=1").then(module => { drawStride = module.drawStride; })
         .catch(() => { /* Keep the original walk frames as a fallback. */ });
       observer.observe(day, { attributeFilter: ["data-current"] });
-      import("/festivals.js?v=1").then(({ installFestivals }) => {
+      import("/festivals.js?v=window1").then(({ installFestivals }) => {
         festivals = installFestivals({ stage, day, active, reduced });
         festivals.sync();
       }).catch(() => { /* The cats can still play without seasonal art. */ });
@@ -757,7 +862,7 @@ ${catMarkup("black")}${catMarkup("white")}
       if (document.querySelector('link[href^="/mascot.css"]')) return boot();
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = "/mascot.css?v=mascot11";
+      link.href = "/mascot.css?v=window1";
       link.onload = boot;
       link.onerror = boot;
       document.head.appendChild(link);

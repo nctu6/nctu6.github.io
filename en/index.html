@@ -65,7 +65,7 @@
   </script>
   <link rel="preload" href="/assets/fonts/noto-sans-tc-portfolio.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css?v=sites10">
-  <link rel="stylesheet" href="/day.css?v=day1">
+  <link rel="stylesheet" href="/studio.css?v=window1">
 </head>
 <body data-page="index" data-fixed-lang="en" data-i18n-src="/language.json?v=sites10" data-apps-src="/apps.json?v=sites7">
   <a class="skip-link" href="#main" data-i18n="skipContent">Skip to main content</a>
@@ -79,6 +79,7 @@
         <a href="https://store.line.me/stickershop/author/5344394/en" data-line-store target="_blank" rel="noopener"><span data-i18n="navLine">LINE Stickers</span><img class="icon" src="/assets/portfolio/chevron-down.svg" width="16" height="16" alt=""></a>
         <a class="mobile-contact" href="mailto:support@0x6.ai"><span data-i18n="contactLabel">Contact</span><img class="icon" src="/assets/portfolio/chevron-down.svg" width="16" height="16" alt=""></a>
       </nav>
+      <a class="studio-index" href="#works"><span data-i18n="navWorks">Works</span> ↓</a>
       <div class="lang-switch" role="group" aria-label="Language">
         <a href="/" lang="zh-Hant" hreflang="zh-Hant" data-language-alternate>繁中</a>
         <a href="/ja/" lang="ja" hreflang="ja" data-language-alternate>日本語</a>
@@ -91,128 +92,56 @@
     </div>
   </header>
 
-  <main id="main" class="shell">
+  <main id="main">
     <!-- day:start -->
-    <section class="day" aria-labelledby="day-title" data-current="morning">
-    <h1 id="day-title" class="sr-only">0x6.ai · Independent AI studio · AI engineering. Everyday tools.</h1>
-    <div class="screen">
-    <article class="moment" data-key="morning">
-      <div class="scenery" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 740px)" srcset="/assets/day/morning-sm.webp">
-          <img class="sky" src="/assets/day/morning.webp" width="1680" height="900" alt="" fetchpriority="high">
-        </picture>
-        <svg class="day-object" viewBox="0 0 420 320" aria-hidden="true" focusable="false"><g class="plane">
-    <path d="M19 119 388 33 211 262 154 220 119 254 118 177Z" fill="#eceeff"/>
-    <path d="M19 119 388 33 118 177Z" fill="#fffdf5"/>
-    <path d="M118 177 388 33 154 204 119 254Z" fill="#908ed4"/>
-    <path d="M119 254 154 204 178 220Z" fill="#46427e"/>
-    <path d="M154 204 388 33 211 262Z" fill="#d2d3fe"/>
-    <path d="M154 204 388 33 211 262" fill="none" stroke="#fffaf6" stroke-width="3"/>
-  </g></svg>
+    <section class="day studio" data-current="train" aria-labelledby="day-title">
+      <div class="studio-art" aria-hidden="true">
+        <div class="studio-stars"></div>
+        <div class="studio-sun"></div>
+        <div class="studio-clouds"></div>
+        <img class="sky studio-city" src="/assets/window/city.svg" alt="" width="1440" height="850" fetchpriority="high">
+        <div class="studio-train"></div>
+        <div class="studio-plane"></div>
+        <div class="studio-shade"></div>
+        <div class="studio-sill"></div>
+        <span class="seat" data-seat="black"></span><span class="seat" data-seat="white"></span>
       </div>
-      <div class="moment-copy">
-        <div class="eyeline">Field Desk · Case study</div>
-        <h2><span>Wake up to</span> <span>your own briefing.</span></h2>
-        <p>See how one reader uses OpenClaw to turn RSS and Reddit posts into a daily email.</p>
-        <div class="moment-actions">
-          <a class="button primary" data-project="agentusecases" href="https://agentusecases.0x6.ai/use-cases/building-a-self-hosted-daily-news-agent-with-openclaw" target="_blank" rel="noopener">Read the case study <span aria-hidden="true">↗</span></a>
-          <a class="all-day" href="#works">All works ↓</a>
+      <div class="studio-yarn"><button type="button" aria-label="Toss yarn" title="Toss yarn" hidden></button></div>
+      <div class="studio-copy">
+        <h1 id="day-title"><span class="sr-only">0x6.ai · </span>I turn daily life<br>into <span class="ink">code</span>.</h1>
+        <p class="studio-intro">I worked on Connect6 AI and TAIDE.<br>After hours, I build little tools I want to use.</p>
+        <div class="timebar" role="group" aria-label="Choose a time">
+          <button type="button" class="chapter" data-scene="morning" aria-pressed="false"><time>07:00</time> <span>Briefing</span></button>
+          <button type="button" class="chapter" data-scene="lunch" aria-pressed="false"><time>12:30</time> <span>Lunch</span></button>
+          <button type="button" class="chapter" data-scene="train" aria-pressed="true"><time>22:00</time> <span>Last train</span></button>
         </div>
-      </div>
-    </article>
-    <article class="moment" data-key="lunch" inert>
-      <div class="scenery" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 740px)" srcset="/assets/day/lunch-sm.webp">
-          <img class="sky" src="/assets/day/lunch.webp" width="1680" height="900" alt="" loading="lazy">
-        </picture>
-        <svg class="day-object" viewBox="0 0 420 320" aria-hidden="true" focusable="false"><g transform="rotate(7 220 140)">
-    <path d="M95 17H323V291l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8l-9.5 -8 -9.5 8Z" fill="#fffbec"/>
-    <g font-family="monospace" fill="#21443f" font-size="19"><text x="209" y="55" text-anchor="middle" font-weight="700">0x6 MARKET</text>
-    <path d="M120 75H298M120 169H298" stroke="#66837c" stroke-width="2" stroke-dasharray="4 4"/>
-    <text x="120" y="112">Bento</text><text x="120" y="146">Detergent</text>
-    <text x="120" y="204">Total</text>
-    <g text-anchor="end"><text x="298" y="112">¥430</text><text x="298" y="146">¥550</text><text x="298" y="204" font-size="25" font-weight="700">¥980</text></g>
-    <rect x="128" y="226" width="1" height="30"/><rect x="132" y="226" width="2" height="30"/><rect x="136" y="226" width="2" height="30"/><rect x="140" y="226" width="1" height="30"/><rect x="144" y="226" width="2" height="30"/><rect x="148" y="226" width="2" height="30"/><rect x="152" y="226" width="1" height="30"/><rect x="156" y="226" width="2" height="30"/><rect x="160" y="226" width="2" height="30"/><rect x="164" y="226" width="1" height="30"/><rect x="168" y="226" width="2" height="30"/><rect x="172" y="226" width="2" height="30"/><rect x="176" y="226" width="1" height="30"/><rect x="180" y="226" width="2" height="30"/><rect x="184" y="226" width="2" height="30"/><rect x="188" y="226" width="1" height="30"/><rect x="192" y="226" width="2" height="30"/><rect x="196" y="226" width="2" height="30"/><rect x="200" y="226" width="1" height="30"/><rect x="204" y="226" width="2" height="30"/><rect x="208" y="226" width="2" height="30"/><rect x="212" y="226" width="1" height="30"/><rect x="216" y="226" width="2" height="30"/><rect x="220" y="226" width="2" height="30"/><rect x="224" y="226" width="1" height="30"/><rect x="228" y="226" width="2" height="30"/><rect x="232" y="226" width="2" height="30"/><rect x="236" y="226" width="1" height="30"/><rect x="240" y="226" width="2" height="30"/><rect x="244" y="226" width="2" height="30"/><rect x="248" y="226" width="1" height="30"/><rect x="252" y="226" width="2" height="30"/><rect x="256" y="226" width="2" height="30"/><rect x="260" y="226" width="1" height="30"/><rect x="264" y="226" width="2" height="30"/><rect x="268" y="226" width="2" height="30"/><rect x="272" y="226" width="1" height="30"/><rect x="276" y="226" width="2" height="30"/><rect x="280" y="226" width="2" height="30"/><rect x="284" y="226" width="1" height="30"/><rect x="288" y="226" width="2" height="30"/><rect x="292" y="226" width="2" height="30"/></g>
-    <path class="scan" d="M84 34H334" stroke="#3be398" stroke-width="4"/>
-    </g><g class="sprout" transform-origin="333px 258px"><path d="M332 271Q323 204 367 170M335 217 301 189" stroke="#85d579" fill="none" stroke-width="7"/>
-    <path d="M332 217Q324 165 399 156Q396 222 332 217" fill="#cbf49a"/><path d="M325 208Q271 215 267 167Q320 165 325 208" fill="#70d990"/></g></svg>
-      </div>
-      <div class="moment-copy">
-        <div class="eyeline">Tallybud · Receipt scanning</div>
-        <h2><span>One receipt,</span> <span>two categories.</span></h2>
-        <p>Split a bento and detergent into food and household items. Keep one ¥980 transaction.</p>
-        <div class="moment-actions">
-          <a class="button primary" data-project="tallybud" href="https://tallybud.0x6.ai/en/guide#receipt-scan" target="_blank" rel="noopener">See the receipt split <span aria-hidden="true">↗</span></a>
-          <a class="all-day" href="#works">All works ↓</a>
+        <div class="moment-copy" aria-live="polite" aria-atomic="true">
+          <article class="moment" data-key="morning" inert>
+            <a class="primary" data-project="agentusecases" href="https://agentusecases.0x6.ai/use-cases/building-a-self-hosted-daily-news-agent-with-openclaw" target="_blank" rel="noopener">
+              <h2>Who’s putting my morning read together?&nbsp;<span aria-hidden="true">↗</span></h2><span>Field Desk</span>
+            </a>
+          </article>
+          <article class="moment" data-key="lunch" inert>
+            <a class="primary" data-project="tallybud" href="https://tallybud.0x6.ai/en/guide#receipt-scan" target="_blank" rel="noopener">
+              <h2>Lunch and laundry on one receipt?&nbsp;<span aria-hidden="true">↗</span></h2><span>Tallybud</span>
+            </a>
+          </article>
+          <article class="moment" data-key="train">
+            <a class="primary" data-project="taiwan-last-train" href="https://taiwan-last-train.0x6.ai/" target="_blank" rel="noopener">
+              <h2>Can I still catch a train home?&nbsp;<span aria-hidden="true">↗</span></h2><span>Taiwan Last Train Atlas</span>
+            </a>
+          </article>
         </div>
+        <noscript><nav><a href="https://agentusecases.0x6.ai/use-cases/building-a-self-hosted-daily-news-agent-with-openclaw" target="_blank" rel="noopener">Field Desk</a> · <a href="https://tallybud.0x6.ai/en/guide#receipt-scan" target="_blank" rel="noopener">Tallybud</a> · <a href="https://taiwan-last-train.0x6.ai/" target="_blank" rel="noopener">Taiwan Last Train Atlas</a></nav></noscript>
       </div>
-    </article>
-    <article class="moment" data-key="train" inert>
-      <div class="scenery" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 740px)" srcset="/assets/day/train-sm.webp">
-          <img class="sky" src="/assets/day/train.webp" width="1680" height="900" alt="" loading="lazy">
-        </picture>
-        <svg class="day-object" viewBox="0 0 420 320" aria-hidden="true" focusable="false"><g transform="rotate(-6 210 180)">
-    <path d="M-1400 228H890" stroke="#0d112c" stroke-width="23"/>
-    <path d="M-1100 237v160" stroke="#151931" stroke-width="20"/><path d="M-952 237v160" stroke="#151931" stroke-width="20"/><path d="M-804 237v160" stroke="#151931" stroke-width="20"/><path d="M-656 237v160" stroke="#151931" stroke-width="20"/><path d="M-508 237v160" stroke="#151931" stroke-width="20"/><path d="M-360 237v160" stroke="#151931" stroke-width="20"/><path d="M-212 237v160" stroke="#151931" stroke-width="20"/><path d="M-64 237v160" stroke="#151931" stroke-width="20"/><path d="M84 237v160" stroke="#151931" stroke-width="20"/><path d="M232 237v160" stroke="#151931" stroke-width="20"/><path d="M380 237v160" stroke="#151931" stroke-width="20"/><path d="M528 237v160" stroke="#151931" stroke-width="20"/><path d="M676 237v160" stroke="#151931" stroke-width="20"/>
-    <path d="M-1400 214H890M-1400 97H890M-1400 82H890" stroke="#262545" stroke-width="4"/>
-    <path d="M-1040 213V70m-13 12h40" stroke="#171b37" stroke-width="4" fill="none"/><path d="M-800 213V70m-13 12h40" stroke="#171b37" stroke-width="4" fill="none"/><path d="M-560 213V70m-13 12h40" stroke="#171b37" stroke-width="4" fill="none"/><path d="M-320 213V70m-13 12h40" stroke="#171b37" stroke-width="4" fill="none"/><path d="M-80 213V70m-13 12h40" stroke="#171b37" stroke-width="4" fill="none"/><path d="M160 213V70m-13 12h40" stroke="#171b37" stroke-width="4" fill="none"/><path d="M400 213V70m-13 12h40" stroke="#171b37" stroke-width="4" fill="none"/><path d="M640 213V70m-13 12h40" stroke="#171b37" stroke-width="4" fill="none"/>
-    <g class="carriages">
-    <g transform="translate(131 0)"><rect y="141" width="196" height="69" fill="#d1d7ec" rx="10"/>
-    <path d="M0 187H196" stroke="#ed6948" stroke-width="12"/><rect x="10" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="30" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="50" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="70" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="90" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="110" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="130" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="150" y="155" width="13" height="15" rx="2" fill="#ffe6af"/>
-    <rect x="74" y="149" width="28" height="59" rx="2" fill="#9199b6"/><rect x="79" y="155" width="18" height="19" fill="#fff2c6"/>
-    <rect y="204" x="18" width="162" height="10" rx="5" fill="#181a2c"/></g><g transform="translate(-69 0)"><rect y="141" width="196" height="69" fill="#d1d7ec" rx="10"/>
-    <path d="M0 187H196" stroke="#ed6948" stroke-width="12"/><rect x="10" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="30" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="50" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="70" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="90" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="110" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="130" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="150" y="155" width="13" height="15" rx="2" fill="#ffe6af"/>
-    <rect x="74" y="149" width="28" height="59" rx="2" fill="#9199b6"/><rect x="79" y="155" width="18" height="19" fill="#fff2c6"/>
-    <rect y="204" x="18" width="162" height="10" rx="5" fill="#181a2c"/></g><g transform="translate(-269 0)"><rect y="141" width="196" height="69" fill="#d1d7ec" rx="10"/>
-    <path d="M0 187H196" stroke="#ed6948" stroke-width="12"/><rect x="10" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="30" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="50" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="70" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="90" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="110" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="130" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="150" y="155" width="13" height="15" rx="2" fill="#ffe6af"/>
-    <rect x="74" y="149" width="28" height="59" rx="2" fill="#9199b6"/><rect x="79" y="155" width="18" height="19" fill="#fff2c6"/>
-    <rect y="204" x="18" width="162" height="10" rx="5" fill="#181a2c"/></g><g transform="translate(-469 0)"><rect y="141" width="196" height="69" fill="#d1d7ec" rx="10"/>
-    <path d="M0 187H196" stroke="#ed6948" stroke-width="12"/><rect x="10" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="30" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="50" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="70" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="90" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="110" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="130" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="150" y="155" width="13" height="15" rx="2" fill="#ffe6af"/>
-    <rect x="74" y="149" width="28" height="59" rx="2" fill="#9199b6"/><rect x="79" y="155" width="18" height="19" fill="#fff2c6"/>
-    <rect y="204" x="18" width="162" height="10" rx="5" fill="#181a2c"/></g><g transform="translate(-669 0)"><rect y="141" width="196" height="69" fill="#d1d7ec" rx="10"/>
-    <path d="M0 187H196" stroke="#ed6948" stroke-width="12"/><rect x="10" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="30" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="50" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="70" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="90" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="110" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="130" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="150" y="155" width="13" height="15" rx="2" fill="#ffe6af"/>
-    <rect x="74" y="149" width="28" height="59" rx="2" fill="#9199b6"/><rect x="79" y="155" width="18" height="19" fill="#fff2c6"/>
-    <rect y="204" x="18" width="162" height="10" rx="5" fill="#181a2c"/></g><g transform="translate(-869 0)"><rect y="141" width="196" height="69" fill="#d1d7ec" rx="10"/>
-    <path d="M0 187H196" stroke="#ed6948" stroke-width="12"/><rect x="10" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="30" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="50" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="70" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="90" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="110" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="130" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="150" y="155" width="13" height="15" rx="2" fill="#ffe6af"/>
-    <rect x="74" y="149" width="28" height="59" rx="2" fill="#9199b6"/><rect x="79" y="155" width="18" height="19" fill="#fff2c6"/>
-    <rect y="204" x="18" width="162" height="10" rx="5" fill="#181a2c"/></g><g transform="translate(-1069 0)"><rect y="141" width="196" height="69" fill="#d1d7ec" rx="10"/>
-    <path d="M0 187H196" stroke="#ed6948" stroke-width="12"/><rect x="10" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="30" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="50" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="70" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="90" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="110" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="130" y="155" width="13" height="15" rx="2" fill="#ffe6af"/><rect x="150" y="155" width="13" height="15" rx="2" fill="#ffe6af"/>
-    <rect x="74" y="149" width="28" height="59" rx="2" fill="#9199b6"/><rect x="79" y="155" width="18" height="19" fill="#fff2c6"/>
-    <rect y="204" x="18" width="162" height="10" rx="5" fill="#181a2c"/></g>
-    <path d="M308 141Q372 144 389 190Q394 207 357 210H302Z" fill="#e2e8ff"/>
-    <path d="M318 146Q357 150 375 176H341Z" fill="#232748"/><path d="M302 181H383L389 193H302" fill="#ed6948"/>
-    <circle cx="379" cy="187" r="6" fill="#fffddc"/><path d="M377 187 598 144 598 220Z" fill="#ffec99" opacity=".19"/></g>
-    </g></svg>
-      </div>
-      <div class="moment-copy">
-        <div class="eyeline">Taiwan Last Train Atlas</div>
-        <h2><span>How late</span> <span>can I get home?</span></h2>
-        <p>Move the timeline and watch each line go dark after its last train. Times are scheduled, not live.</p>
-        <div class="moment-actions">
-          <a class="button primary" data-project="taiwan-last-train" href="https://taiwan-last-train.0x6.ai/" target="_blank" rel="noopener">Open the atlas <span aria-hidden="true">↗</span></a>
-          <a class="all-day" href="#works">All works ↓</a>
-        </div>
-      </div>
-    </article>
-    <canvas class="filament" aria-hidden="true"></canvas>
+    </section>
+    <div class="studio-notes shell">
+      <a class="tour-link" href="/en/experience/"><span aria-hidden="true">▷</span> Explore the full day <small>01:08</small></a>
+      <a href="#works">All works ↓</a>
     </div>
-    <div class="timebar">
-      <div class="chapters" role="group" aria-label="Choose a time">
-      <button type="button" class="chapter" data-scene="morning" aria-pressed="true"><time>07:00</time><span>Briefing</span></button>
-      <button type="button" class="chapter" data-scene="lunch" aria-pressed="false"><time>12:30</time><span>Lunch</span></button>
-      <button type="button" class="chapter" data-scene="train" aria-pressed="false"><time>22:00</time><span>Last train</span></button>
-      </div>
-      <a class="tour-link" href="/en/experience/"><span class="play-symbol" aria-hidden="true">▶</span>Explore the full day <small>01:08</small></a>
-    </div>
-    <p class="sr-only day-status" role="status"></p>
-    <noscript><nav class="no-script"><a href="https://agentusecases.0x6.ai/" target="_blank" rel="noopener">Field Desk · Case study</a> · <a href="https://tallybud.0x6.ai/en/" target="_blank" rel="noopener">Tallybud · Receipt scanning</a> · <a href="https://taiwan-last-train.0x6.ai/" target="_blank" rel="noopener">Taiwan Last Train Atlas</a></nav></noscript>
-  </section>
     <!-- day:end -->
 
+    <div class="shell studio-works">
     <!-- home-portfolio:start -->
     <section id="popular" class="popular" aria-labelledby="popular-heading">
       <div class="section-head">
@@ -274,6 +203,7 @@
         <a class="button" href="mailto:support@0x6.ai">support@0x6.ai</a>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -294,13 +224,13 @@
     </div>
   </footer>
 
-  <script src="/day.js?v=day1" defer></script>
+  <script src="/studio.js?v=window1" defer></script>
   <script src="/samples.js?v=day2" defer></script>
   <script src="/i18n.js?v=localized-links"></script>
   <script src="/apps.js?v=sites10"></script>
   <script src="/site.js?v=stable-home"></script>
   <script>
-    (()=>{const boot=()=>{(window.requestIdleCallback||((fn)=>setTimeout(fn,1)))(()=>{const s=document.createElement("script");s.src="/mascot.js?v=mascot11";document.body.appendChild(s)},{timeout:2000})};if(document.readyState==="complete")boot();else addEventListener("load",boot,{once:true})})();
+    (()=>{const boot=()=>{(window.requestIdleCallback||((fn)=>setTimeout(fn,1)))(()=>{const s=document.createElement("script");s.src="/mascot.js?v=window1";document.body.appendChild(s)},{timeout:2000})};if(document.readyState==="complete")boot();else addEventListener("load",boot,{once:true})})();
   </script>
 </body>
 </html>

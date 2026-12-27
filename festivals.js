@@ -64,7 +64,7 @@ export function installFestivals({ stage, day, active, reduced }) {
     scene = null;
     current = next;
     if (!next) return;
-    bundle ??= Promise.all([import("/festival-art.js?v=1"), stylesheet()]);
+    bundle ??= Promise.all([import("/festival-art.js?v=window1"), stylesheet()]);
     bundle.then(([art]) => {
       if (!active() || scene || current !== next) return;
       scene = art.decorate(day, stage, next, reduced.matches);

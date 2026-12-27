@@ -51,7 +51,6 @@ const scenes = [
 
 const copy = {
   "zh-Hant": {
-    studio:"獨立 AI 工作室", studioLead:"。研究語言模型，打造日常工具。",
     tourTitle:"AI 與你的一天", tourDoc:"AI 與你的一天｜0x6.ai 七個互動場景",
     tourDesc:"跟著台灣的晨光到夜色，探索 0x6.ai 的七件作品，從 AI 早報、收據辨識、末班車地圖到書海城。",
     allWorks:"全部作品", chooseTime:"選擇時段", fullDay:"體驗完整的一天",
@@ -61,7 +60,6 @@ const copy = {
     progress:"播放進度"
   },
   en: {
-    studio:"Independent AI studio", studioLead:" · AI engineering. Everyday tools.",
     tourTitle:"A day with 0x6.ai", tourDoc:"A day with 0x6.ai | Seven interactive scenes",
     tourDesc:"Explore seven projects by an independent AI engineer in Taiwan, from a morning briefing to a city of books.",
     allWorks:"All works", chooseTime:"Choose a time", fullDay:"Explore the full day",
@@ -71,7 +69,6 @@ const copy = {
     progress:"Story progress"
   },
   ja: {
-    studio:"独立系 AI スタジオ", studioLead:"。言語モデルを研究し、日常の道具をつくる。",
     tourTitle:"0x6.ai と過ごす一日", tourDoc:"0x6.ai と過ごす一日｜7つのインタラクティブな場面",
     tourDesc:"台湾の朝から夜まで、AI の朝刊、レシート読み取り、終電マップ、書海城など 0x6.ai の7つの作品をたどります。",
     allWorks:"すべての作品", chooseTime:"時間帯を選ぶ", fullDay:"一日を通して見る",
@@ -99,6 +96,87 @@ function languageLinks(lang, page) {
   }).join("\n    ");
 }
 
+// Keep all three destinations in the initial HTML, including the localized
+// deep links shared with the longer seven-scene tour.
+const studioCopy = {
+  "zh-Hant": {
+    heading: ["我把日常，", "寫成了", "程式", "。"],
+    bio: ["我做過六子棋 AI，也參與過 TAIDE。", "下班以後，做些自己想用的小工具。"],
+    scenes: {
+      morning: ["讀早報", "早上想看的，誰幫我整理？", "AI 辦公桌"],
+      lunch: ["記午餐", "便當和洗衣精，怎麼分帳？", "小帳苗"],
+      train: ["趕末班車", "這麼晚了，還有車回家嗎？", "台灣末班車地圖"],
+    },
+    toss: "丟毛線球",
+  },
+  en: {
+    heading: ["I turn daily life", "into ", "code", "."],
+    bio: ["I worked on Connect6 AI and TAIDE.", "After hours, I build little tools I want to use."],
+    scenes: {
+      morning: ["Briefing", "Who’s putting my morning read together?", "Field Desk"],
+      lunch: ["Lunch", "Lunch and laundry on one receipt?", "Tallybud"],
+      train: ["Last train", "Can I still catch a train home?", "Taiwan Last Train Atlas"],
+    },
+    toss: "Toss yarn",
+  },
+  ja: {
+    heading: ["日々の暮らしを", "", "コード", "に。"],
+    bio: ["六目並べの AI と TAIDE の開発に携わりました。", "仕事のあとは、自分のための道具づくり。"],
+    scenes: {
+      morning: ["朝刊", "朝読みたい記事、誰がまとめてくれる？", "AIデスク"],
+      lunch: ["昼食", "お弁当と洗剤、家計簿でどう分ける？", "タリーバッド"],
+      train: ["終電", "今からでも、終電に間に合う？", "台湾終電マップ"],
+    },
+    toss: "毛糸玉を投げる",
+  },
+};
+
+function windowStudio(lang, entries, projectUrl) {
+  const t = studioCopy[lang];
+  const [line, before, focus, after] = t.heading;
+  const current = "train";
+  const chapters = entries.map(({id, time}) =>
+    `<button type="button" class="chapter" data-scene="${id}" aria-pressed="${id === current}"><time>${time}</time> <span>${t.scenes[id][0]}</span></button>`
+  ).join("\n          ");
+  const moments = entries.map(s => {
+    const [, question, work] = t.scenes[s.id];
+    return `<article class="moment" data-key="${s.id}"${s.id === current ? "" : " inert"}>
+            <a class="primary" data-project="${s.project}" href="${esc(projectUrl(s))}" ${newTab}>
+              <h2>${question}&nbsp;${arrow}</h2><span>${work}</span>
+            </a>
+          </article>`;
+  }).join("\n          ");
+  return `<section class="day studio" data-current="${current}" aria-labelledby="day-title">
+      <div class="studio-art" aria-hidden="true">
+        <div class="studio-stars"></div>
+        <div class="studio-sun"></div>
+        <div class="studio-clouds"></div>
+        <img class="sky studio-city" src="/assets/window/city.svg" alt="" width="1440" height="850" fetchpriority="high">
+        <div class="studio-train"></div>
+        <div class="studio-plane"></div>
+        <div class="studio-shade"></div>
+        <div class="studio-sill"></div>
+        <span class="seat" data-seat="black"></span><span class="seat" data-seat="white"></span>
+      </div>
+      <div class="studio-yarn"><button type="button" aria-label="${t.toss}" title="${t.toss}" hidden></button></div>
+      <div class="studio-copy">
+        <h1 id="day-title"><span class="sr-only">0x6.ai · </span>${line}<br>${before}<span class="ink">${focus}</span>${after}</h1>
+        <p class="studio-intro">${t.bio.join("<br>")}</p>
+        <div class="timebar" role="group" aria-label="${copy[lang].chooseTime}">
+          ${chapters}
+        </div>
+        <div class="moment-copy" aria-live="polite" aria-atomic="true">
+          ${moments}
+        </div>
+        <noscript><nav>${entries.map(s => `<a href="${esc(projectUrl(s))}" ${newTab}>${t.scenes[s.id][2]}</a>`).join(" · ")}</nav></noscript>
+      </div>
+    </section>
+    <div class="studio-notes shell">
+      <a class="tour-link" href="${paths(lang).tour}"><span aria-hidden="true">▷</span> ${copy[lang].fullDay} <small>01:08</small></a>
+      <a href="#works">${copy[lang].allWorks} ↓</a>
+    </div>`;
+}
+
 function stage(lang, apps, tour) {
   const t = copy[lang];
   const entries = scenes.filter(s=>tour || s.home);
@@ -108,11 +186,12 @@ function stage(lang, apps, tour) {
     if(!app) throw Error("Missing featured work: "+id);
     return app.localizedUrl?.[lang] || app.url;
   };
-  const title=tour?t.tourTitle:t.studio;
+  const projectUrl = s => s.localizedUrl?.[lang] || s.url || getApp(s.project);
+  if (!tour) return windowStudio(lang, entries, projectUrl);
   const sceneCopy=s=>pickCopy(s, lang);
   const slides=entries.map((s,i)=>{
     const [,name,first,second,desc,cta]=sceneCopy(s);
-    const url=s.localizedUrl?.[lang]||s.url||getApp(s.project);
+    const url = projectUrl(s);
     const extra=s.id==='books'?`<div class="day-exits">
         <a href="${getApp("x-galaxy")}" ${newTab}>${t.galaxy} ${arrow}</a>
         <a href="${getApp("game")}" ${newTab}>${t.game} ${arrow}</a></div>`:"";
@@ -125,19 +204,19 @@ function stage(lang, apps, tour) {
         ${foreground(s.id, lang)}
       </div>
       <div class="moment-copy">
-        <div class="eyeline">${tour?`<time>${s.time}</time>`:""}${name}</div>
+        <div class="eyeline"><time>${s.time}</time>${name}</div>
         <h2><span>${first}</span> <span>${second}</span></h2>
         <p>${desc}</p>
         <div class="moment-actions">
           <a class="button primary" data-project="${s.project}" href="${esc(url)}" ${newTab}>${cta} ${arrow}</a>
-          ${tour?extra:`<a class="all-day" href="#works">${t.allWorks} ↓</a>`}
+          ${extra}
         </div>
       </div>
     </article>`;
   }).join("\n    ");
   const times=entries.map((s,i)=>`<button type="button" class="chapter" data-scene="${s.id}" aria-pressed="${!i}"><time>${s.time}</time><span>${sceneCopy(s)[0]}</span></button>`).join("\n      ");
   return `<section class="day" aria-labelledby="day-title" data-current="morning">
-    <h1 id="day-title" class="sr-only">0x6.ai · ${title}${tour?"":t.studioLead}</h1>
+    <h1 id="day-title" class="sr-only">0x6.ai · ${t.tourTitle}</h1>
     <div class="screen">
     ${slides}
     <canvas class="filament" aria-hidden="true"></canvas>
@@ -146,7 +225,6 @@ function stage(lang, apps, tour) {
       <div class="chapters" role="group" aria-label="${t.chooseTime}">
       ${times}
       </div>
-      ${tour?"":`<a class="tour-link" href="${paths(lang).tour}"><span class="play-symbol" aria-hidden="true">▶</span>${t.fullDay} <small>01:08</small></a>`}
     </div>
     <p class="sr-only day-status" role="status"></p>
     <noscript><nav class="no-script">${entries.map(s=>`<a href="${getApp(s.project)}" ${newTab}>${sceneCopy(s)[1]}</a>`).join(" · ")}</nav></noscript>
