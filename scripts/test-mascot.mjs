@@ -15,7 +15,7 @@ test("mascot assets stay under budget and avoid layout animation", () => {
   const js = read("mascot.js");
   const css = read("mascot.css");
   assert.equal(SPRITES.length, 20);
-  assert.ok(size("mascot.js") + size("mascot.css") < 56 * 1024, "mascot.js + mascot.css must stay under 56KB");
+  assert.ok(size("mascot.js") + size("mascot.css") + size("mascot-walk.js") < 56 * 1024, "mascot code and CSS must stay under 56KB");
   let webp = 0;
   for (const name of SPRITES) {
     const path = "assets/mascot/" + name;
@@ -51,7 +51,7 @@ test("mascot assets stay under budget and avoid layout animation", () => {
   assert.match(js, /"walk1"/);
   assert.match(js, /"walk2"/);
   assert.match(js, /"walk3"/);
-  assert.match(js, /"jump"/);
+  assert.doesNotMatch(js, /setPose\(id, "jump"\)/);
   assert.match(js, /stroll/);
   assert.match(js, /chase/);
   assert.match(js, /丟毛線球/);
@@ -95,14 +95,15 @@ test("mascot assets stay under budget and avoid layout animation", () => {
   assert.match(css, /data-pose=walk1/);
   assert.match(css, /data-pose=walk2/);
   assert.match(css, /data-pose=walk3/);
-  assert.match(css, /data-pose=jump/);
-  assert.match(css, /scaleY\(0\.92\)/);
+  assert.match(css, /is-striding/);
+  assert.doesNotMatch(css, /on-branch|mascot-land/);
+  assert.match(js, /mascot-walk\.js/);
   assert.match(css, /mascot-tuft/);
   assert.doesNotMatch(js + css, /mascot-fly|mascot-drift/);
   assert.doesNotMatch(css, /backdrop-filter/);
   assert.match(js, /hover: hover/);
   assert.match(js, /pointerType/);
-  assert.match(js, /\/mascot\.css\?v=mascot10/);
+  assert.match(js, /\/mascot\.css\?v=mascot11/);
   assert.doesNotMatch(js, /classList\.contains\("is-on"\)/);
   assert.doesNotMatch(js, /matches\?0/);
   assert.doesNotMatch(css, /prefers-reduced-motion:reduce\)\{\s*\.mascot-cat/);
@@ -115,8 +116,8 @@ test("homepages lazy-load the mascot after window.load", () => {
     const { document } = parseHTML(html);
     assert.equal(document.body.dataset.page, "index");
     assert.match(html, /requestIdleCallback/);
-    assert.match(html, /\/mascot\.js\?v=mascot10/);
-    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot10"]'), null);
+    assert.match(html, /\/mascot\.js\?v=mascot11/);
+    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot11"]'), null);
     assert.ok(document.getElementById("portfolio-snapshot"));
     assert.ok(document.querySelector(".popular-card"));
     assert.ok(document.querySelector(".work-tile"));
@@ -155,7 +156,7 @@ function home(t, width, height, reduce = false) {
     scans++;
     return rect(height * 0.28, 42);
   };
-  const animations = [];
+  const animations = [], walks = {black: [], white: []};
   const append = document.body.appendChild.bind(document.body);
   document.body.appendChild = (root) => {
     const stage = root.querySelector(".mascot-stage");
@@ -165,6 +166,7 @@ function home(t, width, height, reduce = false) {
     for (const el of root.querySelectorAll(".mascot-cat, .mascot-yarn")) {
       el.animate = (frames, { duration }) => {
         animations.push(frames);
+        if (el.dataset.cat) walks[el.dataset.cat].push({frames, view:el.dataset.view, duration});
         const timer = setTimeout(() => motion.onfinish?.(), duration);
         const motion = { cancel: () => clearTimeout(timer) };
         return motion;
@@ -190,7 +192,7 @@ function home(t, width, height, reduce = false) {
     new Event("click", { bubbles: true }), { button: 0, detail: 1, clientX: width * 0.7, clientY: height * 0.56 }
   ));
   const tick = (ms) => t.mock.timers.tick(ms);
-  return { document, Event, animations, positions, click, tick, scans: () => scans };
+  return { document, Event, animations, walks, positions, click, tick, scans: () => scans };
 }
 
 for (const [width, height, reduce] of [[1366, 768, false], [390, 844, false], [360, 640, true]]) {
@@ -212,18 +214,19 @@ for (const [width, height, reduce] of [[1366, 768, false], [390, 844, false], [3
     for (const level of levels) assert.equal(level.size, 3);
     assert.equal(page.scans(), 1, "autonomous movement must reuse measured edges");
     assert.ok(page.animations.length >= 6);
-    const leaps = page.animations.filter(a => a.length > 2).length;
-    assert.ok(leaps <= 8, "at most four autonomous leaps per cat in 90 seconds");
-    assert.ok(page.animations.length > 2 * leaps, "walking is more common than jumping");
-    for (const frames of page.animations) {
-      assert.ok(frames.every(frame => !("opacity" in frame)), "the cat never fades out");
-      const path = frames.map(frame => frame.transform.match(/(-?[\d.]+)px/g).map(parseFloat));
-      if (frames.length === 2) assert.equal(path[0][1], path[1][1], "walking stays level");
-      else {
-        assert.ok(path.length > 3, "jump follows an arc");
-        const apex = Math.min(...path.map(([, y]) => y));
-        assert.ok(apex >= 8 && apex < Math.min(path[0][1], path.at(-1)[1]));
-        if (reduce) assert.ok(Math.min(path[0][1], path.at(-1)[1]) - apex <= 18.01);
+    for (const [id, trips] of Object.entries(page.walks)) {
+      const views = new Set(trips.map(t => t.view));
+      assert.ok(trips.length >= 6, id + " should keep exploring");
+      assert.ok(views.has("north") && views.has("south"), id + " needs a front and back view");
+      assert.ok([...views].some(v => v.includes("-")), id + " should walk diagonally");
+      for (const {frames, view} of trips) {
+        assert.ok(frames.every(frame => !("opacity" in frame)), "the cat never fades out");
+        assert.equal(frames.length, 2, "straight ground path, no jump");
+        const [[x,y],[u,v]] = frames.map(frame => frame.transform.match(/(-?[\d.]+)px/g).map(parseFloat));
+        if (view.includes("north")) assert.ok(v < y);
+        if (view.includes("south")) assert.ok(v > y);
+        if (view.includes("west")) assert.ok(u < x);
+        if (view.includes("east")) assert.ok(u > x);
       }
     }
   });
@@ -246,15 +249,35 @@ test("scroll and layout changes use visible list rows without sending both cats 
   assert.deepEqual(page.positions().map(p => p[1]), [116, 640]);
 });
 
-test("scrolling mid-jump continues from the visible cat, not its previous destination", t => {
+test("a white cat with just three pixels of horizontal space can walk out on its first trip", t => {
+  const page = home(t, 1280, 720);
+  const [x, y] = page.positions()[1];
+  const size = 88;
+  for (const [left, right] of [[0, x - 1], [x + size + 2, 1280]]) {
+    const input = page.document.createElement("input");
+    input.getBoundingClientRect = () => ({
+      top: y, bottom: y + size, height: size, left, right, width: right - left,
+    });
+    page.document.querySelector("main").appendChild(input);
+  }
+  page.document.dispatchEvent(new page.Event("scroll"));
+  page.tick(180);
+  assert.deepEqual(page.positions()[1], [x, y]);
+  page.tick(2000);
+  assert.equal(page.walks.white.length, 1);
+  assert.equal(page.walks.white[0].view, "north");
+  assert.ok(page.positions()[1][1] < y - size / 2);
+});
+
+test("rerouting mid-walk continues from the visible cat, not its previous destination", t => {
   const { document, Event, animations, click, tick } = home(t, 390, 844);
   click("main");
-  const jumping = document.querySelector('.mascot-cat[data-pose="jump"]');
-  assert.ok(jumping);
+  const walking = document.querySelector('.mascot-cat[data-view]');
+  assert.ok(walking);
   const first = animations[0];
-  const halfway = first[8].transform;
-  const [left, top] = halfway.match(/(-?[\d.]+)px/g).map(parseFloat);
-  jumping.getBoundingClientRect = () => ({ left, top });
+  const [[x,y],[u,v]] = first.map(frame => frame.transform.match(/(-?[\d.]+)px/g).map(parseFloat));
+  const left = (x+u)/2, top = (y+v)/2;
+  walking.getBoundingClientRect = () => ({ left, top });
   // The new layout actually blocks the previous destination.
   const end = parseFloat(first.at(-1).transform.match(/(-?[\d.]+)px/g)[1]);
   document.querySelector("main button").getBoundingClientRect = () => ({
@@ -262,11 +285,11 @@ test("scrolling mid-jump continues from the visible cat, not its previous destin
   });
   document.dispatchEvent(new Event("scroll"));
   tick(180);
-  assert.equal(animations.at(-1)[0].transform, halfway);
+  assert.equal(animations.at(-1)[0].transform, `translate3d(${left}px, ${top}px, 0)`);
   assert.notEqual(animations.at(-1)[0].transform, first.at(-1).transform);
 });
 
-test("cats start on foot and stay on a clear ledge across repeated layout checks", t => {
+test("cats keep walking across repeated layout checks", t => {
   const page = home(t, 1366, 768);
   for (let i = 0; i < 150; i++) {
     if (i % 20 === 0) page.document.dispatchEvent(new page.Event("scroll"));
@@ -283,7 +306,7 @@ test("calling, tossing, sleeping and waking happen on the portfolio itself", t =
   assert.equal(animations.length, 0);
   click("main");
   assert.equal(animations.length, 1);
-  tick(1000);
+  tick(1800);
   assert.ok(document.querySelector(".mascot-cat[data-pose=happy]"));
   click(".mascot-toss");
   tick(300);

@@ -1,7 +1,7 @@
 (() => {
   const SLEEP_KEY = "0x6-mascot-sleep";
   const CHAT_KEY = "0x6-mascot-chat";
-  const POSES = ["idle", "walk1", "walk2", "walk3", "jump", "happy", "sleep", "play", "purr", "blep"];
+  const POSES = ["idle", "walk1", "walk2", "walk3", "happy", "sleep", "play", "purr", "blep"];
   const GAIT = ["walk1", "walk2", "walk3", "walk2"];
   const PETS = [
     { pose: "purr", icons: ["♥", "♪"] },
@@ -47,8 +47,10 @@
     },
   };
 
+  let drawStride;
+  const views = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"];
   const catMarkup = (id) =>
-    `<button class="mascot-cat ${id}" type="button" data-cat="${id}" data-pose="idle"><span class="mascot-bubble"></span><span class="mascot-heart" aria-hidden="true">♥</span><span class="mascot-mood" aria-hidden="true"></span><span class="mascot-art">${POSES.map((pose) => `<img class="mascot-sprite" data-pose="${pose}" src="/assets/mascot/${id}-${pose}.webp" alt="" width="192" height="192" decoding="async" draggable="false">`).join("")}</span></button>`;
+    `<button class="mascot-cat ${id}" type="button" data-cat="${id}" data-pose="idle"><span class="mascot-bubble"></span><span class="mascot-heart" aria-hidden="true">♥</span><span class="mascot-mood" aria-hidden="true"></span><span class="mascot-art">${POSES.map((pose) => `<img class="mascot-sprite" data-pose="${pose}" src="/assets/mascot/${id}-${pose}.webp" alt="" width="192" height="192" decoding="async" draggable="false">`).join("")}<canvas class="mascot-stride" aria-hidden="true" width="192" height="192"></canvas></span></button>`;
 
   const lang = () => {
     const value = (window.I18n && I18n.lang) || document.body.dataset.fixedLang || document.documentElement.lang || "zh-Hant";
@@ -96,7 +98,7 @@ ${catMarkup("black")}${catMarkup("white")}
     const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
     const ids = ["black", "white"];
     const makeCat = (phase) => ({
-      phase, trips: 0, nextClimb: 0, x: 0, y: 0, face: 1, step: 0, timer: 0, motion: null, lastPet: "", petCool: 0,
+      phase, trips: 0, x: 0, y: 0, face: 1, step: 0, timer: 0, motion: null, lastPet: "", petCool: 0,
     });
     const state = {
       black: makeCat(0), white: makeCat(2),
@@ -104,7 +106,7 @@ ${catMarkup("black")}${catMarkup("white")}
       clickTimer: 0, scrollTimer: 0, yarnTimer: 0, tapAt: 0, tapId: "", pettedAt: 0, quota: null,
     };
     const active = () => !state.paused && !state.asleep;
-    let width, height, lanes, festivals;
+    let width, height, lanes, festivals, obstacles;
     const bubbleShift = (id) => {
       const bubble = cats[id].querySelector(".mascot-bubble");
       const room = Math.min(220, width - 24);
@@ -117,7 +119,6 @@ ${catMarkup("black")}${catMarkup("white")}
       el.style.setProperty("--x", cat.x + "px");
       el.style.setProperty("--y", cat.y + "px");
       el.style.setProperty("--face", String(cat.face));
-      el.classList.toggle("on-branch", cat.lane.branch);
       bubbleShift(id);
     };
     const setPose = (id, pose) => { cats[id].dataset.pose = pose; };
@@ -127,13 +128,13 @@ ${catMarkup("black")}${catMarkup("white")}
       el.classList.add(zzz ? "is-zzz" : "is-mood");
     };
 
-    // Cache horizontal runs where the whole cat fits. A lane stores the range
-    // of possible left edges, in the same viewport coordinates as the stage.
+    // Cache safe places to stop, not tracks to walk along. The whole viewport
+    // is one floor; a gap only needs to fit the cat at the end of its walk.
     const measureHome = () => {
       width = stage.clientWidth;
       height = stage.clientHeight - safeEl.getBoundingClientRect().height;
       const s = size();
-      const obstacles = [sleepBtn.getBoundingClientRect(), yarnBtn.getBoundingClientRect()];
+      obstacles = [sleepBtn.getBoundingClientRect(), yarnBtn.getBoundingClientRect()];
       for (const node of document.querySelectorAll(KEEP_CLEAR)) {
         if (node.closest("[inert], [hidden], .mascot-root")) continue;
         const rect = node.getBoundingClientRect();
@@ -174,7 +175,7 @@ ${catMarkup("black")}${catMarkup("white")}
         addLane(rect.left, rect.right, edge - s + 4, false);
       }
       // Fill the gaps between real edges, even in a single tall hero or list.
-      for (let y = 12; y < height - s - 8; y += s / 3) addLane(8, width - 8, y, true);
+      for (let y = 12; y < height - s - 8; y += s / 5) addLane(8, width - 8, y, true);
       addLane(8, width - 8, height - s - 8, false);
       if (!lanes.length) lanes.push({ lo: 8, hi: Math.max(8, width - s - 8), y: 12, branch: true });
     };
@@ -190,8 +191,8 @@ ${catMarkup("black")}${catMarkup("white")}
         for (const target of xs) {
           const left = clamp(target, lane.lo, hi);
           const overlap = near && Math.abs(left - pal.x) < s - 1;
-          const cost = Math.abs(left - x) * 0.32 + Math.abs(lane.y - y)
-            + (lane.branch ? s * 0.85 : 0) + (overlap ? width + height : 0);
+          const cost = Math.hypot(left - x, lane.y - y)
+            + (lane.branch ? s * 0.20 : 0) + (overlap ? width + height : 0);
           if (cost < score) {
             best = { x: left, y: lane.y, lane };
             score = cost;
@@ -200,14 +201,16 @@ ${catMarkup("black")}${catMarkup("white")}
       }
       return best;
     };
-    // Only a change of perch advances the high / middle / low route.
+    // Occasional longer walks between regions keep both cats exploring.
     const destination = (id, first = false) => {
       const phase = state[id].phase;
       const level = [0.16, 0.48, 0.84, 0.51][phase % 4];
       const side = [0.78, 0.33, 0.19, 0.73, 0.24, 0.64, 0.83, 0.28][phase % 8];
       const target = (width - size()) * (side + rand(-0.08, 0.08));
       const cat = state[id];
-      const x = cat.lane && !first ? clamp(target, cat.x - 2 * size(), cat.x + 2 * size()) : target;
+      const x = cat.lane && !first
+        ? (phase % 2 ? cat.x : clamp(target, cat.x - 2 * size(), cat.x + 2 * size()))
+        : target;
       const y = (height - size()) * level;
       return landing(x, y, first ? null : state[other(id)]);
     };
@@ -220,7 +223,7 @@ ${catMarkup("black")}${catMarkup("white")}
       cat.timer = 0;
       clearInterval(cat.step);
       if (cat.motion) {
-        // Resume an interrupted flight or walk from its visible position.
+        // Resume an interrupted walk from its visible position.
         const rect = el.getBoundingClientRect();
         cat.x = rect.left;
         cat.y = rect.top;
@@ -229,13 +232,13 @@ ${catMarkup("black")}${catMarkup("white")}
         cat.motion = null;
         paint(id);
       }
-      el.classList.remove("is-air", "is-land", "is-mood", "is-zzz", "is-heart");
+      el.classList.remove("is-crossing", "is-striding", "is-mood", "is-zzz", "is-heart");
+      delete el.dataset.view;
       setPose(id, "idle");
     };
     const translate = (x, y) => `translate3d(${x}px, ${y}px, 0)`;
-    const arc = (x0, y0, x1, y1) => {
-      // Constant horizontal speed, ballistic ascent and descent. Keep the
-      // apex in view, even when jumping up to the top of a short screen.
+    // The ball is thrown. Cats stay on the ground even when chasing it.
+    const yarnArc = (x0, y0, x1, y1) => {
       const apex = Math.max(8, Math.min(y0, y1) - (reduced.matches ? 18 : 64));
       const rise = Math.sqrt(Math.max(0, y0 - apex));
       const fall = Math.sqrt(Math.max(0, y1 - apex));
@@ -246,42 +249,56 @@ ${catMarkup("black")}${catMarkup("white")}
       });
     };
 
-    const move = (id, dest, done, chasing = false) => {
+    const move = (id, dest, done, chasing = false, quick = false) => {
       stop(id, chasing);
       const cat = state[id];
       const el = cats[id];
-      const { x, y } = cat;
-      const dist = Math.hypot(dest.x - x, dest.y - y);
-      if (dest.x !== x) cat.face = dest.x > x ? 1 : -1;
+      const { x, y, face } = cat;
+      const dx = dest.x - x, dy = dest.y - y, dist = Math.hypot(dx, dy);
+      if (Math.abs(dx) > 1) cat.face = dx > 0 ? 1 : -1;
       Object.assign(cat, dest);
       paint(id);
       if (dist < 1) return done();
-      // Even on a branch, walk if the whole path is on one clear surface.
-      const walk = Math.abs(y - dest.y) < 1 && x >= dest.lane.lo && x <= dest.lane.hi;
-      let frames, duration;
-      if (walk) {
-        let beat = 0;
-        const tick = () => setPose(id, GAIT[beat++ % GAIT.length]);
-        tick();
-        cat.step = setInterval(tick, 175);
-        frames = [{ transform: translate(x, y) }, { transform: translate(cat.x, cat.y) }];
-        duration = clamp(dist / (chasing ? 70 : 46) * 1000, 240, 2000);
-      } else {
-        cat.nextClimb = Date.now() + rand(22000, 32000);
-        const pal = state[other(id)];
-        pal.nextClimb = Math.max(pal.nextClimb, Date.now() + 6500);
-        el.classList.add("is-air");
-        setPose(id, "jump");
-        frames = arc(x, y, cat.x, cat.y);
-        duration = clamp(330 + dist * 0.95, 440, 1320);
-        if (reduced.matches) duration *= 1.25;
-      }
-      cat.motion = el.animate(frames, { duration, easing: "linear" });
+      const s = size();
+      const duration = clamp(dist / s * (quick ? 390 : chasing ? 850 : 1170), 380, quick ? 1710 : 4600);
+      const angle = Math.atan2(dy, dx);
+      el.dataset.view = views[(Math.round(angle * 4 / Math.PI) + 8) % 8];
+      // Keep links usable during a crossing, using only cached geometry.
+      if (obstacles.some(box => box.left < Math.max(x, dest.x) + s && box.right > Math.min(x, dest.x)
+        && box.top < Math.max(y, dest.y) + s && box.bottom > Math.min(y, dest.y))) el.classList.add("is-crossing");
+      cat.motion = el.animate([{transform:translate(x,y)}, {transform:translate(dest.x,dest.y)}],
+        {duration, easing:"cubic-bezier(.28,.05,.72,.95)"});
+      const canvas = el.querySelector("canvas");
+      const rig = drawStride && canvas?.getContext?.("2d");
+      const cycles = Math.min(dist / (s * .39), duration / 350);
+      // Turn through the shorter angle between a sitting three-quarter view
+      // and the path. Paw placement follows distance, including deceleration.
+      const turnFrom = facing => {
+        const delta = (facing > 0 ? .72 : Math.PI - .72) - angle;
+        return Math.atan2(Math.sin(delta), Math.cos(delta));
+      };
+      const startTurn = turnFrom(face), endTurn = turnFrom(cat.face);
+      const turnMs = Math.min(duration * .23, 245);
+      if (rig) el.classList.add("is-striding");
+      const tick = () => {
+        const p = cat.motion.effect?.getComputedTiming().progress ?? 1;
+        const step = p * cycles;
+        const pose = GAIT[Math.floor(step * GAIT.length) % GAIT.length];
+        if (el.dataset.pose !== pose) setPose(id, pose);
+        if (!rig) return;
+        const ms = cat.motion.currentTime ?? 0;
+        const entry = Math.max(0, 1 - ms / turnMs);
+        const exit = Math.max(0, 1 - (duration - ms) / turnMs);
+        const turn = reduced.matches ? 0 : startTurn * entry + endTurn * exit;
+        drawStride(canvas, id === "black", angle + turn, step, .06 * Math.sin(step * Math.PI));
+      };
+      tick();
+      cat.step = setInterval(tick, reduced.matches ? 125 : 55);
       cat.motion.onfinish = () => {
         cat.motion = null;
         clearInterval(cat.step);
-        el.classList.remove("is-air");
-        if (!walk) el.classList.add("is-land");
+        el.classList.remove("is-crossing", "is-striding");
+        delete el.dataset.view;
         setPose(id, "idle");
         done();
       };
@@ -290,32 +307,37 @@ ${catMarkup("black")}${catMarkup("white")}
       clearTimeout(state[id].timer);
       if (active()) state[id].timer = setTimeout(() => roam(id), reduced.matches ? ms + 2300 : ms);
     };
+    // Pick a direction on the floor. If a control or an edge is in the
+    // way, fan out to either side instead of waiting in a tiny gap.
     const stroll = (id, toy) => {
-      const cat = state[id];
-      const { lane, x, y } = cat;
-      const pal = state[other(id)];
-      let { lo, hi } = lane;
-      if (Math.abs(y - pal.y) < size()) {
-        if (x < pal.x) hi = Math.min(hi, pal.x - size());
-        else lo = Math.max(lo, pal.x + size());
+      const cat = state[id], pal = state[other(id)], s = size();
+      const step = s * (toy ? rand(.85, 1.4) : rand(1.15, 2.1));
+      const bearing = (id === "white" ? -2 : 2) + [0, 1, -2, 3, -1, 4, -3, 2][(cat.trips - 1) % 8];
+      let best, score = Infinity;
+      for (const offset of [0, 1, -1, 2, -2, 3, -3, 4]) {
+        const angle = (bearing + offset) * Math.PI / 4;
+        const x = cat.x + Math.cos(angle) * step;
+        const y = cat.y + Math.sin(angle) * step;
+        const dest = landing(x, y, pal);
+        const distance = Math.hypot(cat.x - dest.x, cat.y - dest.y);
+        if (distance < s * .5) continue;
+        const cost = Math.hypot(x - dest.x, y - dest.y) + Math.abs(offset) * s * .32;
+        if (cost < score) { best = dest; score = cost; }
+        if (score < s * .25) break;
       }
-      const dir = hi - x > x - lo ? 1 : -1;
-      const end = clamp(x + dir * (toy ? rand(30, 62) : rand(46, 94)), lo, hi);
-      return { x: lo > hi || Math.abs(x - end) < 20 ? x : end, y, lane };
+      return best;
     };
-    // Let nearby toys come within paw's reach, even on a tiny ledge.
     const playWithToy = (id, dest, called = false) => {
       if (!festivals?.ready() || !yarn.hidden || !news.hidden || !chat.hidden) return false;
       stop(id);
       const cat = state[id];
-      if (dest.x !== cat.x) cat.face = dest.x > cat.x ? 1 : -1;
-      paint(id);
-      const strike = festivals.offer(id, dest, size(), cat.face, width);
+      const face = Math.abs(dest.x - cat.x) > 1 ? Math.sign(dest.x - cat.x) : cat.face;
+      const strike = festivals.offer(id, dest, size(), face, width);
       cat.timer = setTimeout(() => move(id, dest, () => {
         setPose(id, strike() || "idle");
         if (called) mood(id, "♥");
-        schedule(id, rand(3300, 5200));
-      }, true), called ? 100 : 460);
+        schedule(id, rand(2200, 3700));
+      }, true, called), called ? 100 : 340);
       return true;
     };
     const roam = (id) => {
@@ -325,17 +347,19 @@ ${catMarkup("black")}${catMarkup("white")}
         const pose = pick(["idle", "idle", "idle", "blep", "purr", "sleep"]);
         setPose(id, pose);
         if (pose === "sleep") mood(id, "zZz", true);
-        schedule(id, pose === "sleep" ? rand(9000, 14000) : rand(3800, 6200));
+        schedule(id, pose === "sleep" ? rand(5500, 8500) : rand(2300, 4000));
       };
-      if (Date.now() >= cat.nextClimb) {
+      cat.trips++;
+      const toy = cat.trips % 3 === 1 && festivals?.ready();
+      let dest;
+      if (cat.trips % 3 === 0) {
         cat.phase++;
-        cat.nextClimb = Date.now() + 22000;
-        return move(id, destination(id), rest);
+        dest = destination(id);
+        if (Math.hypot(dest.x - cat.x, dest.y - cat.y) < size() * .5) dest = null;
       }
-      const toy = cat.trips++ % 3 === 0 && festivals?.ready();
-      const dest = stroll(id, toy);
+      dest ||= stroll(id, toy);
+      if (!dest) return rest();
       if (toy && playWithToy(id, dest)) return;
-      if (dest.x === cat.x || (cat.trips % 3 === 0 && Math.random() < .7)) return rest();
       move(id, dest, rest);
     };
     const applyCopy = () => {
@@ -384,23 +408,22 @@ ${catMarkup("black")}${catMarkup("white")}
       clearYarn();
       for (const id of ids) {
         const cat = state[id];
-        const delay = id === "black" ? 1250 : 3950;
+        const delay = id === "black" ? 950 : 1850;
         if (initial || !cat.lane) {
           const dest = destination(id, id === "black");
           stop(id);
           Object.assign(cat, dest);
-          cat.nextClimb = Date.now() + (id === "black" ? 15500 : 23500);
           cat.trips = 0;
           cat.face = cat.x > width / 2 ? -1 : 1;
           paint(id);
           schedule(id, delay);
         } else {
-          // A scroll or a new slide need not move a cat whose perch still fits.
+          // Stay put after a scroll if the current spot is still safe.
           const dest = landing(cat.x, cat.y, state[other(id)]);
           if (dest.x === cat.x && dest.y === cat.y && (cat.motion || cat.timer)) {
             cat.lane = dest.lane;
             paint(id);
-          } else move(id, dest, () => schedule(id, delay));
+          } else move(id, dest, () => schedule(id, delay), false, true);
         }
       }
     };
@@ -452,7 +475,7 @@ ${catMarkup("black")}${catMarkup("white")}
         setPose(id, "happy");
         mood(id, "♥");
         schedule(id, 2200);
-      });
+      }, false, true);
     };
     const toss = () => {
       if (!active()) return;
@@ -468,7 +491,7 @@ ${catMarkup("black")}${catMarkup("white")}
       const ballY = left.y + s - 32;
       yarn.style.transform = translate(ballX, ballY);
       yarn.hidden = false;
-      yarn.animate(arc(yarnBtn.offsetLeft + 8, yarnBtn.offsetTop + 8, ballX, ballY), { duration: 650 });
+      yarn.animate(yarnArc(yarnBtn.offsetLeft + 8, yarnBtn.offsetTop + 8, ballX, ballY), { duration: 650 });
       const first = state.black.x < state.white.x ? "black" : "white";
       for (const id of ids) {
         stop(id);
@@ -479,7 +502,7 @@ ${catMarkup("black")}${catMarkup("white")}
           setPose(id, "play");
           mood(id, id === first ? "✨" : "♥");
           schedule(id, 1900);
-        });
+        }, false, true);
         state[id].timer = setTimeout(chase, id === first ? 120 : 290);
       }
       state.yarnTimer = setTimeout(clearYarn, 2300);
@@ -704,6 +727,8 @@ ${catMarkup("black")}${catMarkup("white")}
     }
     const day = document.querySelector(".day");
     if (day) {
+      import("/mascot-walk.js?v=1").then(module => { drawStride = module.drawStride; })
+        .catch(() => { /* Keep the original walk frames as a fallback. */ });
       observer.observe(day, { attributeFilter: ["data-current"] });
       import("/festivals.js?v=1").then(({ installFestivals }) => {
         festivals = installFestivals({ stage, day, active, reduced });
@@ -732,7 +757,7 @@ ${catMarkup("black")}${catMarkup("white")}
       if (document.querySelector('link[href^="/mascot.css"]')) return boot();
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = "/mascot.css?v=mascot10";
+      link.href = "/mascot.css?v=mascot11";
       link.onload = boot;
       link.onerror = boot;
       document.head.appendChild(link);
