@@ -1,0 +1,67 @@
+{
+  "name": "portfolio-pageviews",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-pageviews",
+      "database_id": "ea1e6234-fbe0-4403-bfa5-bb0c456461d6"
+    }
+  ],
+  "services": [
+    {
+      "binding": "KEEP",
+      "service": "keep-site"
+    }
+  ],
+  "routes": [
+    { "pattern": "https://camai.cc/popularity.json", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/world*", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/mountains*", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/japan*", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/taiwan*", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/privacy*", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/support*", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/refund*", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/terms*", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/en/*", "zone_name": "camai.cc" },
+    { "pattern": "https://camai.cc/ja/*", "zone_name": "camai.cc" },
+    { "pattern": "https://pixshort.mov/popularity.json", "zone_name": "pixshort.mov" },
+    { "pattern": "https://pixshort.mov/*", "zone_name": "pixshort.mov" },
+    { "pattern": "https://newyear.gifts/popularity.json", "zone_name": "newyear.gifts" },
+    { "pattern": "https://newyear.gifts/*", "zone_name": "newyear.gifts" },
+    { "pattern": "https://sfr.0x6.ai/popularity.json", "zone_name": "0x6.ai" },
+    { "pattern": "https://sfr.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://sfr.0x6.ai/en/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://sfr.0x6.ai/ja/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://sfr.0x6.ai/guide/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://sfr.0x6.ai/support/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://sfr.0x6.ai/privacy/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://keep.0x6.ai/popularity.json", "zone_name": "0x6.ai" },
+    { "pattern": "https://keep.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://keep.0x6.ai/en/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://keep.0x6.ai/ja/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://keep.0x6.ai/guide*", "zone_name": "0x6.ai" },
+    { "pattern": "https://keep.0x6.ai/support*", "zone_name": "0x6.ai" },
+    { "pattern": "https://keep.0x6.ai/privacy*", "zone_name": "0x6.ai" },
+    { "pattern": "https://atc.0x6.ai/popularity.json", "zone_name": "0x6.ai" },
+    { "pattern": "https://atc.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://atc.0x6.ai/guide", "zone_name": "0x6.ai" },
+    { "pattern": "https://atc.0x6.ai/support", "zone_name": "0x6.ai" },
+    { "pattern": "https://atc.0x6.ai/privacy", "zone_name": "0x6.ai" },
+    { "pattern": "https://tallybud.0x6.ai/popularity.json", "zone_name": "0x6.ai" },
+    { "pattern": "https://tallybud.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://tallybud.0x6.ai/en/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://tallybud.0x6.ai/ja/*", "zone_name": "0x6.ai" },
+    { "pattern": "https://tallybud.0x6.ai/guide*", "zone_name": "0x6.ai" },
+    { "pattern": "https://tallybud.0x6.ai/support*", "zone_name": "0x6.ai" },
+    { "pattern": "https://tallybud.0x6.ai/privacy*", "zone_name": "0x6.ai" }
+  ]
+}

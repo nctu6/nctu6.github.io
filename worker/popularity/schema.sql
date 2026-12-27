@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS views (
+  site TEXT NOT NULL,
+  day TEXT NOT NULL,
+  count INTEGER NOT NULL CHECK (count >= 0),
+  PRIMARY KEY (site, day)
+) WITHOUT ROWID;
+
+CREATE TABLE IF NOT EXISTS snapshot (
+  site TEXT PRIMARY KEY,
+  day TEXT NOT NULL,
+  score INTEGER NOT NULL CHECK (score >= 0),
+  updated TEXT NOT NULL
+);

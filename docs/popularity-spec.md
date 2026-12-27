@@ -22,7 +22,7 @@ Every 0x6.ai work implements exactly this. No per-site variations.
 ```
 - `score`: non-negative integer = human page views over the trailing 30 days, bots/crawlers excluded.
 - `updated`: ISO 8601 UTC with `Z`, time the number was computed.
-- ids: `x-feed`, `agentusecases`, `amex-web`, `taiwan-last-train` (LINE stickers is pinned on 0x6.ai and needs no endpoint).
+- Use the exact work ID from `apps.json`. LINE stickers is pinned and needs no endpoint.
 
 ## Counting rule (same for all)
 - Count page views of the work's public web pages on its own domain only.
@@ -45,3 +45,26 @@ Every 0x6.ai work implements exactly this. No per-site variations.
 - A work hosted entirely on a third-party platform, such as a YouTube channel, can set `"popularityApi": null`.
   The portfolio lists these works without a popularity score. For other listed works,
   `scripts/update-popularity.mjs` warns when the endpoint is missing or differs from `https://<domain>/popularity.json`.
+
+## Shared page counter
+
+The seven hosts in `worker/popularity/index.mjs` use the `portfolio-pageviews` Worker and its own D1 database.
+The Worker counts successful browser document requests on the listed public paths. It stores only a work ID,
+Taipei date and daily count. A read of the feed freezes the total for the preceding 30 complete days.
+No historical traffic is inferred. A database failure returns 503 so the collector keeps the prior value.
+
+For a new installation apply `worker/popularity/schema.sql` to the configured D1 database.
+Before publishing the routes, check the no-script route exceptions in `worker/popularity/bypass.json`
+on PixShort and New Year Gifts. They keep APIs, private pages and rendering paths on their original
+custom domains. These two sites need a root wildcard for language query strings. Other sites use
+scoped routes. Exact routes exclude URLs with query strings. Keep uses a service binding to its
+existing Worker. All other public responses pass through from the custom-domain origin.
+AtC's existing path allowlist must include `/popularity.json` for GET and HEAD without a query.
+Verify each feed with the collector's user agent and compare each homepage snapshot with the aggregate.
+
+## Concurrent refreshes
+
+Both scheduled and manual refreshes share the `portfolio-snapshots` group and publish from master.
+`scripts/publish-snapshot.sh` fetches the current branch tip after leaving the queue and pushes
+without force. If the branch advances during generation, it rebuilds on the new tip, up to three
+attempts. A push error with an unchanged remote fails the job. No content change means no commit.

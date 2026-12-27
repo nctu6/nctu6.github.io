@@ -14,31 +14,17 @@ concurrency:
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: master
 
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Update sticker data
-        run: node scripts/update-stickers.mjs
-
-      - name: Render the portfolio
-        run: |
-          npm ci
-          npm run render
-
-      - name: Commit changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stickers.json index.html en/index.html ja/index.html en/about/index.html
-          if git diff --cached --quiet; then
-            echo "No sticker data changes."
-          else
-            git commit -m "Update LINE sticker data"
-            git push
-          fi
+      - name: Refresh stickers and publish the three homepages
+        run: bash scripts/publish-snapshot.sh stickers

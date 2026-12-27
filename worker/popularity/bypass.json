@@ -1,0 +1,29 @@
+{
+  "pixshort.mov": [
+    "api/*",
+    "internal/*",
+    "static/*",
+    "admin*",
+    "progress*",
+    "paid/*"
+  ],
+  "newyear.gifts": [
+    "api/*",
+    "admin*",
+    "h/*",
+    "collect*",
+    "card-status*",
+    "comments-admin*",
+    "done/*",
+    "make*",
+    "me/*",
+    "paid/*",
+    "receive*",
+    "recover*",
+    "send*",
+    "sent/*",
+    "surprise/*",
+    "wrap-status*",
+    "avatar-status*"
+  ]
+}
