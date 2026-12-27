@@ -102,7 +102,7 @@ test("mascot assets stay under budget and avoid layout animation", () => {
   assert.doesNotMatch(css, /backdrop-filter/);
   assert.match(js, /hover: hover/);
   assert.match(js, /pointerType/);
-  assert.match(js, /\/mascot\.css\?v=mascot9/);
+  assert.match(js, /\/mascot\.css\?v=mascot10/);
   assert.doesNotMatch(js, /classList\.contains\("is-on"\)/);
   assert.doesNotMatch(js, /matches\?0/);
   assert.doesNotMatch(css, /prefers-reduced-motion:reduce\)\{\s*\.mascot-cat/);
@@ -115,8 +115,8 @@ test("homepages lazy-load the mascot after window.load", () => {
     const { document } = parseHTML(html);
     assert.equal(document.body.dataset.page, "index");
     assert.match(html, /requestIdleCallback/);
-    assert.match(html, /\/mascot\.js\?v=mascot9/);
-    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot9"]'), null);
+    assert.match(html, /\/mascot\.js\?v=mascot10/);
+    assert.equal(document.querySelector('script[src="/mascot.js?v=mascot10"]'), null);
     assert.ok(document.getElementById("portfolio-snapshot"));
     assert.ok(document.querySelector(".popular-card"));
     assert.ok(document.querySelector(".work-tile"));
@@ -140,7 +140,7 @@ test("mascot.js parses and exposes both cats plus local quick actions", () => {
 
 // Exercise the homepage handlers with a simulated clock and layout.
 function home(t, width, height, reduce = false) {
-  t.mock.timers.enable({ apis: ["setTimeout", "setInterval"] });
+  t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: 100000 });
   const { document, Event, MutationObserver } = parseHTML(
     '<html><head><link href="/mascot.css"></head><body><main><button>Filter</button><div id="works-list"></div></main></body></html>'
   );
@@ -174,6 +174,7 @@ function home(t, width, height, reduce = false) {
   };
   const storage = { getItem() { return null; }, setItem() {} };
   runInNewContext(read("mascot.js"), {
+    Date,
     window, document, MutationObserver, Image: class {},
     localStorage: storage, sessionStorage: storage, setTimeout, clearTimeout, setInterval, clearInterval,
     Math: Object.assign(Object.create(Math), { random: () => 0.53 }),
@@ -200,7 +201,7 @@ for (const [width, height, reduce] of [[1366, 768, false], [390, 844, false], [3
     assert.equal(first.length, 2);
     assert.ok(Math.abs(first[0][1] - first[1][1]) > height / 3);
     const levels = [new Set(), new Set()];
-    for (let i = 0; i < 360; i++) {
+    for (let i = 0; i < 900; i++) {
       page.tick(100);
       page.positions().forEach(([x, y], index) => {
         assert.ok(x >= 0 && x + size <= width && y >= 0 && y + size <= height);
@@ -211,6 +212,9 @@ for (const [width, height, reduce] of [[1366, 768, false], [390, 844, false], [3
     for (const level of levels) assert.equal(level.size, 3);
     assert.equal(page.scans(), 1, "autonomous movement must reuse measured edges");
     assert.ok(page.animations.length >= 6);
+    const leaps = page.animations.filter(a => a.length > 2).length;
+    assert.ok(leaps <= 8, "at most four autonomous leaps per cat in 90 seconds");
+    assert.ok(page.animations.length > 2 * leaps, "walking is more common than jumping");
     for (const frames of page.animations) {
       assert.ok(frames.every(frame => !("opacity" in frame)), "the cat never fades out");
       const path = frames.map(frame => frame.transform.match(/(-?[\d.]+)px/g).map(parseFloat));
@@ -243,18 +247,34 @@ test("scroll and layout changes use visible list rows without sending both cats 
 });
 
 test("scrolling mid-jump continues from the visible cat, not its previous destination", t => {
-  const { document, Event, animations, tick } = home(t, 390, 844);
-  tick(1250);
-  const black = document.querySelector(".mascot-cat.black");
-  assert.equal(black.dataset.pose, "jump");
+  const { document, Event, animations, click, tick } = home(t, 390, 844);
+  click("main");
+  const jumping = document.querySelector('.mascot-cat[data-pose="jump"]');
+  assert.ok(jumping);
   const first = animations[0];
   const halfway = first[8].transform;
   const [left, top] = halfway.match(/(-?[\d.]+)px/g).map(parseFloat);
-  black.getBoundingClientRect = () => ({ left, top });
+  jumping.getBoundingClientRect = () => ({ left, top });
+  // The new layout actually blocks the previous destination.
+  const end = parseFloat(first.at(-1).transform.match(/(-?[\d.]+)px/g)[1]);
+  document.querySelector("main button").getBoundingClientRect = () => ({
+    top: end, bottom: end + 68, height: 68, left: 0, right: 390, width: 390,
+  });
   document.dispatchEvent(new Event("scroll"));
   tick(180);
-  assert.equal(animations[1][0].transform, halfway);
-  assert.notEqual(animations[1][0].transform, first.at(-1).transform);
+  assert.equal(animations.at(-1)[0].transform, halfway);
+  assert.notEqual(animations.at(-1)[0].transform, first.at(-1).transform);
+});
+
+test("cats start on foot and stay on a clear ledge across repeated layout checks", t => {
+  const page = home(t, 1366, 768);
+  for (let i = 0; i < 150; i++) {
+    if (i % 20 === 0) page.document.dispatchEvent(new page.Event("scroll"));
+    page.tick(100);
+  }
+  assert.ok(page.animations.length >= 2);
+  assert.ok(page.animations.every(frames => frames.length === 2));
+  assert.doesNotMatch(read("mascot.css"), /mascot-(bounce|hop)/);
 });
 
 test("calling, tossing, sleeping and waking happen on the portfolio itself", t => {

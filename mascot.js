@@ -96,7 +96,7 @@ ${catMarkup("black")}${catMarkup("white")}
     const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
     const ids = ["black", "white"];
     const makeCat = (phase) => ({
-      phase, trips: 0, x: 0, y: 0, face: 1, step: 0, timer: 0, motion: null, lastPet: "", petCool: 0,
+      phase, trips: 0, nextClimb: 0, x: 0, y: 0, face: 1, step: 0, timer: 0, motion: null, lastPet: "", petCool: 0,
     });
     const state = {
       black: makeCat(0), white: makeCat(2),
@@ -200,13 +200,14 @@ ${catMarkup("black")}${catMarkup("white")}
       }
       return best;
     };
-    // Each cat follows its own alternating high / middle / low route. Horizontal
-    // detours and short rests cannot delay the next change of level indefinitely.
+    // Only a change of perch advances the high / middle / low route.
     const destination = (id, first = false) => {
       const phase = state[id].phase;
       const level = [0.16, 0.48, 0.84, 0.51][phase % 4];
       const side = [0.78, 0.33, 0.19, 0.73, 0.24, 0.64, 0.83, 0.28][phase % 8];
-      const x = (width - size()) * (side + rand(-0.08, 0.08));
+      const target = (width - size()) * (side + rand(-0.08, 0.08));
+      const cat = state[id];
+      const x = cat.lane && !first ? clamp(target, cat.x - 2 * size(), cat.x + 2 * size()) : target;
       const y = (height - size()) * level;
       return landing(x, y, first ? null : state[other(id)]);
     };
@@ -216,6 +217,7 @@ ${catMarkup("black")}${catMarkup("white")}
       const cat = state[id];
       const el = cats[id];
       clearTimeout(cat.timer);
+      cat.timer = 0;
       clearInterval(cat.step);
       if (cat.motion) {
         // Resume an interrupted flight or walk from its visible position.
@@ -244,17 +246,18 @@ ${catMarkup("black")}${catMarkup("white")}
       });
     };
 
-    const move = (id, dest, done, walk = false, chasing = false) => {
+    const move = (id, dest, done, chasing = false) => {
       stop(id, chasing);
       const cat = state[id];
       const el = cats[id];
       const { x, y } = cat;
       const dist = Math.hypot(dest.x - x, dest.y - y);
-      cat.face = dest.x >= x ? 1 : -1;
+      if (dest.x !== x) cat.face = dest.x > x ? 1 : -1;
       Object.assign(cat, dest);
       paint(id);
       if (dist < 1) return done();
-      walk = walk || (!chasing && Math.abs(y - dest.y) < 1 && dist < 100 && !dest.lane.branch);
+      // Even on a branch, walk if the whole path is on one clear surface.
+      const walk = Math.abs(y - dest.y) < 1 && x >= dest.lane.lo && x <= dest.lane.hi;
       let frames, duration;
       if (walk) {
         let beat = 0;
@@ -262,8 +265,11 @@ ${catMarkup("black")}${catMarkup("white")}
         tick();
         cat.step = setInterval(tick, 175);
         frames = [{ transform: translate(x, y) }, { transform: translate(cat.x, cat.y) }];
-        duration = dist / 42 * 1000;
+        duration = clamp(dist / (chasing ? 70 : 46) * 1000, 240, 2000);
       } else {
+        cat.nextClimb = Date.now() + rand(22000, 32000);
+        const pal = state[other(id)];
+        pal.nextClimb = Math.max(pal.nextClimb, Date.now() + 6500);
         el.classList.add("is-air");
         setPose(id, "jump");
         frames = arc(x, y, cat.x, cat.y);
@@ -284,45 +290,53 @@ ${catMarkup("black")}${catMarkup("white")}
       clearTimeout(state[id].timer);
       if (active()) state[id].timer = setTimeout(() => roam(id), reduced.matches ? ms + 2300 : ms);
     };
-    const stroll = (id) => {
+    const stroll = (id, toy) => {
       const cat = state[id];
       const { lane, x, y } = cat;
       const pal = state[other(id)];
-      const dir = lane.hi - x > x - lane.lo ? 1 : -1;
-      const end = clamp(x + dir * rand(38, 82), lane.lo, lane.hi);
-      if (Math.abs(x - end) < 22 || (Math.abs(y - pal.y) < size() && Math.abs(end - pal.x) < size())) return false;
-      move(id, { x: end, y, lane }, () => schedule(id, rand(700, 1300)), true);
-      return true;
+      let { lo, hi } = lane;
+      if (Math.abs(y - pal.y) < size()) {
+        if (x < pal.x) hi = Math.min(hi, pal.x - size());
+        else lo = Math.max(lo, pal.x + size());
+      }
+      const dir = hi - x > x - lo ? 1 : -1;
+      const end = clamp(x + dir * (toy ? rand(30, 62) : rand(46, 94)), lo, hi);
+      return { x: lo > hi || Math.abs(x - end) < 20 ? x : end, y, lane };
     };
-    // A toy arrives just ahead of the cat. Use the same safe landings, flight
-    // and interruptible timer as ordinary jumps, including on a tap to call.
-    const pounce = (id, dest, called = false) => {
+    // Let nearby toys come within paw's reach, even on a tiny ledge.
+    const playWithToy = (id, dest, called = false) => {
       if (!festivals?.ready() || !yarn.hidden || !news.hidden || !chat.hidden) return false;
       stop(id);
       const cat = state[id];
-      cat.face = dest.x >= cat.x ? 1 : -1;
+      if (dest.x !== cat.x) cat.face = dest.x > cat.x ? 1 : -1;
       paint(id);
       const strike = festivals.offer(id, dest, size(), cat.face, width);
       cat.timer = setTimeout(() => move(id, dest, () => {
         setPose(id, strike() || "idle");
         if (called) mood(id, "♥");
-        schedule(id, 1950);
-      }, false, true), called ? 100 : 380);
+        schedule(id, rand(3300, 5200));
+      }, true), called ? 100 : 460);
       return true;
     };
     const roam = (id) => {
       if (!active()) return;
       const cat = state[id];
-      cat.phase++;
-      const dest = destination(id);
-      if (cat.trips++ % 3 === 0 && pounce(id, dest)) return;
-      move(id, dest, () => {
-        const pose = pick(["idle", "idle", "idle", "blep", "purr", "sleep", "play"]);
-        if (!reduced.matches && pose === "idle" && !cat.lane.branch && stroll(id)) return;
+      const rest = () => {
+        const pose = pick(["idle", "idle", "idle", "blep", "purr", "sleep"]);
         setPose(id, pose);
         if (pose === "sleep") mood(id, "zZz", true);
-        schedule(id, pose === "sleep" ? 3800 : rand(1650, 2850));
-      });
+        schedule(id, pose === "sleep" ? rand(9000, 14000) : rand(3800, 6200));
+      };
+      if (Date.now() >= cat.nextClimb) {
+        cat.phase++;
+        cat.nextClimb = Date.now() + 22000;
+        return move(id, destination(id), rest);
+      }
+      const toy = cat.trips++ % 3 === 0 && festivals?.ready();
+      const dest = stroll(id, toy);
+      if (toy && playWithToy(id, dest)) return;
+      if (dest.x === cat.x || (cat.trips % 3 === 0 && Math.random() < .7)) return rest();
+      move(id, dest, rest);
     };
     const applyCopy = () => {
       cats.black.setAttribute("aria-label", t("black") + " · " + t("newsHint"));
@@ -370,16 +384,23 @@ ${catMarkup("black")}${catMarkup("white")}
       clearYarn();
       for (const id of ids) {
         const cat = state[id];
-        const dest = destination(id, initial && id === "black");
-        const delay = id === "black" ? 1250 : 2450;
+        const delay = id === "black" ? 1250 : 3950;
         if (initial || !cat.lane) {
+          const dest = destination(id, id === "black");
           stop(id);
           Object.assign(cat, dest);
+          cat.nextClimb = Date.now() + (id === "black" ? 15500 : 23500);
+          cat.trips = 0;
           cat.face = cat.x > width / 2 ? -1 : 1;
           paint(id);
           schedule(id, delay);
         } else {
-          move(id, dest, () => schedule(id, delay));
+          // A scroll or a new slide need not move a cat whose perch still fits.
+          const dest = landing(cat.x, cat.y, state[other(id)]);
+          if (dest.x === cat.x && dest.y === cat.y && (cat.motion || cat.timer)) {
+            cat.lane = dest.lane;
+            paint(id);
+          } else move(id, dest, () => schedule(id, delay));
         }
       }
     };
@@ -426,7 +447,7 @@ ${catMarkup("black")}${catMarkup("white")}
       const distance = (cat) => Math.hypot(cat.x - x, cat.y - y);
       const id = distance(state.black) <= distance(state.white) ? "black" : "white";
       const dest = landing(x, y, state[other(id)]);
-      if (pounce(id, dest, true)) return;
+      if (playWithToy(id, dest, true)) return;
       move(id, dest, () => {
         setPose(id, "happy");
         mood(id, "♥");
@@ -711,7 +732,7 @@ ${catMarkup("black")}${catMarkup("white")}
       if (document.querySelector('link[href^="/mascot.css"]')) return boot();
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = "/mascot.css?v=mascot9";
+      link.href = "/mascot.css?v=mascot10";
       link.onload = boot;
       link.onerror = boot;
       document.head.appendChild(link);
