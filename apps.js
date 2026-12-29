@@ -119,7 +119,7 @@
   const PAGE_SIZE = 24;
   const VIEW_KEY = "0x6-works-view";
   const SORTS = ["popular", "newest", "oldest"];
-  const CATEGORIES = ["ai", "ios", "web", "line", "youtube"];
+  const CATEGORIES = ["ai", "ios", "mac", "web", "line", "youtube"];
   const state = { q: "", category: "", tag: "", sort: "popular", limit: PAGE_SIZE, view: "grid", bound: false };
   const categoryOf = (app) => app.category || (app.kind === "store" ? "line" : app.kind);
   // A web tool can also ship an iOS app. Preserve its web category and regional links.
@@ -266,7 +266,8 @@
     return list.filter((a) => {
       const category = categoryOf(a);
       const matchesCategory = !state.category || category === state.category ||
-        (state.category === "ios" && hasIOS(a)) || (state.category === "web" && category === "game");
+        (state.category === "ios" && hasIOS(a)) || (state.category === "mac" && tagKeys(a).includes("mac")) ||
+        (state.category === "web" && category === "game");
       const matchesTag = !state.tag || tagKeys(a).includes(state.tag) || a.sites?.some(site => tagKeys(site).includes(state.tag));
       if (!matchesCategory || !matchesTag) return false;
       // Board numbers are independent of the older catalog's work IDs.
@@ -300,9 +301,10 @@
     const href = urlOf(app);
     const name = L(app.name);
     const category = categoryOf(app);
-    const label = T("worksCategory-" + category, app.kind) + (category !== "ios" && hasIOS(app) ? " · iOS" : "")
-      + (app.sites && state.view === "list" ? " · " + app.sites.length + " / " + app.goal : "");
     const keys = tagKeys(app);
+    const label = T("worksCategory-" + category, app.kind) + (category !== "ios" && hasIOS(app) ? " · iOS" : "")
+      + (category !== "mac" && keys.includes("mac") ? " · macOS" : "")
+      + (app.sites && state.view === "list" ? " · " + app.sites.length + " / " + app.goal : "");
     const prefix = siteNumber ? "#" + String(siteNumber).padStart(2, "0") + " " : "";
     const title = href
       ? el("a", { class: "tile-link", href, target: "_blank", rel: "noopener", "aria-label": ui("aria") + " " + prefix + name },

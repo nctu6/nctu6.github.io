@@ -957,6 +957,7 @@
       "work": "013",
       "listed": true,
       "kind": "ios",
+      "popularLabel": "iOS · macOS",
       "visual": "image",
       "image": "/images/pagekeepsakes.png",
       "imageAlt": {
@@ -979,32 +980,35 @@
       "tags": {
         "zh-Hant": [
           "閱讀筆記",
+          "Mac",
           "iPhone",
           "iPad",
           "Apple Watch"
         ],
         "en": [
           "Reading notes",
+          "Mac",
           "iPhone",
           "iPad",
           "Apple Watch"
         ],
         "ja": [
           "読書ノート",
+          "Mac",
           "iPhone",
           "iPad",
           "Apple Watch"
         ]
       },
       "summary": {
-        "zh-Hant": "閱讀劃線與待辦，Apple Watch 需配對 iPhone",
-        "en": "Reading highlights and tasks. Apple Watch requires a paired iPhone.",
-        "ja": "読書ノート、手書き付箋、タスクをまとめて管理。Apple Watch 対応"
+        "zh-Hant": "Mac 版 1.0 上架，把讀書心得貼在桌面，隨手轉成待辦",
+        "en": "Now on Mac. Pin reading notes to your desktop and turn them into tasks.",
+        "ja": "Mac 版 1.0 公開。読書メモをデスクトップに貼って、タスクに変換"
       },
       "description": {
-        "zh-Hant": "在 iPhone 或 iPad 匯入 Kindle、Kobo 和讀墨劃線，手寫便條。Apple Watch 可離線勾選待辦，連回配對的 iPhone 後同步。",
-        "en": "Import Kindle, Kobo and Readmoo highlights on iPhone or iPad. Check off a task offline on Apple Watch. It syncs when your paired iPhone reconnects.",
-        "ja": "Kindle、Kobo、Readmoo のハイライトを取り込み、iPhone や iPad で手書きや入力による付箋とタスクを管理できます。ペアリングした Apple Watch からも付箋の追加やタスクの完了ができます。"
+        "zh-Hant": "Mac 版 1.0 上架了。把書裡想試的方法寫成桌面便條，再把便條轉成待辦。Mac、iPhone 和 iPad 都能匯入 Kindle、Kobo 和讀墨劃線，手寫筆記。Apple Watch 可離線勾選待辦，連回配對的 iPhone 後同步。",
+        "en": "PageKeepsakes 1.0 for Mac lets you pin a note to your desktop and turn it into a task. Import Kindle, Kobo and Readmoo highlights on Mac, iPhone or iPad. Check off tasks offline on Apple Watch and sync when your paired iPhone reconnects. The Mac interface is in Traditional Chinese.",
+        "ja": "Mac 版 1.0 を公開しました。デスクトップに貼った読書メモをタスクに変換できます。Mac、iPhone、iPad で Kindle、Kobo、Readmoo のハイライトを取り込めます。Apple Watch でオフライン中に完了したタスクは、ペアリングした iPhone との再接続時に同期します。Mac 版の画面は繁体字中国語です。"
       },
       "extra": [
         {
@@ -1020,19 +1024,35 @@
           }
         },
         {
+          "url": "https://apps.apple.com/tw/app/id6842395913",
+          "label": {
+            "zh-Hant": "Mac App Store（台灣）",
+            "en": "Mac App Store (Taiwan)",
+            "ja": "Mac App Store（台湾）"
+          }
+        },
+        {
+          "url": "https://apps.apple.com/jp/app/id6842395913",
+          "label": {
+            "zh-Hant": "Mac App Store（日本）",
+            "en": "Mac App Store (Japan)",
+            "ja": "Mac App Store（日本）"
+          }
+        },
+        {
           "url": "https://apps.apple.com/tw/app/id6842395459",
           "label": {
-            "zh-Hant": "App Store 下載（台灣）",
-            "en": "App Store download (Taiwan)",
-            "ja": "App Storeでダウンロード（台湾）"
+            "zh-Hant": "iPhone／iPad（台灣）",
+            "en": "iPhone / iPad (Taiwan)",
+            "ja": "iPhone・iPad（台湾）"
           }
         },
         {
           "url": "https://apps.apple.com/jp/app/id6842395459",
           "label": {
-            "zh-Hant": "App Store 下載（日本）",
-            "en": "App Store download (Japan)",
-            "ja": "App Storeでダウンロード（日本）"
+            "zh-Hant": "iPhone／iPad（日本）",
+            "en": "iPhone / iPad (Japan)",
+            "ja": "iPhone・iPad（日本）"
           }
         }
       ],

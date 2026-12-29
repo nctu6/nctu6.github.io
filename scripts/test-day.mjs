@@ -849,6 +849,28 @@ for (const lang of ["zh-Hant","en","ja"]) {
     assert.ok(role.querySelector('a[href^="https://thesis.lib.nycu.edu.tw/"]'));
     assert.ok(role.querySelector('a[href="https://connect6.0x6.ai/#rules"]'));
   });
+  test(lang+" · PageKeepsakes keeps distinct Mac and mobile downloads across views",()=>{
+    const mac = filter("?category=mac");
+    assert.deepEqual(ids(mac),["pagekeepsakes"]);
+    assert.equal(mac.querySelector('[data-category="mac"]').getAttribute("aria-pressed"),"true");
+    for (const doc of [parseHTML(home).document,mac,filter("?category=ios","list"),filter("?tag=mac","list")]) {
+      const tile = doc.querySelector("#pagekeepsakes");
+      assert.match(tile.querySelector(".tile-category").textContent,/iOS.*macOS/);
+      assert.ok(tile.querySelector('[data-tag="mac"]'));
+      assert.match(tile.querySelector(".tile-desc").textContent,/Mac/);
+      assert.match(tile.querySelector(".tile-summary").textContent,/Mac/);
+      for (const region of ["tw","jp"]) {
+        for (const [id,platform] of [["6842395913",/Mac App Store/],["6842395459",/iPhone.*iPad/]]) {
+          const link = tile.querySelector('a[href="https://apps.apple.com/'+region+'/app/id'+id+'"]');
+          assert.match(link.textContent,platform);
+          assert.ok(link.textContent.includes(region === "tw" ? copy("台灣","Taiwan","台湾") : copy("日本","Japan","日本")));
+          assert.equal(link.getAttribute("target"),"_blank");
+          assert.equal(link.getAttribute("rel"),"noopener");
+        }
+      }
+    }
+    assert.match(parseHTML(tour).document.querySelector('.moment[data-key="reading"]').textContent,/Mac/);
+  });
   test(lang+" · dual-platform works and regional App Store links",()=>{
     const store = filter("?category=ios");
     const web = ids(filter("?category=web"));

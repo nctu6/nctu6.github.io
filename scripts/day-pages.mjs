@@ -31,9 +31,9 @@ const scenes = [
   },
   {
     id:"reading", time:"19:00", project:"pagekeepsakes",
-    "zh-Hant":["寫筆記","讀跡 · 閱讀筆記","讀過的那句話，","留下來。","匯入 Kindle、Kobo 或讀墨的劃線，在 iPhone 或 iPad 寫下自己的想法。","探索讀跡"],
-    en:["Notes","PageKeepsakes","Keep the line","that stayed with you.","Bring in highlights from Kindle, Kobo or Readmoo and write your own notes on iPhone or iPad.","Explore PageKeepsakes"],
-    ja:["メモ","讀跡 · 読書ノート","心に残った一文を、","手元に残す。","Kindle、Kobo、Readmoo のハイライトを取り込み、iPhone や iPad で自分の考えを書き残せます。","讀跡を見る"]
+    "zh-Hant":["寫筆記","讀跡 · 閱讀筆記","讀過的那句話，","留下來。","匯入 Kindle、Kobo 或讀墨的劃線。在 iPhone 或 iPad 手寫心得，也可以在 Mac 上把那句話貼到桌面。","探索讀跡"],
+    en:["Notes","PageKeepsakes","Keep the line","that stayed with you.","Import highlights from Kindle, Kobo or Readmoo. Jot down a thought on iPhone or iPad, or pin a favorite line to your Mac desktop.","Explore PageKeepsakes"],
+    ja:["メモ","讀跡 · 読書ノート","心に残った一文を、","手元に残す。","Kindle、Kobo、Readmoo のハイライトを取り込み、iPhone や iPad で感想を手書きに。Mac ではお気に入りの一文をデスクトップに貼れます。","讀跡を見る"]
   },
   {
     id:"train", time:"22:00", project:"taiwan-last-train", home:true,
