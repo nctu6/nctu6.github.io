@@ -15,12 +15,31 @@
     }
   ],
   "services": [
+    { "binding": "GAME", "service": "game-public" },
+    { "binding": "SHUHAI", "service": "shuhai-reader" },
+    { "binding": "CONNECT6", "service": "connect6-edge-v1" },
+    { "binding": "FIELD", "service": "agentusecases-edge-v1" },
     {
       "binding": "KEEP",
       "service": "keep-site"
     }
   ],
   "routes": [
+    { "pattern": "https://blog.0x6.ai/blog/", "zone_name": "0x6.ai" },
+    { "pattern": "https://blog.0x6.ai/blog/guishan-island-animation/", "zone_name": "0x6.ai" },
+    { "pattern": "https://blog.0x6.ai/blog/codex-claude-gemini-taipei-animation/", "zone_name": "0x6.ai" },
+    { "pattern": "https://blog.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://blog.0x6.ai/blog/how-to-make-youtube-shorts/", "zone_name": "0x6.ai" },
+    { "pattern": "https://blog.0x6.ai/blog/unsloth-inkling-2-mini-local-ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://game.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://shuhai.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://history.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://connect6.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://agentusecases.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://taiwan-last-train.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://x.0x6.ai/", "zone_name": "0x6.ai" },
+    { "pattern": "https://offer.cards/", "zone_name": "offer.cards" },
+    { "pattern": "https://offer.cards/assets/info/guide.html*", "zone_name": "offer.cards" },
     { "pattern": "https://camai.cc/popularity.json", "zone_name": "camai.cc" },
     { "pattern": "https://camai.cc/", "zone_name": "camai.cc" },
     { "pattern": "https://camai.cc/world*", "zone_name": "camai.cc" },

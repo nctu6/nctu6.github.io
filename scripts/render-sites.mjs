@@ -1,3 +1,5 @@
+import { itemFor } from "./portfolio-schema.mjs";
+import { studio } from "../worker/popularity/products.mjs";
 import { readFile } from "node:fs/promises";
 import { localeOf, otherLocales } from "./locale.mjs";
 
@@ -192,9 +194,10 @@ ${entries}
 
   const ld = {
     "@context": "https://schema.org", "@type": "CollectionPage", name: title, url: canonical, inLanguage: lang,
+    "@id": canonical+"#page", publisher: {"@id": studio},
     isPartOf: {"@id":"https://0x6.ai/#website"},
     mainEntity: {"@type":"ItemList", numberOfItems:count, itemListElement:sites.map((s,i) => ({
-      "@type":"ListItem", position:i+1, name:s.name[lang] || s.name.en, url:s.localizedUrl?.[lang] || s.url
+      "@type":"ListItem", position:i+1, item:itemFor(s,lang), name:s.name[lang] || s.name.en, url:s.localizedUrl?.[lang] || s.url
     }))}
   };
   return `<!DOCTYPE html>

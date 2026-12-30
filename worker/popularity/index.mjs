@@ -1,3 +1,15 @@
+import { noteStyle } from "./observations.mjs";
+import { decorate, publicDocument } from "./structured.mjs";
+
+// These sites use Worker Routes. Forward only the allowlisted document to
+// its existing service, never to a legacy origin or a different counter.
+const origins = new Map([
+  ["game.0x6.ai","GAME"],
+  ["shuhai.0x6.ai","SHUHAI"],
+  ["connect6.0x6.ai","CONNECT6"],
+  ["agentusecases.0x6.ai","FIELD"]
+]);
+
 const localized = paths => ["", "/en", "/ja"].flatMap(prefix => paths.map(p => prefix + p));
 const info = ["/", "/support", "/privacy", "/terms", "/refund"];
 const guides = ["/", "/guide", "/support", "/privacy"];
@@ -56,7 +68,24 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const site = sites.get(url.hostname);
-    if (!site || url.protocol !== "https:") return new Response(null, {status: 404});
+    if (url.protocol !== "https:") return new Response(null, {status: 404});
+    if (url.hostname === "pixshort.mov" && url.pathname === "/field-checks-v1.css" &&
+        ["GET","HEAD"].includes(request.method)) {
+      return new Response(request.method === "HEAD" ? null : noteStyle, {headers:{
+        "Content-Type":"text/css; charset=utf-8", "Cache-Control":"public, max-age=86400",
+        "X-Content-Type-Options":"nosniff"
+      }});
+    }
+    if (!site) {
+      const service = origins.get(url.hostname);
+      if (!publicDocument(url)) {
+        if (url.hostname === "offer.cards" && url.pathname.startsWith("/assets/info/guide.html")) return fetch(request);
+        return new Response(null, {status:404});
+      }
+      if (!service) ctx.passThroughOnException();
+      const original = await (service ? env[service].fetch(request) : fetch(request));
+      return decorate(request, original);
+    }
     const [id, paths] = site;
     if (url.pathname === "/popularity.json") {
       if (!["GET", "HEAD"].includes(request.method)) {
@@ -88,6 +117,6 @@ export default {
     if (paths.includes(url.pathname) && navigation(request, response)) {
       ctx.waitUntil(count(env.DB, id, new Date()));
     }
-    return response;
+    return decorate(request, response);
   },
 };

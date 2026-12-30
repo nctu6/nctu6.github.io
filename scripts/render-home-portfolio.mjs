@@ -1,3 +1,4 @@
+import { homeSchema } from "./portfolio-schema.mjs";
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import { parseHTML } from "linkedom";
@@ -90,6 +91,7 @@ export function renderHomePortfolio(source, lang) {
   const I18n = { lang, t: (key) => translations.index[key] ?? translations.common[key] };
   const window = { I18n, AppsBuildSnapshot: homepage };
   runInNewContext(appsSource, { document, window, I18n, URLSearchParams, location: { search: "" } }, { filename: "apps.js" });
+  source = homeSchema(source, document, homepage.catalog.apps, lang);
   return source.replace(marker, () => [
     "<!-- home-portfolio:start -->",
     ...["popular", "works"].map((id) => "    " + document.getElementById(id).outerHTML),
