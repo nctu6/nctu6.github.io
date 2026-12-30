@@ -69,7 +69,7 @@ export default {
     const url = new URL(request.url);
     const site = sites.get(url.hostname);
     if (url.protocol !== "https:") return new Response(null, {status: 404});
-    if (url.hostname === "pixshort.mov" && url.pathname === "/field-checks-v1.css" &&
+    if (url.hostname === "pixshort.mov" && ["/field-checks-v1.css","/field-checks-v2.css"].includes(url.pathname) &&
         ["GET","HEAD"].includes(request.method)) {
       return new Response(request.method === "HEAD" ? null : noteStyle, {headers:{
         "Content-Type":"text/css; charset=utf-8", "Cache-Control":"public, max-age=86400",

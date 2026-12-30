@@ -95,7 +95,7 @@ test("the measured examples use three locales and preserve the original controls
     const result=enhance(new URL(href),markup(href,content));
     const d=parseHTML(result).document;
     assert.ok(d.querySelector("#field-checks").textContent.includes(expected));
-    assert.equal(d.querySelectorAll("details").length,href.includes("camai")?1:3);
+    assert.equal(d.querySelectorAll("details").length,3);
     if(href.includes("pixshort")){
       assert.ok(d.querySelector("#demo"));
       assert.equal(d.querySelectorAll("style").length,0);
@@ -114,4 +114,29 @@ test("blog archive and related dates never create a fictitious post or edit",()=
   assert.equal(post.datePublished,"2026-12-29");
   assert.equal(post.dateModified,undefined);
   assert.equal(post.mentions,undefined);
+});
+
+test("localized viewing and payment terms stay with the sample controls and leave checkout alone",()=>{
+  const url=new URL("https://pixshort.mov/");
+  const src=markup(url.href,'<main><section><p class="terms"></p></section><section class="showcase"><video id="demo"></video><div class="carousel"><div id="dots"></div></div></section></main>');
+  const result=enhance(url,src);
+  const doc=parseHTML(result).document;
+  const notes=doc.querySelectorAll(".showcase .carousel + #sample-guide .sample-info");
+  assert.deepEqual(Array.from(notes,x=>x.lang),["zh-Hant","en","ja"]);
+  for(const note of notes){
+    for(const text of ["9:16","Google","US$1.99","US$7.99","10"])assert.ok(note.textContent.includes(text),text);
+    assert.equal(note.querySelector("a").href,"/terms?lang="+note.lang);
+  }
+  assert.equal(enhance(url,result),result);
+  assert.equal(enhance(new URL("https://pixshort.mov/paid/order"),src),src);
+});
+
+test("terminal checks accompany the original Taiwan lounge links in each language",()=>{
+  const url=new URL("https://offer.cards/assets/info/guide.html");
+  const body='<ol></ol><div class="info-card"><h3 data-i18n="info.loungeExample">Example</h3><a href="https://www.americanexpress.com/zh-tw/travel/lounges/the-platinum-card/TPE/">TPE</a></div>';
+  const doc=parseHTML(enhance(url,markup(url.href,body))).document;
+  const notes=doc.querySelectorAll("#field-checks > div.info-card");
+  assert.equal(notes.length,3);
+  for(const el of notes)for(const word of ["Terminal 1","Terminal 2","MPL","TPE"])assert.ok(el.textContent.includes(word));
+  assert.equal(doc.querySelectorAll("a").length,1);
 });
