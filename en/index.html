@@ -322,7 +322,7 @@
   </script>
   <link rel="preload" href="/assets/fonts/noto-sans-tc-portfolio.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css?v=sites10">
-  <link rel="stylesheet" href="/studio.css?v=window1">
+  <link rel="stylesheet" href="/studio.css?v=watch1">
 </head>
 <body data-page="index" data-fixed-lang="en" data-i18n-src="/language.json?v=keep-mac1" data-apps-src="/apps.json?v=keep-mac1">
   <a class="skip-link" href="#main" data-i18n="skipContent">Skip to main content</a>
@@ -412,6 +412,41 @@
         <h2 id="works-heading" data-i18n="worksTitle">All works</h2>
         <p id="works-count" class="works-count" aria-live="polite">16 works</p>
       </div>
+      <details id="apple-watch" class="watch-guide">
+        <summary>
+          <svg aria-hidden="true" width="28" height="36" viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="21" height="22" rx="6" />
+            <path d="M7 7l1-5h11l1 5M7 29l1 5h11l1-5M26.5 13v4M13.5 12v6l4 2" />
+          </svg>
+          <strong id="watch-title">Which apps work on Apple Watch?</strong>
+          <span>PageKeepsakes, Tallybud, Around the Corner, MeiYun</span>
+        </summary>
+        <table aria-labelledby="watch-title">
+          <thead><tr><th scope="col">App</th><th scope="col">On Apple Watch</th><th scope="col">When do I need my iPhone?</th></tr></thead>
+          <tbody>
+            <tr data-watch-app="pagekeepsakes">
+              <th scope="row"><a href="https://keep.0x6.ai/en/guide#watch" target="_blank" rel="noopener">PageKeepsakes<span>How to use it ↗</span></a></th>
+              <td><b aria-hidden="true">Apple Watch</b>Read recent notes, add a note or task, and check off tasks even when offline.</td>
+              <td><b aria-hidden="true">iPhone</b>Pairing requires iOS 17 and watchOS 10 or later. After reconnecting, open both apps and check the completed tasks on your iPhone.</td>
+            </tr>
+            <tr data-watch-app="tallybud">
+              <th scope="row"><a href="https://tallybud.0x6.ai/en/guide#apple-watch" target="_blank" rel="noopener">Tallybud<span>How to use it ↗</span></a></th>
+              <td><b aria-hidden="true">Apple Watch</b>Check spending, log a preset expense or water your seedling.</td>
+              <td><b aria-hidden="true">iPhone</b>Set up to 3 expense presets on your iPhone. Offline entries stay on the watch until your iPhone confirms they’re saved.</td>
+            </tr>
+            <tr data-watch-app="atc">
+              <th scope="row"><a href="https://apps.apple.com/tw/app/id6838525115" target="_blank" rel="noopener">Around the Corner<span>App Store download (Taiwan) ↗</span></a></th>
+              <td><b aria-hidden="true">Apple Watch</b>In New Taipei City, check today’s roadworks within 500 metres of your current location.</td>
+              <td><b aria-hidden="true">iPhone</b>To check near home or work, save those places on your iPhone first. Once they sync, you can switch locations on the watch.</td>
+            </tr>
+            <tr data-watch-app="amex-web">
+              <th scope="row"><a href="https://apps.apple.com/tw/app/6821340794" target="_blank" rel="noopener">MeiYun<span>App Store download (Taiwan) ↗</span></a></th>
+              <td><b aria-hidden="true">Apple Watch</b>Browse nearby card offers, check the terms or dictate a question to the offer assistant.</td>
+              <td><b aria-hidden="true">iPhone</b>Select a card on the paired iPhone to sync it. For voice questions, stay signed in to the iPhone app and keep the watch connected to your phone.</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
       <div class="works-controls">
         <div class="works-toolbar" role="search">
           <label class="works-search">
@@ -484,10 +519,10 @@
   <script src="/studio.js?v=window1" defer></script>
   <script src="/samples.js?v=day2" defer></script>
   <script src="/i18n.js?v=localized-links"></script>
-  <script src="/apps.js?v=keep-mac1"></script>
+  <script src="/apps.js?v=watch1"></script>
   <script src="/site.js?v=stable-home"></script>
   <script>
-    (()=>{const boot=()=>{(window.requestIdleCallback||((fn)=>setTimeout(fn,1)))(()=>{const s=document.createElement("script");s.src="/mascot.js?v=window1";document.body.appendChild(s)},{timeout:2000})};if(document.readyState==="complete")boot();else addEventListener("load",boot,{once:true})})();
+    (()=>{const boot=()=>{(window.requestIdleCallback||((fn)=>setTimeout(fn,1)))(()=>{const s=document.createElement("script");s.src="/mascot.js?v=watch1";document.body.appendChild(s)},{timeout:2000})};if(document.readyState==="complete")boot();else addEventListener("load",boot,{once:true})})();
   </script>
 </body>
 </html>

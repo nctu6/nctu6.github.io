@@ -306,6 +306,42 @@ for (const lang of ["zh-Hant","en","ja"]) {
       assert.deepEqual(ids(filter(q)),[group.id]);
     }
   });
+  test(lang+" · Watch comparison and filters cover the same four apps, including MeiYun",()=>{
+    const {apps,websiteCollection} = JSON.parse(read("apps.json"));
+    const document = parseHTML(home).document;
+    const guide = document.getElementById("apple-watch");
+    const rows = [...guide.querySelectorAll("tbody tr")];
+    const watchIds = apps.filter(a=>a.listed && a.tags?.[lang]?.includes("Apple Watch")).map(a=>a.id).sort();
+    assert.equal(document.querySelectorAll("#apple-watch").length,1);
+    assert.equal(guide.querySelectorAll('th[scope="col"]').length,3);
+    assert.deepEqual(rows.map(r=>r.dataset.watchApp).sort(),watchIds);
+    assert.deepEqual(rows.map(r=>r.querySelector("a").href),[
+      `https://keep.0x6.ai/${prefix}guide#watch`,`https://tallybud.0x6.ai/${prefix}guide#apple-watch`,
+      "https://apps.apple.com/tw/app/id6838525115",`https://apps.apple.com/${ja?"jp":"tw"}/app/6821340794`
+    ]);
+    for (const row of rows) {
+      const a = row.querySelector('th[scope="row"] a');
+      assert.ok(guide.querySelector("summary").textContent.includes(a.firstChild.textContent));
+      assert.equal(a.target,"_blank");
+      assert.equal(a.rel,"noopener");
+      assert.equal(row.querySelectorAll("td").length,2);
+    }
+    assert.match(rows[0].textContent,/watchOS 10/);
+    assert.ok(rows[1].textContent.includes(copy("離線","Offline","オフライン")));
+    assert.ok(rows[2].textContent.includes(copy("新北市","New Taipei City","新北市")));
+    assert.match(rows[2].textContent,/500/);
+    assert.ok(rows[3].textContent.includes(copy("登入","signed in","ログイン")));
+    for (const view of ["grid","list"]) {
+      const filtered = filter("?tag=apple-watch",view);
+      assert.deepEqual(ids(filtered).sort(),watchIds);
+      assert.ok(filtered.getElementById("apple-watch").open);
+      assert.deepEqual(ids(filter("?q=Apple+Watch",view)).sort(),watchIds);
+      assert.deepEqual(ids(filter("?category=ios&tag=apple-watch",view)).sort(),watchIds);
+      filtered.querySelector('#works-chips [data-tag="apple-watch"]').click();
+      assert.ok(ids(filtered).includes(websiteCollection.id));
+      assert.ok(!ids(filtered).includes("amex-web"));
+    }
+  });
   test(lang+" · homepage searches open individual sites in grid and list, and clear back to the collection",()=>{
     const {apps,websiteCollection:group} = JSON.parse(read("apps.json"));
     const queries = {

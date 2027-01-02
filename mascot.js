@@ -10,7 +10,7 @@
     { pose: "blep", icons: ["♡", "？"] },
   ];
   const LEDGES = ".day, .moment-copy, .timebar, .popular-card, .work-tile, .tile-thumb, .section-head, .maker, .contact-panel, .site-footer";
-  const KEEP_CLEAR = ".site-header, main a, main button, main input, main select, main h1, main h2, main p, .eyeline, .tile-avatar, .tile-domain, .chip, .work-tile > .icon, .site-footer a";
+  const KEEP_CLEAR = ".site-header, main a, main button, main input, main select, main h1, main h2, main p, .eyeline, .tile-avatar, .tile-domain, .chip, .work-tile > .icon, .site-footer a, .watch-guide summary, .watch-guide[open] thead, .watch-guide[open] td";
   const I18N = {
     "zh-Hant": {
       black: "黑貓", white: "白貓", newsHint: "點我看最新 X AI 熱門新聞", chatHint: "問我 0x6.ai 作品的事！",
@@ -149,7 +149,7 @@ ${catMarkup("black")}${catMarkup("white")}
         if (!rect.width || !rect.height || rect.bottom <= 0 || rect.top >= height) continue;
         // A full-width heading can have enough empty room beside the text
         // for a cat, especially on a narrow phone.
-        if (node.matches("h1, h2, p, .eyeline, .tile-domain")) {
+        if (node.matches("h1, h2, p, .eyeline, .tile-domain, .watch-guide td")) {
           const range = document.createRange();
           range.selectNodeContents(node);
           for (const line of range.getClientRects()) {
@@ -509,7 +509,7 @@ ${catMarkup("black")}${catMarkup("white")}
     const callCat = (event) => {
       if (!active() || !lanes || event.defaultPrevented || !event.detail || event.button !== 0 ||
           event.ctrlKey || event.altKey || event.metaKey || event.shiftKey ||
-          event.target.closest(".mascot-root, a, button, input, select, label, textarea, [role=button], [contenteditable], .work-tile, .popular-card") ||
+          event.target.closest(".mascot-root, a, button, input, select, label, textarea, [role=button], [contenteditable], .work-tile, .popular-card, .watch-guide") ||
           !window.getSelection().isCollapsed) return;
       const x = event.clientX - size() / 2;
       const y = event.clientY - size() * 0.9;
@@ -766,6 +766,7 @@ ${catMarkup("black")}${catMarkup("white")}
       else arrange();
     });
     document.addEventListener("click", callCat);
+    document.getElementById("apple-watch")?.addEventListener("toggle", queueMeasure);
     addEventListener("scroll", queueMeasure, { passive: true });
     addEventListener("resize", queueMeasure);
     reduced.addEventListener("change", () => { festivals?.sync(); queueMeasure(); });

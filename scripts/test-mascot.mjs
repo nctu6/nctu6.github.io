@@ -116,8 +116,8 @@ test("homepages lazy-load the mascot after window.load", () => {
     const { document } = parseHTML(html);
     assert.equal(document.body.dataset.page, "index");
     assert.match(html, /requestIdleCallback/);
-    assert.match(html, /\/mascot\.js\?v=window1/);
-    assert.equal(document.querySelector('script[src="/mascot.js?v=window1"]'), null);
+    assert.match(html, /\/mascot\.js\?v=watch1/);
+    assert.equal(document.querySelector('script[src^="/mascot.js"]'), null);
     assert.ok(document.getElementById("portfolio-snapshot"));
     assert.ok(document.querySelector(".popular-card"));
     assert.ok(document.querySelector(".work-tile"));
@@ -143,7 +143,7 @@ test("mascot.js parses and exposes both cats plus local quick actions", () => {
 function home(t, width, height, reduce = false) {
   t.mock.timers.enable({ apis: ["Date", "setTimeout", "setInterval"], now: 100000 });
   const { document, Event, MutationObserver } = parseHTML(
-    '<html><head><link href="/mascot.css"></head><body><main><button>Filter</button><div id="works-list"></div></main></body></html>'
+    '<html><head><link href="/mascot.css"></head><body><main><button>Filter</button><details id="apple-watch" class="watch-guide"></details><div id="works-list"></div></main></body></html>'
   );
   document.readyState = "complete";
   const window = {
@@ -231,6 +231,31 @@ for (const [width, height, reduce] of [[1366, 768, false], [390, 844, false], [3
     }
   });
 }
+
+test("opening the Watch comparison moves resting cats off the text without calling them", t => {
+  const page = home(t, 390, 844);
+  const guide = page.document.getElementById("apple-watch");
+  guide.innerHTML = "<summary>Apple Watch</summary><table><tr><td>iPhone</td></tr></table>";
+  const cell = guide.querySelector("td");
+  const top = page.positions()[0][1];
+  cell.getBoundingClientRect = () => ({ top, bottom:top+68, left:0, right:390, width:390, height:68 });
+  page.document.createRange = () => ({
+    selectNodeContents(node) { assert.equal(node,cell); },
+    getClientRects() { return [cell.getBoundingClientRect()]; }
+  });
+  const initial = page.positions();
+  page.click("summary");
+  assert.deepEqual(page.positions(),initial);
+  guide.setAttribute("open","");
+  guide.dispatchEvent(new page.Event("toggle"));
+  page.tick(180);
+  assert.equal(page.scans(),2);
+  for (const [,y] of page.positions()) assert.ok(y+64 <= top || y+5 >= top+68);
+  guide.removeAttribute("open");
+  guide.dispatchEvent(new page.Event("toggle"));
+  page.tick(180);
+  assert.equal(page.scans(),3);
+});
 
 test("scroll and layout changes use visible list rows without sending both cats to the floor", t => {
   const page = home(t, 390, 844);

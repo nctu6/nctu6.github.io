@@ -368,6 +368,10 @@
     state.q = p.get("q") || "";
     state.category = CATEGORIES.includes(p.get("category")) ? p.get("category") : "";
     state.tag = slug(p.get("tag") || "");
+    const watchGuide = document.getElementById("apple-watch");
+    if (watchGuide && (location.hash === "#apple-watch" || state.tag === "apple-watch")) {
+      watchGuide.open = true;
+    }
     state.sort = SORTS.includes(p.get("sort")) ? p.get("sort") : "popular";
     try { if (localStorage.getItem(VIEW_KEY) === "list") state.view = "list"; } catch {}
     const q = document.getElementById("works-q");
@@ -408,11 +412,12 @@
   function renderWorks(root) {
     bindToolbar(root);
     const all = listedApps();
-    // Search each site independently, including sites outside the home preview.
+    // Device filters need the actual app, even if its site is in the collection.
     const searching = !!state.q.trim();
     const members = data.websiteCollection?.members || [];
     const siteNumbers = new Map(searching ? members.map((id, i) => [id, i + 1]) : []);
-    const candidates = searching || state.category === "ios" ? data.apps.filter(a => a.listed) : all;
+    const individual = searching || state.category === "ios" || state.tag === "apple-watch";
+    const candidates = individual ? data.apps.filter(a => a.listed) : all;
     const hits = sortApps(filtered(candidates, siteNumbers));
     const popular = new Set(topPopular(all).map((app) => app.id));
     const page = hits.slice(0, state.limit);

@@ -322,7 +322,7 @@
   </script>
   <link rel="preload" href="/assets/fonts/noto-sans-tc-portfolio.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css?v=sites10">
-  <link rel="stylesheet" href="/studio.css?v=window1">
+  <link rel="stylesheet" href="/studio.css?v=watch1">
 </head>
 <body data-page="index" data-fixed-lang="ja" data-i18n-src="/language.json?v=keep-mac1" data-apps-src="/apps.json?v=keep-mac1">
   <a class="skip-link" href="#main" data-i18n="skipContent">メインコンテンツへ移動</a>
@@ -412,6 +412,41 @@
         <h2 id="works-heading" data-i18n="worksTitle">すべての作品</h2>
         <p id="works-count" class="works-count" aria-live="polite">16 件の作品</p>
       </div>
+      <details id="apple-watch" class="watch-guide">
+        <summary>
+          <svg aria-hidden="true" width="28" height="36" viewBox="0 0 28 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="21" height="22" rx="6" />
+            <path d="M7 7l1-5h11l1 5M7 29l1 5h11l1-5M26.5 13v4M13.5 12v6l4 2" />
+          </svg>
+          <strong id="watch-title">Apple Watch で使えるアプリは？</strong>
+          <span>讀跡、タリーバッド、路地の工事情報、美運優惠</span>
+        </summary>
+        <table aria-labelledby="watch-title">
+          <thead><tr><th scope="col">App</th><th scope="col">Apple Watch でできること</th><th scope="col">iPhone が必要なとき</th></tr></thead>
+          <tbody>
+            <tr data-watch-app="pagekeepsakes">
+              <th scope="row"><a href="https://keep.0x6.ai/ja/guide#watch" target="_blank" rel="noopener">讀跡<span>使い方 ↗</span></a></th>
+              <td><b aria-hidden="true">Apple Watch</b>最近のメモを読んだり、メモやタスクを追加したりできます。オフラインでもタスクを完了にできます。</td>
+              <td><b aria-hidden="true">iPhone</b>ペアリングには iOS 17 以降と watchOS 10 以降が必要です。再接続後は両方のアプリを開き、iPhone の完了済み一覧で確認します。</td>
+            </tr>
+            <tr data-watch-app="tallybud">
+              <th scope="row"><a href="https://tallybud.0x6.ai/ja/guide#apple-watch" target="_blank" rel="noopener">タリーバッド<span>使い方 ↗</span></a></th>
+              <td><b aria-hidden="true">Apple Watch</b>支出の確認、よく使う支出の記録、苗への水やりができます。</td>
+              <td><b aria-hidden="true">iPhone</b>よく使う支出は iPhone で最大 3 件まで設定できます。オフラインの記録は iPhone での保存が確認できるまで時計に残ります。</td>
+            </tr>
+            <tr data-watch-app="atc">
+              <th scope="row"><a href="https://apps.apple.com/tw/app/id6838525115" target="_blank" rel="noopener">路地の工事情報<span>App Store でダウンロード（台湾） ↗</span></a></th>
+              <td><b aria-hidden="true">Apple Watch</b>台湾の新北市で、現在地から半径 500 メートル以内の当日の道路工事を確認できます。</td>
+              <td><b aria-hidden="true">iPhone</b>自宅や職場の周辺を調べるには、先に iPhone で場所を登録します。同期後は時計で場所を切り替えられます。</td>
+            </tr>
+            <tr data-watch-app="amex-web">
+              <th scope="row"><a href="https://apps.apple.com/jp/app/6821340794" target="_blank" rel="noopener">美運優惠<span>App Storeでダウンロード（日本） ↗</span></a></th>
+              <td><b aria-hidden="true">Apple Watch</b>近くのカード優待や利用条件を調べたり、「優待ナビ」に音声で質問したりできます。</td>
+              <td><b aria-hidden="true">iPhone</b>ペアリングした iPhone でカードを選ぶと時計に同期されます。音声で質問するには、iPhone アプリへのログインと時計との接続が必要です。</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
       <div class="works-controls">
         <div class="works-toolbar" role="search">
           <label class="works-search">
@@ -484,10 +519,10 @@
   <script src="/studio.js?v=window1" defer></script>
   <script src="/samples.js?v=day2" defer></script>
   <script src="/i18n.js?v=localized-links"></script>
-  <script src="/apps.js?v=keep-mac1"></script>
+  <script src="/apps.js?v=watch1"></script>
   <script src="/site.js?v=stable-home"></script>
   <script>
-    (()=>{const boot=()=>{(window.requestIdleCallback||((fn)=>setTimeout(fn,1)))(()=>{const s=document.createElement("script");s.src="/mascot.js?v=window1";document.body.appendChild(s)},{timeout:2000})};if(document.readyState==="complete")boot();else addEventListener("load",boot,{once:true})})();
+    (()=>{const boot=()=>{(window.requestIdleCallback||((fn)=>setTimeout(fn,1)))(()=>{const s=document.createElement("script");s.src="/mascot.js?v=watch1";document.body.appendChild(s)},{timeout:2000})};if(document.readyState==="complete")boot();else addEventListener("load",boot,{once:true})})();
   </script>
 </body>
 </html>

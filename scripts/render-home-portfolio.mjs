@@ -1,4 +1,5 @@
 import { homeSchema } from "./portfolio-schema.mjs";
+import { watchGuide } from "./watch-guide.mjs";
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import { parseHTML } from "linkedom";
@@ -87,6 +88,7 @@ export function renderHomePortfolio(source, lang) {
   source = homeDay(source, lang, homepage.catalog.apps);
   if (!marker.test(source)) throw new Error("Missing homepage portfolio markers");
   const { document } = parseHTML(source);
+  document.getElementById("apple-watch").outerHTML = watchGuide(homepage.catalog.apps, lang);
   const translations = languages[lang];
   const I18n = { lang, t: (key) => translations.index[key] ?? translations.common[key] };
   const window = { I18n, AppsBuildSnapshot: homepage };
